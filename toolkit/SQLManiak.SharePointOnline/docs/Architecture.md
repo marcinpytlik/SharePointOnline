@@ -25,3 +25,6 @@ Declared metadata inventories, dependency validation and baseline comparison. [M
 
 ## Phase04G increment
 Controlled search observations, schema diagnostics and positive-control trimming assessment. [Search](Search.md). Live providers remain disabled.
+
+## Phase04H increment
+Synthetic audit event deduplication, explicit UTC window and independent coverage/activity checks. [Audit](Audit.md). Live providers remain disabled.

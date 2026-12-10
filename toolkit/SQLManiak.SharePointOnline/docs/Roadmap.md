@@ -1,0 +1,18 @@
+# Phase 04 roadmap
+
+| Phase | Scope | State |
+|---|---|---|
+| 04A | Module architecture and repository foundation | IMPLEMENTED – local acceptance pending |
+| 04B | Configuration and connection management | PLANNED |
+| 04C | Tenant and site inventory | PLANNED |
+| 04D | Permissions and sharing analysis | PLANNED |
+| 04E | Storage and capacity monitoring | PLANNED |
+| 04F | Taxonomy and content types | PLANNED |
+| 04G | Search diagnostics | PLANNED |
+| 04H | Compliance and audit reporting | PLANNED |
+| 04I | Baseline and drift | PLANNED |
+| 04J | Daily Health Check | PLANNED |
+| 04K | Reporting and export | PLANNED |
+| 04L | Pester and technical acceptance | PLANNED |
+
+Each phase: code, offline tests, review, local acceptance. Pester tests start now, final suite 04L. Merge after phase04 acceptance. Runtime separate Phase06; no release claim before gates. Phase05 governance and Phase07 release remain separate.

@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03J: fundament i LAB00–LAB09 są gotowe jako instrukcje; Capstone jest planowany.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L technical review pozostaje do wykonania.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -36,6 +36,8 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 - [LAB08 – Microsoft Purview](labs/LAB08_Purview_InformationGovernance.md) – 55 min; [alternatywa offline](scenarios/LAB08_Offline.md). Bez aktywowania retencji, hold i enforcement DLP.
 
 - [LAB09 – Operational Administration](labs/LAB09_OperationalAdministration.md) – 40 min; [alternatywa offline](scenarios/LAB09_Offline.md).
+
+- [CAPSTONE – Enterprise IT Portal](labs/CAPSTONE_EnterpriseITPortal.md) – 90 min; [alternatywa offline](scenarios/CAPSTONE_Offline.md), [rubryka](assessment/Capstone_Rubric.md), [handover](templates/Capstone_Handover.md).
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.

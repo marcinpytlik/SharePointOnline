@@ -1,0 +1,18 @@
+[
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "Template": "GROUP#0",
+    "StorageUsageMB": 8192,
+    "StorageQuotaMB": 20480,
+    "SharingCapability": "ExternalUserSharingOnly",
+    "LockState": "Unlock"
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "Template": "SITEPAGEPUBLISHING#0",
+    "StorageUsageMB": 18432,
+    "StorageQuotaMB": 20480,
+    "SharingCapability": "Disabled",
+    "LockState": "ReadOnly"
+  }
+]

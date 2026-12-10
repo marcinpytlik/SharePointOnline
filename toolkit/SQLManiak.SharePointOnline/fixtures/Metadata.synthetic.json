@@ -1,0 +1,112 @@
+{
+  "TaxonomyComplete": true,
+  "TermSets": [
+    {
+      "Id": "11111111-2222-4333-8444-555555555555",
+      "GroupId": "aaaaaaaa-2222-4333-8444-555555555555",
+      "Name": "Departments"
+    }
+  ],
+  "BaselineComplete": true,
+  "BaselineFields": [
+    {
+      "Id": "bbbbbbbb-2222-4333-8444-555555555555",
+      "InternalName": "LabDepartment",
+      "Type": "TaxonomyFieldType",
+      "Required": false,
+      "TermSetId": "11111111-2222-4333-8444-555555555555"
+    },
+    {
+      "Id": "cccccccc-2222-4333-8444-555555555555",
+      "InternalName": "LabReference",
+      "Type": "Text",
+      "Required": false,
+      "TermSetId": null
+    }
+  ],
+  "BaselineContentTypes": [
+    {
+      "Id": "0x010100AABBCCDDEEFF00112233445566778899",
+      "FieldIds": [
+        "bbbbbbbb-2222-4333-8444-555555555555",
+        "cccccccc-2222-4333-8444-555555555555"
+      ]
+    }
+  ],
+  "Sites": [
+    {
+      "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+      "Complete": true,
+      "Fields": [
+        {
+          "Id": "bbbbbbbb-2222-4333-8444-555555555555",
+          "InternalName": "LabDepartment",
+          "Type": "TaxonomyFieldType",
+          "Required": false,
+          "TermSetId": "11111111-2222-4333-8444-555555555555"
+        },
+        {
+          "Id": "cccccccc-2222-4333-8444-555555555555",
+          "InternalName": "LabReference",
+          "Type": "Text",
+          "Required": false,
+          "TermSetId": null
+        }
+      ],
+      "ContentTypes": [
+        {
+          "Id": "0x010100AABBCCDDEEFF00112233445566778899",
+          "FieldIds": [
+            "bbbbbbbb-2222-4333-8444-555555555555",
+            "cccccccc-2222-4333-8444-555555555555"
+          ]
+        }
+      ],
+      "Libraries": [
+        {
+          "Id": "LabDocuments",
+          "ContentTypeIds": [
+            "0x010100AABBCCDDEEFF00112233445566778899"
+          ]
+        }
+      ]
+    },
+    {
+      "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+      "Complete": true,
+      "Fields": [
+        {
+          "Id": "bbbbbbbb-2222-4333-8444-555555555555",
+          "InternalName": "LabDepartment",
+          "Type": "TaxonomyFieldType",
+          "Required": false,
+          "TermSetId": "11111111-2222-4333-8444-555555555555"
+        },
+        {
+          "Id": "cccccccc-2222-4333-8444-555555555555",
+          "InternalName": "LabReference",
+          "Type": "Text",
+          "Required": true,
+          "TermSetId": null
+        }
+      ],
+      "ContentTypes": [
+        {
+          "Id": "0x010100AABBCCDDEEFF00112233445566778899",
+          "FieldIds": [
+            "bbbbbbbb-2222-4333-8444-555555555555",
+            "cccccccc-2222-4333-8444-555555555555"
+          ]
+        }
+      ],
+      "Libraries": [
+        {
+          "Id": "LabDocuments",
+          "ContentTypeIds": [
+            "0x010100AABBCCDDEEFF00112233445566778899"
+          ]
+        }
+      ]
+    }
+  ]
+}

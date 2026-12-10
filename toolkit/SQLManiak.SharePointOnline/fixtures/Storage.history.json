@@ -1,0 +1,50 @@
+[
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "CapturedUtc": "2026-12-07T08:00:00Z",
+    "StorageUsageMB": 8192,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "CapturedUtc": "2026-12-08T08:00:00Z",
+    "StorageUsageMB": 8192,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "CapturedUtc": "2026-12-09T08:00:00Z",
+    "StorageUsageMB": 8192,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "CapturedUtc": "2026-12-10T08:00:00Z",
+    "StorageUsageMB": 8192,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "CapturedUtc": "2026-12-07T08:00:00Z",
+    "StorageUsageMB": 15360,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "CapturedUtc": "2026-12-08T08:00:00Z",
+    "StorageUsageMB": 16384,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "CapturedUtc": "2026-12-09T08:00:00Z",
+    "StorageUsageMB": 17408,
+    "StorageQuotaMB": 20480
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "CapturedUtc": "2026-12-10T08:00:00Z",
+    "StorageUsageMB": 18432,
+    "StorageQuotaMB": 20480
+  }
+]

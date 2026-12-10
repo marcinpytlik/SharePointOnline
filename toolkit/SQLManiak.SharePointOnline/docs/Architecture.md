@@ -34,3 +34,6 @@ Canonical snapshot fingerprint and explicit baseline comparison with independent
 
 ## Phase04J increment
 Seven offline analyzers orchestrated with one RunId, isolated section errors and independent execution/coverage/status. [Daily Health Check](Daily_Health_Check.md). Live providers remain disabled.
+
+## Phase04K increment
+Validated minimized health report projection and explicit JSON/CSV/HTML export outside Git, SHA-256 and no overwrite. [Reporting](Reporting.md). Live providers remain disabled.

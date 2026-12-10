@@ -105,4 +105,53 @@ Write-Host 'PASS LAB03 files: 5/5'
 Write-Host 'PASS LAB03 storage observations: 3/3'
 Write-Host 'PASS LAB03 access matrix: 10/10'
 Write-Host 'PASS LAB03 offboarding cases: 3/3'
-Write-Host 'PASS Student Edition regression: LAB00-LAB03; runtime not assessed.'
+$lab04 = @('labs/LAB04_DataIntegration_Automation.md','scenarios/LAB04_FlowDesign.md','scenarios/LAB04_Offline.md','data/LAB04_ListContract.csv','data/LAB04_TestCases.csv')
+foreach ($p in $lab04) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB04 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab04[0]) -Raw -Encoding UTF8
+foreach ($marker in @('45 min','Get-M04ListSchema.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB04 marker: $marker" }
+}
+$contract = @(Import-Csv -LiteralPath (Join-Path $student $lab04[3]))
+if ($contract.Count -ne 5 -or ($contract[0].PSObject.Properties.Name -join ',') -cne 'InternalName,Type,Required,Constraint') { throw 'Invalid LAB04 list contract schema.' }
+$expectedContract = @(
+ 'Title,text,true,NonEmpty',
+ 'Amount,currency,true,PositivePLN',
+ 'RequestStatus,choice,true,New|Pending|Approved|Rejected|Error',
+ 'DecisionUtc,dateTime,false,UTC',
+ 'DecisionComment,text,false,Multiline'
+)
+$actualContract = @($contract | ForEach-Object { '{0},{1},{2},{3}' -f $_.InternalName,$_.Type,$_.Required,$_.Constraint })
+if (($actualContract -join ';') -cne ($expectedContract -join ';')) { throw 'Invalid LAB04 list contract values.' }
+$cases = @(Import-Csv -LiteralPath (Join-Path $student $lab04[4]))
+if ($cases.Count -ne 10 -or ($cases[0].PSObject.Properties.Name -join ',') -cne 'CaseId,Amount,InitialStatus,Event,ExpectedStatus,ExpectedAction,Mode') { throw 'Invalid LAB04 test case schema.' }
+$expectedCases = @(
+ 'P01,300,New,None,Approved,AutoApprove,Runtime',
+ 'P02,1000,New,None,Approved,AutoApprove,Runtime',
+ 'P03,2500,New,Approve,Approved,Approval,Runtime',
+ 'P04,5000,New,Reject,Rejected,Approval,Runtime',
+ 'N01,0,New,None,NotCreated,RejectInput,Runtime',
+ 'N02,-1,New,None,NotCreated,RejectInput,Runtime',
+ 'N03,0,New,BypassForm,Error,RejectInput,Tabletop',
+ 'N04,2500,New,Timeout,Error,ReconcileApproval,Tabletop',
+ 'N05,2500,Approved,Replay,Approved,SkipOrReconcile,Tabletop',
+ 'N06,2500,New,LogWriteFailure,Reconcile,PreserveDecision,Tabletop'
+)
+$actualCases = @($cases | ForEach-Object { '{0},{1},{2},{3},{4},{5},{6}' -f $_.CaseId,$_.Amount,$_.InitialStatus,$_.Event,$_.ExpectedStatus,$_.ExpectedAction,$_.Mode })
+if (($actualCases -join ';') -cne ($expectedCases -join ';')) { throw 'Invalid LAB04 test case values.' }
+$purchaseInputs = @(Import-Csv -LiteralPath (Join-Path $student 'data/PurchaseRequests.csv'))
+for ($i=0; $i -lt 4; $i++) {
+ $case = $cases[$i]
+ $amount = [decimal]::Parse($case.Amount,[Globalization.CultureInfo]::InvariantCulture)
+ if ($amount -le 0 -or $case.Amount -cne $purchaseInputs[$i].Amount -or $case.InitialStatus -cne $purchaseInputs[$i].RequestStatus) { throw "LAB04 input mismatch: $i" }
+ $action = if ($amount -le 1000) { 'AutoApprove' } else { 'Approval' }
+ $status = if ($amount -le 1000 -or $case.Event -eq 'Approve') { 'Approved' } elseif ($case.Event -eq 'Reject') { 'Rejected' } else { 'Unknown' }
+ if ($case.ExpectedAction -cne $action -or $case.ExpectedStatus -cne $status) { throw "LAB04 business rule mismatch: $i" }
+}
+Write-Host 'PASS LAB04 files: 5/5'
+Write-Host 'PASS LAB04 list contract: 5/5'
+Write-Host 'PASS LAB04 test cases: 10/10 (6 runtime candidates, 4 tabletop)'
+Write-Host 'PASS LAB04 purchase rule consistency: 4/4'
+Write-Host 'PASS Student Edition regression: LAB00-LAB04; runtime not assessed.'

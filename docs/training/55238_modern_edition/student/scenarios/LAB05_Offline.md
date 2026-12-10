@@ -5,7 +5,7 @@
 2. 5 min: Closed Departments, HR/IT/Finance; rozróżnij Contributor i użytkownika wybierającego termin.
 3. 5 min: kontrakt pól, TermSetId i FieldId; WssId lokalny. Wyjaśnij różnicę między etykietą a identyfikatorem.
 4. 10 min: zaprojektuj centralny typ Document -> Policy, przypisanie do bibliotek HR/IT, wartości dokumentów. Ustal co porównywać w site/list type.
-5. 5 min: przeanalizuj macierz v1/v2, Pending w IT; zaplanuj niezależny odczyt i negatywną kontrolę zgodności nazw. Nie wnioskuj o faktycznej propagacji z danych syntetycznych.
+5. 5 min: przeanalizuj macierz v1/v2; rozważ hipotetyczny Pending w IT przed zakończeniem propagacji; zaplanuj niezależny odczyt i negatywną kontrolę zgodności nazw. Nie wnioskuj o faktycznej propagacji z danych syntetycznych.
 6. 5 min: Evidence, zachowanie zasobów do LAB06 i plan cleanup po zakończeniu zależności.
 
 ```powershell

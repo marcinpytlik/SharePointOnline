@@ -194,4 +194,60 @@ Write-Host 'PASS LAB05 files: 5/5'
 Write-Host 'PASS LAB05 metadata contract: 3/3'
 Write-Host 'PASS LAB05 propagation matrix: 24/24'
 Write-Host 'PASS LAB05 document fixtures: 3/3 (LAB06 dependencies)'
-Write-Host 'PASS Student Edition regression: LAB00-LAB05; runtime not assessed.'
+$lab06 = @('labs/LAB06_MicrosoftSearch.md','scenarios/LAB06_Offline.md','data/LAB06_QueryCases.csv','data/LAB06_SchemaContract.csv','data/LAB06_SecurityMatrix.csv','data/LAB06_DiagnosticCases.csv')
+foreach ($p in $lab06) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB06 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab06[0]) -Raw -Encoding UTF8
+foreach ($marker in @('30 min','Get-M06SearchDiagnostics.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB06 marker: $marker" }
+}
+$queries = @(Import-Csv -LiteralPath (Join-Path $student $lab06[2]))
+if ($queries.Count -ne 6 -or ($queries[0].PSObject.Properties.Name -join ',') -cne 'CaseId,Query,Target,Prerequisite') { throw 'Invalid LAB06 query schema.' }
+$prefix = 'Path:"https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/" AND '
+$expectedQueries = @(
+ 'Q01|IsDocument:1|LabDocuments|Indexed',
+ 'Q02|FileType:docx|LabDocuments|Indexed',
+ 'Q03|IsDocument:1 AND FileName:"M06Public.docx"|M06Public.docx|Indexed',
+ 'Q04|IsDocument:1 AND FileName:"M06Restricted.docx"|M06Restricted.docx|Indexed',
+ 'Q05|LAB55238M06Reference:"LAB-M06-PUBLIC"|M06Public.docx|MappedAndIndexed',
+ 'Q06|LAB55238M06Reference:"LAB-M06-RESTRICTED"|M06Restricted.docx|MappedAndIndexed'
+)
+for ($i=0; $i -lt $queries.Count; $i++) {
+ $row = $queries[$i]
+ if (-not $row.Query.StartsWith($prefix,[StringComparison]::Ordinal)) { throw "Invalid LAB06 query scope: $i" }
+ $actual = '{0}|{1}|{2}|{3}' -f $row.CaseId,$row.Query.Substring($prefix.Length),$row.Target,$row.Prerequisite
+ if ($actual -cne $expectedQueries[$i]) { throw "Invalid LAB06 query: $i" }
+}
+$schema = @(Import-Csv -LiteralPath (Join-Path $student $lab06[3]))
+if ($schema.Count -ne 1 -or ($schema[0].PSObject.Properties.Name -join ',') -cne 'FieldKey,DisplayName,CrawledProperty,ManagedProperty,Alias,Queryable,Scope') { throw 'Invalid LAB06 mapping schema.' }
+$mapping = $schema[0]
+if (('{0}|{1}|{2}|{3}|{4}|{5}|{6}' -f $mapping.FieldKey,$mapping.DisplayName,$mapping.CrawledProperty,$mapping.ManagedProperty,$mapping.Alias,$mapping.Queryable,$mapping.Scope) -cne 'F02|LAB55238 Reference|DiscoverActual|VerifiedFreeRefinableStringXX|LAB55238M06Reference|true|SiteCollection') { throw 'Invalid LAB06 mapping contract.' }
+$field = @($metadata | Where-Object FieldKey -ceq $mapping.FieldKey)
+if ($field.Count -ne 1 -or $field[0].DisplayName -cne $mapping.DisplayName -or $field[0].TypeAsString -cne 'Text') { throw 'LAB06 mapping does not match LAB05.' }
+$security = @(Import-Csv -LiteralPath (Join-Path $student $lab06[4]))
+if ($security.Count -ne 8 -or ($security[0].PSObject.Properties.Name -join ',') -cne 'Actor,FileName,Surface,Expected') { throw 'Invalid LAB06 security schema.' }
+foreach ($doc in @($docs | Where-Object Site -ceq 'HR')) {
+ foreach ($actor in @('A','B')) {
+  $access = if ($actor -eq 'A') { $doc.AccessA } else { $doc.AccessB }
+  foreach ($surface in @('Direct','Search')) {
+   $rows = @($security | Where-Object { $_.Actor -ceq $actor -and $_.FileName -ceq $doc.FileName -and $_.Surface -ceq $surface })
+   $expected = if ($surface -eq 'Direct') { $access } elseif ($access -eq 'ALLOW') { 'FOUND' } else { 'NOT_FOUND' }
+   if ($rows.Count -ne 1 -or $rows[0].Expected -cne $expected) { throw "Invalid LAB06 security case: $actor/$($doc.FileName)/$surface" }
+  }
+ }
+}
+$diagnostics = @(Import-Csv -LiteralPath (Join-Path $student $lab06[5]))
+if ($diagnostics.Count -ne 6 -or ($diagnostics[0].PSObject.Properties.Name -join ',') -cne 'CaseId,Observation,ExpectedDecision') { throw 'Invalid LAB06 diagnostic schema.' }
+$expectedDiagnostics = @('D01|CheckIndexAndScope','D02|CheckMappingAndReindex','D03|CheckIdentityAndPermissions','D04|StopAndEscalate','D05|Inconclusive','D06|ControlledTrimmingEvidence')
+for ($i=0; $i -lt $diagnostics.Count; $i++) {
+ $row = $diagnostics[$i]
+ if ([string]::IsNullOrWhiteSpace($row.Observation) -or ('{0}|{1}' -f $row.CaseId,$row.ExpectedDecision) -cne $expectedDiagnostics[$i]) { throw "Invalid LAB06 diagnostic case: $i" }
+}
+Write-Host 'PASS LAB06 files: 6/6'
+Write-Host 'PASS LAB06 query cases: 6/6'
+Write-Host 'PASS LAB06 schema contract: 1/1'
+Write-Host 'PASS LAB06 security matrix: 8/8 (LAB05 dependencies)'
+Write-Host 'PASS LAB06 diagnostic cases: 6/6'
+Write-Host 'PASS Student Edition regression: LAB00-LAB06; runtime not assessed.'

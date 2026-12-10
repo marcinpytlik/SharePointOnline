@@ -427,4 +427,63 @@ Write-Host 'PASS LAB09 negative baseline tests: 2/2'
 Write-Host 'PASS LAB09 health cases: 13/13'
 Write-Host 'PASS LAB09 recovery cases: 6/6; local SHA256 copy verified'
 Write-Host 'PASS LAB09 incident cases: 5/5'
-Write-Host 'PASS Student Edition regression: LAB00-LAB09; runtime not assessed.'
+$capstone = @('labs/CAPSTONE_EnterpriseITPortal.md','scenarios/CAPSTONE_Offline.md','data/CAPSTONE_Requirements.csv','data/CAPSTONE_TestMatrix.csv','assessment/Capstone_Rubric.md','templates/Capstone_Handover.md')
+foreach ($p in $capstone) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty Capstone file: $p" }
+}
+$project = Get-Content -LiteralPath (Join-Path $student $capstone[0]) -Raw -Encoding UTF8
+foreach ($marker in @('90 min','B01','B16','C01','C25','NOT RUN','75')) {
+ if (-not $project.Contains($marker)) { throw "Missing Capstone marker: $marker" }
+}
+$requirements = @(Import-Csv -LiteralPath (Join-Path $student $capstone[2]))
+if ($requirements.Count -ne 16 -or ($requirements[0].PSObject.Properties.Name -join ',') -cne 'RequirementId,Domain,SourceLab,Requirement,Mode,Points') { throw 'Invalid Capstone requirements schema.' }
+$expectedRequirements = @(
+ 'B01|Sites|LAB02|Runtime|8','B02|Sites|LAB02|Runtime|8','B03|Sites|LAB03|Tabletop|4',
+ 'B04|Metadata|LAB05|Runtime|10','B05|Metadata|LAB05|Runtime|10',
+ 'B06|Automation|LAB04|Runtime|5','B07|Automation|LAB04|Runtime|10','B08|Automation|LAB04|Tabletop|5',
+ 'B09|Search|LAB06|Runtime|5','B10|Search|LAB06|Runtime|10',
+ 'B11|Governance|LAB07|Tabletop|4','B12|Governance|LAB08|Tabletop|6','B13|Governance|LAB08|Runtime|4',
+ 'B14|Governance|LAB01|Runtime|3','B15|Governance|LAB09|Runtime|4','B16|Governance|LAB09|Runtime|4'
+)
+$actualRequirements = @($requirements | ForEach-Object { '{0}|{1}|{2}|{3}|{4}' -f $_.RequirementId,$_.Domain,$_.SourceLab,$_.Mode,$_.Points })
+if (($actualRequirements -join ';') -cne ($expectedRequirements -join ';') -or @($requirements | Where-Object { [string]::IsNullOrWhiteSpace($_.Requirement) }).Count -ne 0) { throw 'Invalid Capstone requirements.' }
+$domainPoints = @{Sites=20;Metadata=20;Automation=20;Search=15;Governance=25}
+foreach ($domain in $domainPoints.Keys) {
+ if (($requirements | Where-Object Domain -ceq $domain | Measure-Object Points -Sum).Sum -ne $domainPoints[$domain]) { throw "Invalid Capstone points: $domain" }
+}
+if (($requirements | Measure-Object Points -Sum).Sum -ne 100 -or @($requirements.SourceLab | Sort-Object -Unique).Count -ne 9) { throw 'Invalid Capstone total or source coverage.' }
+$capTests = @(Import-Csv -LiteralPath (Join-Path $student $capstone[3]))
+if ($capTests.Count -ne 30 -or ($capTests[0].PSObject.Properties.Name -join ',') -cne 'TestId,RequirementId,Resource,Actor,Expected') { throw 'Invalid Capstone test schema.' }
+$expectedTests = @(
+ 'C01|B01|Portal|Owner|ApprovedSiteAndNavigation','C02|B02|IT-Restricted|A|ALLOW','C03|B02|IT-Restricted|B|DENY','C04|B03|Targeting|B|DirectAccessIndependent',
+ 'C05|B04|Policy|Owner|VerifyFieldAndTypeIdentity','C06|B05|Documentation|Owner|VerifyMetadataAndVersions','C07|B06|ITRequests|Owner|VerifySchemaAndACL',
+ 'C08|B07|Purchase300|Maker|Approved','C09|B07|Purchase1000|Maker|Approved','C10|B07|Purchase2500|Approver|Approved','C11|B07|Purchase5000|Approver|Rejected',
+ 'C12|B08|ApprovalTimeout|Maker|ReconcileApproval','C13|B08|Replay|Maker|SkipOrReconcile','C14|B09|ReferenceQuery|A|FOUND',
+ 'C15|B10|M06Public.docx|A|FOUND','C16|B10|M06Restricted.docx|A|FOUND','C17|B10|M06Public.docx|B|FOUND','C18|B10|M06Restricted.docx|B|NOT_FOUND',
+ 'C19|B11|SPFx|Reviewer|NoUnapprovedConsent','C20|B12|RetentionAndHold|Compliance|NoPolicyActivation','C21|B13|KnownAuditEvent|Audit|BoundedEvidence',
+ 'C22|B14|ServiceHealth|Admin|IndependentEvidence','C23|B15|Baseline|Admin|ReviewDriftAndUnknown','C24|B16|Recovery|Owner|VerifyHashAndAccess','C25|B16|Handover|Owner|ApprovedCleanupOrRetention',
+ 'C26|B08|LogWriteFailure|Maker|PreserveDecision','C27|B10|M06Public.docx-Direct|A|ALLOW','C28|B10|M06Restricted.docx-Direct|A|ALLOW','C29|B10|M06Public.docx-Direct|B|ALLOW','C30|B10|M06Restricted.docx-Direct|B|DENY'
+)
+$actualTests = @($capTests | ForEach-Object { $_.PSObject.Properties.Value -join '|' })
+if (($actualTests -join ';') -cne ($expectedTests -join ';')) { throw 'Invalid Capstone test matrix.' }
+foreach ($requirement in $requirements) {
+ if (@($capTests | Where-Object RequirementId -ceq $requirement.RequirementId).Count -eq 0) { throw "Missing Capstone test coverage: $($requirement.RequirementId)" }
+}
+$purchaseCases = @(Import-Csv -LiteralPath (Join-Path $student 'data/LAB04_TestCases.csv') | Where-Object CaseId -like 'P*')
+foreach ($case in $purchaseCases) {
+ $rows = @($capTests | Where-Object Resource -ceq ('Purchase' + $case.Amount))
+ if ($rows.Count -ne 1 -or $rows[0].Expected -cne $case.ExpectedStatus) { throw 'Capstone purchase dependency mismatch.' }
+}
+$searchCases = @(Import-Csv -LiteralPath (Join-Path $student 'data/LAB06_SecurityMatrix.csv'))
+foreach ($case in $searchCases) {
+ $resource = if ($case.Surface -eq 'Direct') { $case.FileName + '-Direct' } else { $case.FileName }
+ $rows = @($capTests | Where-Object { $_.Resource -ceq $resource -and $_.Actor -ceq $case.Actor })
+ if ($rows.Count -ne 1 -or $rows[0].Expected -cne $case.Expected) { throw 'Capstone search dependency mismatch.' }
+}
+Write-Host 'PASS CAPSTONE files: 6/6'
+Write-Host 'PASS CAPSTONE requirements: 16/16 (LAB01-LAB09)'
+Write-Host 'PASS CAPSTONE scoring: 100 points (20/20/20/15/25)'
+Write-Host 'PASS CAPSTONE test matrix: 30/30'
+Write-Host 'PASS CAPSTONE cross-lab dependencies: purchase 4/4; search 8/8'
+Write-Host 'PASS Student Edition regression: LAB00-LAB09 + CAPSTONE; runtime not assessed.'

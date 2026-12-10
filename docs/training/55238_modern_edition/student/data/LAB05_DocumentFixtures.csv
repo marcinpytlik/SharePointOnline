@@ -1,0 +1,4 @@
+Site,Library,FileName,Department,Reference,AccessA,AccessB
+HR,LabDocuments,M06Public.docx,HR,LAB-M06-PUBLIC,ALLOW,ALLOW
+HR,LabDocuments,M06Restricted.docx,HR,LAB-M06-RESTRICTED,ALLOW,DENY
+IT,LabDocuments,M05ITPolicy.docx,IT,LAB-M05-IT,NOT_TESTED,NOT_TESTED

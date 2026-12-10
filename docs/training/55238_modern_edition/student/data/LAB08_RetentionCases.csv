@@ -1,0 +1,6 @@
+CaseId,RetainYears,DeleteAfterYears,Hold,ExpectedDecision
+R01,7,3,false,PreserveDuringRetention
+R02,0,3,true,PreserveUnderHold
+R03,7,0,false,RetainOnlyNoAutomaticDeleteAssumed
+R04,0,3,false,VerifyAllPoliciesAndStartDate
+R05,7,10,false,VerifyDeletionRulesAndStartDate

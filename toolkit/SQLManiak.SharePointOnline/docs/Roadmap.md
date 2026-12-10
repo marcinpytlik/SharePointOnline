@@ -12,7 +12,7 @@
 | 04H | Compliance and audit reporting (offline) | LOCAL PASS |
 | 04I | Baseline and drift (offline) | LOCAL PASS |
 | 04J | Daily Health Check (offline) | LOCAL PASS |
-| 04K | Reporting and export (offline) | IMPLEMENTED – local acceptance pending |
-| 04L | Pester and technical acceptance | PLANNED |
+| 04K | Reporting and export (offline) | LOCAL PASS |
+| 04L | Pester and technical acceptance | LOCAL PASS |
 
-Each phase: code, offline tests, review, local acceptance. Pester tests start now, final suite 04L. Merge after phase04 acceptance. Runtime separate Phase06; no release claim before gates. Phase05 governance and Phase07 release remain separate.
+Each phase: code, offline tests, review, local acceptance. Final suite 04L passed locally at 7b6ad3b (123/123 tests). Merge authorized by repository owner; post-merge regression required. Runtime separate Phase06; no release claim before gates. Phase05 governance and Phase07 release remain separate.

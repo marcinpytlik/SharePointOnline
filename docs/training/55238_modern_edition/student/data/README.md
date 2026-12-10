@@ -35,3 +35,10 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [Propagation Matrix](LAB05_PropagationMatrix.csv): 24 oczekiwania V1/V2 po zakończeniu propagacji.
 - [Document Fixtures](LAB05_DocumentFixtures.csv): trzy definicje dokumentów, w tym dwa do LAB06. Nie są gotowymi plikami DOCX.
 - [Tabletop LAB05](../scenarios/LAB05_Offline.md). DepartmentTerms.csv bez zmian.
+
+## LAB06 – wyszukiwanie
+
+- [Query Cases](LAB06_QueryCases.csv): sześć zapytań KeyQL z placeholderem TENANT.
+- [Schema Contract](LAB06_SchemaContract.csv): mapowanie symboliczne, nie rzeczywista konfiguracja.
+- [Security Matrix](LAB06_SecurityMatrix.csv): osiem oczekiwań A/B zgodnych z LAB05.
+- [Diagnostic Cases](LAB06_DiagnosticCases.csv): sześć decyzji diagnostycznych; [Tabletop LAB06](../scenarios/LAB06_Offline.md).

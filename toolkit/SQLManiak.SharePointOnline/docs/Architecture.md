@@ -7,3 +7,6 @@ Layers: public commands -> scope/configuration guards -> provider adapters -> no
 Phase04A implements only Get-SMToolkitInfo and New-SMCheckResult. No cloud functionality, no installer, no scheduler, no persistent history. Future collectors must distinguish transport errors, authorization, unavailable data, truncation and actual observed failures. Do not derive PASS from missing observations. Report completeness separately in future reporting schema; no claim of exhaustive inventory from a bounded result.
 
 [Result contract](Result_Contract.md) · [Safety](Safety.md) · [Roadmap](Roadmap.md)
+
+## Phase04B increment
+Strict configuration, exact scope and data-only provider plans now implemented; see [Configuration & Connection](Configuration_Connection.md). Live authentication remains disabled.

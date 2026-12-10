@@ -1,0 +1,5 @@
+CaseId,TenantSharingCapability,SiteSharingCapability
+S01,ExternalUserAndGuestSharing,ExternalUserSharingOnly
+S02,ExternalUserSharingOnly,Disabled
+S03,ExistingExternalUserSharingOnly,ExistingExternalUserSharingOnly
+S04,Disabled,Disabled

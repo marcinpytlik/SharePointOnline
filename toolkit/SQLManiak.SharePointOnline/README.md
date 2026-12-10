@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04A | 0.1.0 | foundation only | tenant runtime NOT RUN.
+Phase 04B | 0.2.0 | offline configuration and connection planning | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -28,4 +28,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 - [Existing tools inventory](docs/Existing_Tools.md)
 - [Phase04A acceptance](validation/Phase04A_Acceptance.md)
 
-Status: foundation implemented; local acceptance pending. Real tenant operations unavailable in 04A.
+## Configuration and connection planning
+
+[Configuration & Connection](docs/Configuration_Connection.md). Use only synthetic example offline. Run `validation/Test-Phase04B.ps1` for cumulative regression. Actual provider connections are not implemented.
+
+Status: 04A LOCAL PASS; 04B implemented, local acceptance pending. Tenant runtime NOT RUN.

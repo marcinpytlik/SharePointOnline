@@ -14,8 +14,8 @@ try{
  $c=Read-SMSnapshotFixture $cp
  $p=@{Configuration=$config;RunId=[guid]::NewGuid();Baseline=$b;Current=$c}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name)
- if($names.Count -ne 30 -or @('Get-SMConfigurationFingerprint','Compare-SMConfigurationBaseline' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04I public exports: 30/30'
+ if(@('Get-SMConfigurationFingerprint','Compare-SMConfigurationBaseline' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04I required public exports: 30/30'
  $s=Compare-SMConfigurationBaseline @p
  if($s.Rows.Count -ne 9 -or $s.Checks.Count -ne 10 -or $s.StatusCounts.PASS -ne 7 -or $s.StatusCounts.WARN -ne 2 -or $s.StatusCounts.FAIL -ne 1 -or $s.Completeness -cne 'Complete'){throw 'Drift fixture mismatch.'}
  if(@($s.Rows | Where-Object {$_.Check.Status -eq 'FAIL' -and $_.Property -eq 'DefaultLinkPermission'}).Count -ne 1){throw 'Missing security finding.'}

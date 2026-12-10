@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L: przegląd techniczny przygotowany, końcowa regresja oczekuje. Runtime NOT RUN.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L: przegląd techniczny i końcowa regresja offline PASS (test użytkownika po hotfix 2f1e272). Runtime NOT RUN.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).

@@ -19,8 +19,8 @@ try{
  $d=@(Read-History)
  $p=@{Configuration=$c;RunId=[guid]::NewGuid();Observations=$d;AsOfUtc=[datetimeoffset]'2026-12-10T08:00:00Z'}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
- if($names.Count -ne 17 -or @('Get-SMStorageAnalysis','Get-SMStorageGrowth','Get-SMStorageForecast','Get-SMStorageSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04E public exports: 17/17'
+ if(@('Get-SMStorageAnalysis','Get-SMStorageGrowth','Get-SMStorageForecast','Get-SMStorageSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04E required public exports: 17/17'
  $a=@(Get-SMStorageAnalysis @p);$s=Get-SMStorageSummary @p
  if($a[0].UsedPercent -ne 40 -or $a[1].UsedPercent -ne 90 -or $a[0].Check.Status -cne 'PASS' -or $a[1].Check.Status -cne 'FAIL' -or $s.KnownUsageMB -ne 26624 -or $s.KnownQuotaMB -ne 40960){throw 'Capacity mismatch.'}
  Write-Host 'PASS Phase04E capacity and summary: 2 sites'

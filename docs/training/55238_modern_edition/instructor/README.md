@@ -11,3 +11,11 @@ Publiczna warstwa metodyczna autorskiego kursu. Nie jest miejscem na poufne nota
 6. [Bramki jakości](../validation/Phase02A_Acceptance.md).
 
 W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywatne wskazówki prowadzącego i rozwiązania oceniane należy przechowywać oddzielnie. Phase 02K to przegląd. Zaliczenie 02A nie oznacza wykonania demonstracji.
+
+## Phase 02B – M01
+
+- [Wykład M01](modules/M01_Microsoft365_Administration.md)
+- [Service Health](demonstrations/DEMO-M01-01_ServiceHealth.md)
+- [Inventory](demonstrations/DEMO-M01-02_Inventory.md)
+- [Runbook](troubleshooting/M01_Runbook.md)
+- [Odbiór](../validation/Phase02B_Acceptance.md)

@@ -1,0 +1,4 @@
+FieldKey,DisplayName,TypeAsString,Required,TermSet,IntroducedIn
+F01,LAB55238 Department,TaxonomyFieldType,false,Departments,V1
+F02,LAB55238 Reference,Text,false,,V1
+F03,LAB55238 ReviewNote,Text,false,,V2

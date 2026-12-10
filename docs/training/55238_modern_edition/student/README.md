@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03I: fundament i LAB00–LAB08 są gotowe jako instrukcje; LAB09 oraz Capstone są planowane.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03J: fundament i LAB00–LAB09 są gotowe jako instrukcje; Capstone jest planowany.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -34,6 +34,8 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 ## Dzień 3 – laboratoria
 
 - [LAB08 – Microsoft Purview](labs/LAB08_Purview_InformationGovernance.md) – 55 min; [alternatywa offline](scenarios/LAB08_Offline.md). Bez aktywowania retencji, hold i enforcement DLP.
+
+- [LAB09 – Operational Administration](labs/LAB09_OperationalAdministration.md) – 40 min; [alternatywa offline](scenarios/LAB09_Offline.md).
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.

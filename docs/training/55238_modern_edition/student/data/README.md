@@ -28,3 +28,10 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [List Contract](LAB04_ListContract.csv): pięć pól szkoleniowych; internal names należy zweryfikować w rzeczywistej liście.
 - [Test Cases](LAB04_TestCases.csv): dziesięć oczekiwań, sześć kandydatów runtime i cztery tabletop. Reconcile jest wynikiem diagnostycznym, nie wartością RequestStatus.
 - [PurchaseRequests](PurchaseRequests.csv) pozostaje bez zmian; [Tabletop LAB04](../scenarios/LAB04_Offline.md).
+
+## LAB05 – taksonomia i propagacja
+
+- [Metadata Contract](LAB05_MetadataContract.csv): trzy pola, symboliczne klucze zamiast GUID.
+- [Propagation Matrix](LAB05_PropagationMatrix.csv): 24 oczekiwania V1/V2 po zakończeniu propagacji.
+- [Document Fixtures](LAB05_DocumentFixtures.csv): trzy definicje dokumentów, w tym dwa do LAB06. Nie są gotowymi plikami DOCX.
+- [Tabletop LAB05](../scenarios/LAB05_Offline.md). DepartmentTerms.csv bez zmian.

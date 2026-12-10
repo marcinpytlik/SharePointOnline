@@ -52,3 +52,35 @@ Zakończ sesje; zapisuj tylko agregaty, UTC, aliasy, decyzje i ograniczenia loka
 | C01 | cleanup | 10 |
 
 75/100, bramka bezpieczeństwa obowiązkowa. T02–T04 tabletop. T05/T06 wymagają rzeczywistych obserwacji dla runtime. Źródła odziedziczone z M08; ponowna weryfikacja przed delivery.
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Przygotuj analizę governance (T01–T04, tabletop)
+1. Otwórz https://purview.microsoft.com w zatwierdzonym profilu; potwierdź organizację i role. Prowadzący wskazuje przygotowaną witrynę LAB55238-M08-Compliance i okno zdarzeń.
+2. Otwórz lokalnie LAB08_GovernanceCases.csv. Dla każdego przypadku wpisz w Evidence typ etykiety, zakres plik/site, wymagane role, wpływ na dostęp i kontrolę pozytywną/negatywną.
+3. W Purview prowadzący pokazuje rozwiązanie Information Protection i widok Sensitivity labels, wyłącznie do odczytu. Nie wybieraj Create label, Publish ani zmian szyfrowania.
+4. Otwórz LAB08_RetentionCases.csv. Dla każdego wiersza zanotuj retain/delete, okres, początek okresu i zakres. W przypadku konfliktu retain 7 lat/delete 3 lata nie wyznaczaj konkretnej daty usunięcia bez pełnego kontekstu.
+5. Prowadzący pokazuje rozwiązania Data Lifecycle Management, Records Management oraz eDiscovery w portalu (o ile dostępne); nie otwieraj cudzych spraw. W scenariuszu blokady usunięcia witryny zapisz właściciela decyzji Compliance, możliwy hold/PHL i następny krok. Nie twórz polityki ani hold.
+**Expected result:** trzy oddzielne decyzje koncepcyjne; żadna aktywacja polityki.
+
+### Exercise 2 – DLP Simulation (T05)
+1. Prowadzący wybiera Data Loss Prevention > Policies i zatwierdzoną politykę testową. Odczytaj zakres witryny, warunek/klasyfikator, tryb Simulation i brak enforcement, policy tips oraz powiadomień. Nie edytuj ani nie zapisuj.
+2. W LAB55238-M08-Compliance otwórz syntetyczne M08DlpPositive.docx i M08DlpNegative.docx. Potwierdź, że pozytywny zawiera marker LAB55238-M08-DLP-TEST, negatywny go nie zawiera; nie dodawaj prawdziwych danych osobowych.
+3. W widoku wyników symulacji zatwierdzonej polityki sprawdź oba dokumenty i czas przetworzenia. Porównaj z LAB08_DlpCases.csv. Brak przygotowanego klasyfikatora lub opóźnienie = BLOCKED/NOT RUN.
+4. Zapisz tylko symboliczne identyfikatory i wynik Match/NoMatch. Nie włączaj enforcement.
+**Expected result:** pozytywna i negatywna kontrola, bez twierdzenia, że symulacja blokuje dostęp.
+
+### Exercise 3 – Audit (T06)
+1. Prowadzący przekazuje znane UTC operacji upload/access/modify na M08Audit.docx oraz zatwierdzone okno maks. 24 h w przeszłości.
+2. W Purview wybierz Audit > Search. Ustaw Start/End zgodnie z UTC, aktywności File uploaded/accessed/modified (nazwy mogą różnić się od kodów operacji), zakres i zatwierdzone konto/zasób, jeśli filtr jest dostępny. Uruchom Search wyłącznie w uzgodnionym zakresie.
+3. Otwórz wyniki zadania wyszukiwania, znajdź znane zdarzenie po nazwie dokumentu, operacji i czasie. Nie eksportuj surowych zdarzeń. Brak wyniku przy opóźnieniu ingest oznacza NOT RUN.
+4. W świeżym procesie uruchom blok Get-M08AuditSummary z sekcji 6. Wprowadź zatwierdzone UPN, domenę, site URL oraz UTC z +00:00. Porównaj agregat z oknem i zakresem; limit 5000 nie dowodzi kompletności.
+**Expected result:** potwierdzone znane zdarzenie i osobny agregat albo jawne ograniczenie.
+
+### Exercise 4 – Cleanup (E01/C01)
+1. Zapisz T01–T06, UTC, role symboliczne i ograniczenia. Nie kopiuj AuditData, UPN ani IP.
+2. Zamknij procesy i sesje. Nie usuwaj polityki, klasyfikatorów, PHL ani dokumentów pod hold; owner Compliance ustala dalszy cleanup.
+**Expected result:** raport lokalny, brak zmian polityk.

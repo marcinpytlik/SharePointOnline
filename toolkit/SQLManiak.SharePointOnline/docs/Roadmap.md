@@ -2,8 +2,8 @@
 
 | Phase | Scope | State |
 |---|---|---|
-| 04A | Module architecture and repository foundation | IMPLEMENTED – local acceptance pending |
-| 04B | Configuration and connection management | PLANNED |
+| 04A | Module architecture and repository foundation | LOCAL PASS |
+| 04B | Configuration and connection planning | IMPLEMENTED – local acceptance pending |
 | 04C | Tenant and site inventory | PLANNED |
 | 04D | Permissions and sharing analysis | PLANNED |
 | 04E | Storage and capacity monitoring | PLANNED |

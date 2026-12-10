@@ -76,7 +76,7 @@ Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwier
 4. B otwiera bezpośredni URL ponownie; A powtarza kontrolę. Jeśli B nadal ma dostęp, STOP.
 **Expected result:** B DENY → ALLOW → DENY, A stale ALLOW.
 
-### Exercise 3 – Storage i offboarding (T05–T06, E01)
+### Exercise 3 – Storage, offboarding i cleanup (T05–T06, E01)
 1. W osobnym procesie uruchom blok raportu z sekcji 5, podaj GUID i zatwierdzone konto. Zapisz ostatni dzień per SiteType, nie sumuj dni.
 2. Otwórz LAB03_Offboarding.md, dla każdego przypadku wpisz role, decyzje i kolejność do Evidence; rozdziel blokadę konta od przekazania danych i hold.
 3. Zamknij sesje; nie usuwaj OneDrive ani kont. Zapisz macierz A/B, status raportu i plan tabletop.

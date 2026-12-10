@@ -5,8 +5,9 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | Zasób | Lab | Owner | Zachowaj do |
 |---|---|---|---|
 | LAB55238-M02-Portal, LAB55238-M02-HR | LAB02 | prowadzący/site owner | koniec LAB02 lub Capstone wg decyzji |
+| LAB55238-M02-IT | LAB02 | prowadzący/site owner | koniec LAB02 lub Capstone wg decyzji |
 | LAB55238-M02-ACL | LAB02 | owner | koniec LAB02 |
-| disposable non-group/non-hub site M02 | LAB02 | prowadzący | restore i weryfikacja |
+| disposable non-group/non-hub site M02 | demo prowadzącego M02 | prowadzący | restore i weryfikacja |
 | testowe konta i OneDrive | LAB03 | prowadzący | koniec kursu |
 | LAB55238-M04-Purchases / PurchaseRequests | LAB04 | maker/owner | Capstone |
 | LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |

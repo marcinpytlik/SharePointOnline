@@ -2,7 +2,7 @@
 
 | Faza | Moduł bazowy | Oczekiwane demonstracje | Kryterium techniczne | Stan |
 |---|---|---|---|---|
-| 02B | [M01](../../01_Module.md) | DEMO-M01-01 role/health, 02 inventory | odczyt tenantowy, bez danych osobowych | PLANNED |
+| 02B | [M01](../../01_Module.md) | DEMO-M01-01 role/health, 02 inventory | odczyt tenantowy, bez danych osobowych | IMPLEMENTED – NOT RUN |
 | 02C | [M02](../../02_Module.md) | DEMO-M02-01 sites/hub, 02 ACL/sharing, 03 restore | test dostępu i odzyskania | PLANNED |
 | 02D | [M03](../../03_Module.md) | DEMO-M03-01 profile, 02 OneDrive | targeting nie zmienia ACL | PLANNED |
 | 02E | [M04](../../04_Module.md) | DEMO-M04-01 list, 02 approval, 03 DLP | approve/reject i historia | PLANNED |
@@ -13,4 +13,4 @@
 | 02J | [M09](../../09_Module.md) | DEMO-M09-01 baseline, 02 versions/restore | porównanie konfiguracji i odzyskanie | PLANNED |
 | 02K | Wszystkie | przegląd dokumentacji i zależności | kompletność, źródła, gotowość do testów | PLANNED |
 
-Identyfikatory są rezerwacją nazw, nie istniejącymi demonstracjami. Testy runtime w Phase 06, a doraźne smoke testy przy tworzeniu materiałów, jeśli tenant jest dostępny.
+Identyfikatory faz 02C–02J są rezerwacją nazw; demonstracje M01 istnieją, lecz nie zostały uruchomione. Testy runtime w Phase 06, a doraźne smoke testy przy tworzeniu materiałów, jeśli tenant jest dostępny.

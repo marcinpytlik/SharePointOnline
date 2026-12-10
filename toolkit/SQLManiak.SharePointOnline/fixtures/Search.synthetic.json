@@ -1,0 +1,114 @@
+[
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "Complete": true,
+    "Schema": [
+      {
+        "Id": "Reference",
+        "CrawledProperty": "ows_LabReference",
+        "ManagedProperty": "RefinableString01",
+        "Alias": "LABReference",
+        "Queryable": true,
+        "Mapped": true
+      }
+    ],
+    "Probes": [
+      {
+        "Id": "PublicA",
+        "DocumentId": "Public",
+        "Actor": "A",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "PublicB",
+        "DocumentId": "Public",
+        "Actor": "B",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "RestrictedA",
+        "DocumentId": "Restricted",
+        "Actor": "A",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "RestrictedB",
+        "DocumentId": "Restricted",
+        "Actor": "B",
+        "ExpectedAccess": "DENY",
+        "Direct": "DENY",
+        "FileQuery": "NOT_FOUND",
+        "PropertyQuery": "NOT_FOUND",
+        "Complete": true
+      }
+    ]
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "Complete": true,
+    "Schema": [
+      {
+        "Id": "Reference",
+        "CrawledProperty": "ows_LabReference",
+        "ManagedProperty": "RefinableString01",
+        "Alias": "LABReference",
+        "Queryable": true,
+        "Mapped": true
+      }
+    ],
+    "Probes": [
+      {
+        "Id": "PublicA",
+        "DocumentId": "Public",
+        "Actor": "A",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "PublicB",
+        "DocumentId": "Public",
+        "Actor": "B",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "RestrictedA",
+        "DocumentId": "Restricted",
+        "Actor": "A",
+        "ExpectedAccess": "ALLOW",
+        "Direct": "ALLOW",
+        "FileQuery": "FOUND",
+        "PropertyQuery": "NOT_FOUND",
+        "Complete": true
+      },
+      {
+        "Id": "RestrictedB",
+        "DocumentId": "Restricted",
+        "Actor": "B",
+        "ExpectedAccess": "DENY",
+        "Direct": "DENY",
+        "FileQuery": "NOT_FOUND",
+        "PropertyQuery": "NOT_FOUND",
+        "Complete": true
+      }
+    ]
+  }
+]

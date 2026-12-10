@@ -154,4 +154,44 @@ Write-Host 'PASS LAB04 files: 5/5'
 Write-Host 'PASS LAB04 list contract: 5/5'
 Write-Host 'PASS LAB04 test cases: 10/10 (6 runtime candidates, 4 tabletop)'
 Write-Host 'PASS LAB04 purchase rule consistency: 4/4'
-Write-Host 'PASS Student Edition regression: LAB00-LAB04; runtime not assessed.'
+$lab05 = @('labs/LAB05_Taxonomy_ManagedMetadata.md','scenarios/LAB05_Offline.md','data/LAB05_MetadataContract.csv','data/LAB05_PropagationMatrix.csv','data/LAB05_DocumentFixtures.csv')
+foreach ($p in $lab05) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB05 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab05[0]) -Raw -Encoding UTF8
+foreach ($marker in @('35 min','Get-M05ContentTypeSchema.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB05 marker: $marker" }
+}
+$metadata = @(Import-Csv -LiteralPath (Join-Path $student $lab05[2]))
+if ($metadata.Count -ne 3 -or ($metadata[0].PSObject.Properties.Name -join ',') -cne 'FieldKey,DisplayName,TypeAsString,Required,TermSet,IntroducedIn') { throw 'Invalid LAB05 metadata schema.' }
+$expectedMetadata = @('F01|LAB55238 Department|TaxonomyFieldType|false|Departments|V1','F02|LAB55238 Reference|Text|false||V1','F03|LAB55238 ReviewNote|Text|false||V2')
+$actualMetadata = @($metadata | ForEach-Object { '{0}|{1}|{2}|{3}|{4}|{5}' -f $_.FieldKey,$_.DisplayName,$_.TypeAsString,$_.Required,$_.TermSet,$_.IntroducedIn })
+if (($actualMetadata -join ';') -cne ($expectedMetadata -join ';')) { throw 'Invalid LAB05 metadata contract.' }
+$propagation = @(Import-Csv -LiteralPath (Join-Path $student $lab05[3]))
+if ($propagation.Count -ne 24 -or ($propagation[0].PSObject.Properties.Name -join ',') -cne 'Version,Site,Scope,FieldKey,Expected') { throw 'Invalid LAB05 propagation schema.' }
+foreach ($version in @('V1','V2')) {
+ foreach ($site in @('HR','IT')) {
+  foreach ($scope in @('Site','Library')) {
+   foreach ($field in @('F01','F02','F03')) {
+    $rows = @($propagation | Where-Object { $_.Version -ceq $version -and $_.Site -ceq $site -and $_.Scope -ceq $scope -and $_.FieldKey -ceq $field })
+    $expected = if ($version -eq 'V1' -and $field -eq 'F03') { 'Absent' } else { 'Present' }
+    if ($rows.Count -ne 1 -or $rows[0].Expected -cne $expected) { throw "Invalid LAB05 propagation: $version/$site/$scope/$field" }
+   }
+  }
+ }
+}
+$docs = @(Import-Csv -LiteralPath (Join-Path $student $lab05[4]))
+if ($docs.Count -ne 3 -or ($docs[0].PSObject.Properties.Name -join ',') -cne 'Site,Library,FileName,Department,Reference,AccessA,AccessB') { throw 'Invalid LAB05 document schema.' }
+$expectedDocs = @('HR|LabDocuments|M06Public.docx|HR|LAB-M06-PUBLIC|ALLOW|ALLOW','HR|LabDocuments|M06Restricted.docx|HR|LAB-M06-RESTRICTED|ALLOW|DENY','IT|LabDocuments|M05ITPolicy.docx|IT|LAB-M05-IT|NOT_TESTED|NOT_TESTED')
+$actualDocs = @($docs | ForEach-Object { '{0}|{1}|{2}|{3}|{4}|{5}|{6}' -f $_.Site,$_.Library,$_.FileName,$_.Department,$_.Reference,$_.AccessA,$_.AccessB })
+if (($actualDocs -join ';') -cne ($expectedDocs -join ';')) { throw 'Invalid LAB05 document fixtures.' }
+$termLabels = @((Import-Csv -LiteralPath (Join-Path $student 'data/DepartmentTerms.csv')).Label)
+foreach ($doc in $docs) {
+ if ($termLabels -cnotcontains $doc.Department) { throw "Unknown department: $($doc.Department)" }
+}
+Write-Host 'PASS LAB05 files: 5/5'
+Write-Host 'PASS LAB05 metadata contract: 3/3'
+Write-Host 'PASS LAB05 propagation matrix: 24/24'
+Write-Host 'PASS LAB05 document fixtures: 3/3 (LAB06 dependencies)'
+Write-Host 'PASS Student Edition regression: LAB00-LAB05; runtime not assessed.'

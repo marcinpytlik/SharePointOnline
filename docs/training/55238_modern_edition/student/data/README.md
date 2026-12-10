@@ -49,3 +49,11 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [Lifecycle Matrix](LAB07_LifecycleMatrix.csv): osiem oczekiwań wdrożenia i powrotu.
 - [API Review](LAB07_ApiReview.csv): cztery scenariusze bez nadawania zgód.
 - [Legacy Migration](LAB07_LegacyMigration.csv): cztery wzorce migracji; [Tabletop LAB07](../scenarios/LAB07_Offline.md).
+
+## LAB08 – Microsoft Purview
+
+- [Governance](LAB08_GovernanceCases.csv): sześć decyzji klasyfikacji, hold i PHL.
+- [Retention](LAB08_RetentionCases.csv): pięć scenariuszy; lata to dane szkoleniowe, nie wymagania prawne.
+- [DLP](LAB08_DlpCases.csv): cztery oczekiwania, tylko simulation może być obserwowana runtime.
+- [Audit summary](LAB08_AuditSummary.csv): trzy agregaty syntetyczne, 8 zwróconych rekordów, 1 poza zakresem, 1 duplikat, 6 unikatowych dopasowań. Nie sumować powtarzanych liczników.
+- [Audit diagnostics](LAB08_AuditCases.csv): pięć decyzji; [Tabletop LAB08](../scenarios/LAB08_Offline.md).

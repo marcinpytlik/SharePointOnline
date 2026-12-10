@@ -5,7 +5,7 @@ function Get-SMToolkitInfo {
   Name = 'SQLManiak.SharePointOnline'
   Version = $script:ToolkitVersion
   ResultSchemaVersion = $script:ResultSchemaVersion
-  Phase = '04G'
+  Phase = '04H'
   RuntimeEnabled = $false
   PowerShellVersion = $PSVersionTable.PSVersion.ToString()
   CapturedUtc = [datetime]::UtcNow.ToString('o')

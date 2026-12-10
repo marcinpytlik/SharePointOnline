@@ -1,0 +1,17 @@
+RequirementId,Domain,SourceLab,Requirement,Mode,Points
+B01,Sites,LAB02,Portal and IT team site with approved navigation,Runtime,8
+B02,Sites,LAB02,Ordinary accounts A and B verified against ACL,Runtime,8
+B03,Sites,LAB03,Targeting is not authorization; OneDrive handoff plan,Tabletop,4
+B04,Metadata,LAB05,Approved Document-derived content type and field identity,Runtime,10
+B05,Metadata,LAB05,Document classification and versioning verified,Runtime,10
+B06,Automation,LAB04,Ticket list schema and purchase process contract,Runtime,5
+B07,Automation,LAB04,Positive and boundary purchase decisions,Runtime,10
+B08,Automation,LAB04,Timeout duplicate and failed log reconciliation,Tabletop,5
+B09,Search,LAB06,Scoped filename and mapped metadata query,Runtime,5
+B10,Search,LAB06,Positive controls and restricted result absence,Runtime,10
+B11,Governance,LAB07,SPFx package and API review,Tabletop,4
+B12,Governance,LAB08,Retention hold and DLP design,Tabletop,6
+B13,Governance,LAB08,Bounded audit evidence with known event,Runtime,4
+B14,Governance,LAB01,Independent Service Health evidence,Runtime,3
+B15,Governance,LAB09,Baseline drift and health assessment,Runtime,4
+B16,Governance,LAB09,Recovery evidence and owner handover,Runtime,4

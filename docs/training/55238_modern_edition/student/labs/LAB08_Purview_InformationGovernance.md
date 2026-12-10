@@ -84,3 +84,5 @@ Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwier
 1. Zapisz T01–T06, UTC, role symboliczne i ograniczenia. Nie kopiuj AuditData, UPN ani IP.
 2. Zamknij procesy i sesje. Nie usuwaj polityki, klasyfikatorów, PHL ani dokumentów pod hold; owner Compliance ustala dalszy cleanup.
 **Expected result:** raport lokalny, brak zmian polityk.
+
+Dokumentacja: https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-get-started ; https://learn.microsoft.com/en-us/purview/audit-search .

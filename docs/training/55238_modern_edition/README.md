@@ -22,4 +22,8 @@ Istniejące narzędzia repo pozostają dostępne; nie zakładaj, że skrypty leg
 
 ## Instructor Edition
 
-[Fundament metodyczny Phase 02A](instructor/README.md) · [Kryteria odbioru](validation/Phase02A_Acceptance.md). Materiały w tym publicznym repo nie są poufne; pełne moduły powstaną w kolejnych fazach.
+[Instructor Edition](instructor/README.md) · [Przegląd Phase 02K](validation/Phase02K_Review.md). Phase 02 scalona do main; użytkownik potwierdził test składni 12/12 na merge a3769f3. Runtime NOT RUN; materiały publiczne, wersja robocza.
+
+## Student Edition
+
+[Start i LAB00](student/README.md) · [Mapa laboratoriów](student/architecture/Lab_Map.md) · [Odbiór Phase 03A](validation/Phase03A_Acceptance.md). Foundation gotowy; LAB01–LAB09 i Capstone planowane.

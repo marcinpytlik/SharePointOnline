@@ -15,7 +15,12 @@ function ReadPart($zip,$name){
  $e=$zip.GetEntry($name)
  if($null -eq $e){throw "Missing OOXML part: $name"}
  $reader=[IO.StreamReader]::new($e.Open())
- try{[xml]$reader.ReadToEnd()}finally{$reader.Dispose()}
+ try{
+  $xmlDoc=[System.Xml.XmlDocument]::new()
+  $xmlDoc.XmlResolver=$null
+  $xmlDoc.LoadXml($reader.ReadToEnd())
+  return ,$xmlDoc
+ }finally{$reader.Dispose()}
 }
 try{
  $hashes=@(& $generator -OutputDirectory $dir)
@@ -27,7 +32,11 @@ try{
   try{
    $null=ReadPart $zip '[Content_Types].xml';$null=ReadPart $zip '_rels/.rels'
    $doc=ReadPart $zip 'word/document.xml'
-   $marker=$doc.InnerText.Contains('LAB55238-M08-DLP-TEST')
+   if($doc -isnot [System.Xml.XmlDocument] -or $null -eq $doc.DocumentElement){throw "Invalid document XML: $name"}
+   $textNodes=@($doc.SelectNodes("//*[local-name()='t' and namespace-uri()='http://schemas.openxmlformats.org/wordprocessingml/2006/main']"))
+   if($textNodes.Count -eq 0){throw "No document text: $name"}
+   $bodyText=($textNodes | ForEach-Object {$_.get_InnerText()}) -join ' '
+   $marker=$bodyText.Contains('LAB55238-M08-DLP-TEST')
    if($marker -ne ($name -eq 'M08DlpPositive')){throw 'DLP marker mismatch.'}
   }finally{$zip.Dispose()}
  }
@@ -35,7 +44,8 @@ try{
  try{
   foreach($part in @('[Content_Types].xml','_rels/.rels','xl/workbook.xml','xl/_rels/workbook.xml.rels')){$null=ReadPart $zip $part}
   $sheet=ReadPart $zip 'xl/worksheets/sheet1.xml'
-  $values=@($sheet.SelectNodes("//*[local-name()='c' and starts-with(@r,'B')]/*[local-name()='v']") | ForEach-Object InnerText)
+  if($sheet -isnot [System.Xml.XmlDocument] -or $null -eq $sheet.DocumentElement){throw 'Invalid worksheet XML.'}
+  $values=@($sheet.SelectNodes("//*[local-name()='c' and starts-with(@r,'B')]/*[local-name()='v']") | ForEach-Object {$_.get_InnerText()})
   if(($values -join ',') -ne '300,1000,2500,5000'){throw 'Purchase amount mismatch.'}
  }finally{$zip.Dispose()}
  $rejected=$false

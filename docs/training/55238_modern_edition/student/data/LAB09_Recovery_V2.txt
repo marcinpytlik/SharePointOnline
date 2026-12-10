@@ -1,0 +1,3 @@
+LAB55238-M09 synthetic recovery document
+Version: V2
+Content: Modified training content.

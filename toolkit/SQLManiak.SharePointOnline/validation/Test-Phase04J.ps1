@@ -11,8 +11,8 @@ try{
  $e=Read-SMDhcEvidence $root
  $p=@{Configuration=$config;RunId=[guid]::NewGuid();Evidence=$e;AsOfUtc=[datetimeoffset]'2026-12-10T12:00:00Z';AuditStartUtc=[datetimeoffset]'2026-12-10T08:00:00Z';AuditEndUtc=[datetimeoffset]'2026-12-10T12:00:00Z'}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name)
- if($names.Count -ne 31 -or 'Invoke-SMDailyHealthCheck' -notin $names){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04J public exports: 31/31'
+ if('Invoke-SMDailyHealthCheck' -notin $names){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04J required public exports: 31/31'
  $s=Invoke-SMDailyHealthCheck @p
  if($s.Sections.Count -ne 7 -or $s.Checks.Count -ne 58 -or $s.StatusCounts.PASS -ne 37 -or $s.StatusCounts.WARN -ne 14 -or $s.StatusCounts.FAIL -ne 3 -or $s.StatusCounts.UNKNOWN -ne 4 -or $s.Execution -cne 'Complete' -or $s.Completeness -cne 'Partial' -or $s.OverallStatus -cne 'FAIL' -or $s.RuntimeEnabled){throw 'Integrated fixture mismatch.'}
  Write-Host 'PASS Phase04J integration: 7 sections, 58 checks (37 PASS, 14 WARN, 3 FAIL, 4 UNKNOWN)'

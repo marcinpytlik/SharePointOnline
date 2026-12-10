@@ -56,3 +56,28 @@ A usuwa wyłącznie utworzony testowy link/grant; sprawdza Manage access i B pon
 
 ## Źródła
 Odziedziczone z M03, ponowna weryfikacja przed delivery: https://learn.microsoft.com/en-us/sharepoint/user-profile-sync ; https://learn.microsoft.com/en-us/graph/api/reportroot-getonedriveusagestorage?view=graph-rest-1.0 ; https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion ; https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts .
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Profile i targeting (T01–T03)
+1. W A i B otwórz stronę LAB55238-M03-Profiles bezpośrednio; obaj mają Read. Sprawdź link kierowany do A, zapisz widoczność niezależnie od dostępu do strony.
+2. Prowadzący: https://entra.microsoft.com > Identity > Users > All users > zatwierdzone konto > Properties; odczytaj Department i Job title.
+3. SharePoint admin center > More features > User profiles > Open > Manage User Profiles; wyszukaj to samo konto, odczytaj właściwości bez zapisu. Zanotuj różnice i UTC.
+4. A: w Microsoft 365 wybierz app launcher > OneDrive > My files. Znajdź M03Share.txt; sprawdź właściciela i treść. B otwiera zatwierdzony bezpośredni URL przed grantem: DENY.
+**Expected result:** profile odczytane, targeting odróżniony od ACL, plik dostępny tylko A.
+
+### Exercise 2 – Udostępnij i odwołaj (T04, C01)
+1. A zaznacza M03Share.txt > Share > Link settings (koło zębate). Wybierz Specific people / People you choose oraz Can view, Apply. Wpisz wyłącznie zatwierdzone konto B, sprawdź odbiorcę, Send lub Copy link zgodnie z instrukcją prowadzącego.
+2. B otwiera link w osobnym profilu. Oczekuj odczytu, nie edycji. Nie rozszerzaj zakresu, gdy polityka blokuje operację.
+3. A: zaznacz plik > Manage access > Links. Odszukaj nowo utworzony link, usuń tylko ten link i ewentualny nowy grant B po potwierdzeniu baseline.
+4. B otwiera bezpośredni URL ponownie; A powtarza kontrolę. Jeśli B nadal ma dostęp, STOP.
+**Expected result:** B DENY → ALLOW → DENY, A stale ALLOW.
+
+### Exercise 3 – Storage i offboarding (T05–T06, E01)
+1. W osobnym procesie uruchom blok raportu z sekcji 5, podaj GUID i zatwierdzone konto. Zapisz ostatni dzień per SiteType, nie sumuj dni.
+2. Otwórz LAB03_Offboarding.md, dla każdego przypadku wpisz role, decyzje i kolejność do Evidence; rozdziel blokadę konta od przekazania danych i hold.
+3. Zamknij sesje; nie usuwaj OneDrive ani kont. Zapisz macierz A/B, status raportu i plan tabletop.
+**Expected result:** raport z ograniczeniami i plan offboardingu bez zmian konta.

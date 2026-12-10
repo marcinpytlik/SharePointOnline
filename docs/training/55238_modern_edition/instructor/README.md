@@ -86,3 +86,12 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Macierz licencji](licensing/M08_Purview_Matrix.md)
 - [Runbook](troubleshooting/M08_Runbook.md)
 - [Odbiór](../validation/Phase02I_Acceptance.md)
+
+## Phase 02J – M09
+
+- [Wykład M09](modules/M09_OperationalAdministration.md)
+- [Baseline](demonstrations/DEMO-M09-01_Baseline.md)
+- [Restore](demonstrations/DEMO-M09-02_Restore.md)
+- [Daily Health Check](demonstrations/DEMO-M09-03_DailyHealthCheck.md)
+- [Runbook](troubleshooting/M09_Runbook.md)
+- [Odbiór](../validation/Phase02J_Acceptance.md)

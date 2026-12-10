@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03G: fundament i LAB00–LAB06 są gotowe jako instrukcje; LAB07–LAB09 oraz Capstone są planowane.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03H: fundament i LAB00–LAB07 są gotowe jako instrukcje; LAB08–LAB09 oraz Capstone są planowane.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -28,6 +28,8 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 - [LAB05 – Taxonomy & Managed Metadata](labs/LAB05_Taxonomy_ManagedMetadata.md) – 35 min; [alternatywa offline](scenarios/LAB05_Offline.md).
 
 - [LAB06 – Microsoft Search](labs/LAB06_MicrosoftSearch.md) – 30 min; [alternatywa offline](scenarios/LAB06_Offline.md).
+
+- [LAB07 – SPFx & App Management](labs/LAB07_SPFx_AppManagement.md) – 40 min; [alternatywa offline](scenarios/LAB07_Offline.md). Pakiety sppkg nie są dostarczone.
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.

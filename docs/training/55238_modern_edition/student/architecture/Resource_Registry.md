@@ -20,7 +20,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
 | LAB55238-M07-Apps / site catalog, testowa strona i aplikacja | LAB07 | prowadzący | cleanup wyłącznie testowej aplikacji po LAB07 |
 | pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | NOT PROVIDED; przygotować i zweryfikować przed runtime |
-| LAB55238-M08-Compliance | LAB08 | compliance/owner | koniec kursu zgodnie z polityką |
+| LAB55238-M08-Compliance, M08Audit.docx, M08DlpPositive.docx, M08DlpNegative.docx | LAB08 | compliance/owner | koniec kursu zgodnie z polityką; pliki do przygotowania |
+| zatwierdzona izolowana symulacja DLP i klasyfikator | LAB08 | compliance | NOT PROVIDED; read-only, cleanup tylko po zatwierdzeniu |
 | LAB55238-M09-Ops | LAB09 | owner | recovery validation |
 | LAB55238-Portal, LAB55238-IT, LAB55238-Projects | Capstone | owner | final review |
 

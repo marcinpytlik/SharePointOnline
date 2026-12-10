@@ -26,4 +26,4 @@ Istniejące narzędzia repo pozostają dostępne; nie zakładaj, że skrypty leg
 
 ## Student Edition
 
-[Start i LAB00](student/README.md) · [Mapa laboratoriów](student/architecture/Lab_Map.md) · [Odbiór Phase 03A](validation/Phase03A_Acceptance.md). Foundation i LAB01 gotowe jako instrukcje; [LAB01](student/labs/LAB01_Microsoft365_Administration.md), [odbiór 03B](validation/Phase03B_Acceptance.md). [LAB02](student/labs/LAB02_Sites_Hubs_Permissions.md) gotowy jako instrukcja; [odbiór 03C](validation/Phase03C_Acceptance.md). LAB03–LAB09 i Capstone planowane.
+[Start i LAB00](student/README.md) · [Mapa laboratoriów](student/architecture/Lab_Map.md) · [Odbiór Phase 03A](validation/Phase03A_Acceptance.md). Foundation i LAB01 gotowe jako instrukcje; [LAB01](student/labs/LAB01_Microsoft365_Administration.md), [odbiór 03B](validation/Phase03B_Acceptance.md). [LAB02](student/labs/LAB02_Sites_Hubs_Permissions.md) gotowy jako instrukcja; [odbiór 03C](validation/Phase03C_Acceptance.md). [LAB03](student/labs/LAB03_UserProfiles_OneDrive.md) gotowy jako instrukcja; [odbiór 03D](validation/Phase03D_Acceptance.md). LAB04–LAB09 i Capstone planowane.

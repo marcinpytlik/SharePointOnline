@@ -13,4 +13,4 @@ Przed cleanup sprawdź rejestr zasobów, ownera, zależności, zatwierdzenie i r
 | 7 | Przegląd tymczasowych dostępów | tylko zatwierdzone granty |
 | 8 | Usuń zatwierdzone zasoby labu lub przekaż ownerowi | hold/retencja mają pierwszeństwo |
 
-Nie usuwaj OneDrive ani kont, nie zwalniaj hold, nie czyść drugiego kosza. M05 zasoby pozostają do LAB06, wspólne zasoby do Capstone. Status per zasób: CLEANED, RETAINED, BLOCKED lub NOT RUN. Zakończ sesje administracyjne; dowody lokalne wg polityki organizatora.
+Nie usuwaj OneDrive ani kont, nie zwalniaj hold, nie czyść drugiego kosza. M05/M06 zasoby pozostają do Capstone, jeśli projekt korzysta z nich; prowadzący zatwierdza odroczenie cleanup i zachowanie ACL, metadanych i mapowania. Wspólne zasoby zachowaj do Capstone. Status per zasób: CLEANED, RETAINED, BLOCKED lub NOT RUN. Zakończ sesje administracyjne; dowody lokalne wg polityki organizatora.

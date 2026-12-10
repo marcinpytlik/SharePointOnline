@@ -2,6 +2,10 @@
 
 Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L: przegląd techniczny i końcowa regresja offline PASS (test użytkownika po hotfix 2f1e272). Runtime NOT RUN.
 
+## Instrukcje krok po kroku (Phase 03M)
+
+Wszystkie LAB00–LAB09 i CAPSTONE mają sekcję **Instrukcja wykonawcza krok po kroku – Phase 03M**. Przeczytaj najpierw wymagania i STOP, następnie wykonaj Exercises; bloki poleceń w pierwotnej części pozostają obowiązujące. Nie wykonuj obu części jako dwóch osobnych przebiegów. [Standard instrukcji](architecture/Lab_Manual_Standard.md) · [Walidacja Phase03M](../validation/Test-Phase03M.ps1) · [Odbiór](../validation/Phase03M_Acceptance.md). Local acceptance pending; runtime NOT RUN.
+
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
 2. [LAB00 – Preflight](labs/LAB00_Preflight.md).

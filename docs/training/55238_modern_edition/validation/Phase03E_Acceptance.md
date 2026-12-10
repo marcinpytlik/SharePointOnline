@@ -8,3 +8,6 @@ LAB04 45 min, prebuilt flow design, offline scenario and fixtures implemented; a
 - Runtime gate: approved prebuilt flow, Graph consent, test accounts, decisions/log, negative input, reconciliation/cleanup; no real procurement or policy change.
 - Production-grade concurrency/idempotency and recovery not implemented. Verify sources and connector behavior before delivery.
 Next Phase 03F after local acceptance.
+
+## Local acceptance
+User reported PASS at d18ccaa: 12/12 syntax, 14 foundation files, 96 links, 11 blocks / 470 minutes, LAB00–LAB04 regression, LAB04 files 5/5, contract 5/5, cases 10/10 and purchase rule 4/4; clean working tree. Runtime NOT RUN.

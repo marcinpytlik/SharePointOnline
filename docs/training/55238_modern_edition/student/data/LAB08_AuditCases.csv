@@ -1,0 +1,6 @@
+CaseId,Observation,ExpectedDecision
+A01,Known event missing,CheckIngestScopeAndRole
+A02,ReturnedRecords reaches 5000,NarrowIntervalIncomplete
+A03,Organization verification fails,StopAndCheckConnection
+A04,Zero matches,Inconclusive
+A05,Known event found in portal and aggregate plausible,BoundedDiagnosticEvidence

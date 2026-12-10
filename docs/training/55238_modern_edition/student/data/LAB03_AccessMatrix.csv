@@ -1,0 +1,11 @@
+Phase,Resource,Actor,Expected
+Prepared,TargetedLink,A,VISIBLE
+Prepared,TargetedLink,B,HIDDEN
+Prepared,TargetPage,A,ALLOW
+Prepared,TargetPage,B,ALLOW
+Before,OneDriveFile,A,ALLOW
+Before,OneDriveFile,B,DENY
+Shared,OneDriveFile,A,ALLOW
+Shared,OneDriveFile,B,ALLOW
+Rollback,OneDriveFile,A,ALLOW
+Rollback,OneDriveFile,B,DENY

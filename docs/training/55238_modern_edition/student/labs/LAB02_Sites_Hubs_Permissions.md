@@ -56,3 +56,30 @@ Czy hub nadaje ACL? Czy ukrycie linku chroni dokument? Czy B może czytać witry
 
 ## Źródła
 Odziedziczone z M02, ponowna weryfikacja przed delivery: https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites ; https://learn.microsoft.com/sharepoint/modern-experience-sharing-permissions ; https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview .
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Baseline i hub (T01–T03)
+1. Otwórz zatwierdzone URL Portal, HR, IT, ACL; sprawdź konto. W A/B otwórz Test.txt i HR bezpośrednio, zapisz macierz przed zmianą.
+2. Prowadzący: Microsoft 365 admin center > Show all > Admin centers > SharePoint > Sites > Active sites. Wyszukaj LAB55238-M02-Portal, zaznacz jeden wiersz, sprawdź URL i typ Communication Site.
+3. Jeżeli nie jest hubem, w pasku poleceń wybierz Hub > Register as hub site. Nazwa Contoso Enterprise Portal; w polu osób mogących kojarzyć witryny wskaż wyłącznie zatwierdzonych ownerów. Nie pozostawiaj otwartego zakresu. Zapisz. Jeśli już hub, nie rejestruj ponownie.
+4. W Active sites zaznacz HR > Hub > Associate with a hub > wybierz zatwierdzony Portal > Save; powtórz IT. Zapisz poprzednie asocjacje. Nie włączaj synchronizacji uprawnień.
+5. Owner otwiera Portal, przy nawigacji wybiera Edit > Add link, Display name HR, URL zatwierdzonej witryny HR > OK > Save. Sprawdź link, następnie bezpośredni URL HR w A i B.
+**Expected result:** HR i IT powiązane z hubem, A czyta HR, B nadal DENY.
+
+### Exercise 2 – Zmiana ACL biblioteki (T04–T06)
+1. Owner: otwórz ACL > LabDocuments > Settings (koło zębate) > Library settings (w razie potrzeby More library settings) > Permissions for this document library. Zapisz grupy i dziedziczenie.
+2. Potwierdź dostęp ownera, A jako Member, B wyłącznie jako Visitor. Jeśli istnieją inne granty, STOP.
+3. Wybierz Stop Inheriting Permissions > OK. Zaznacz wyłącznie przypisanie Visitors w bibliotece > Remove User Permissions > potwierdź. Nie usuwaj grupy z witryny.
+4. W A/B otwórz bezpośrednio witrynę ACL i Test.txt. A ALLOW/ALLOW, B ALLOW/DENY. W HR A ALLOW, B DENY. Porównaj z macierzą CSV.
+5. Prowadzący odczytuje Sharing w SharePoint admin center > Policies > Sharing oraz ustawienia wybranej witryny Active sites > Settings > More sharing settings (lub odpowiedni panel). Uruchom skrypt z sekcji 5, jeśli zatwierdzony. Nie klikaj Save.
+**Expected result:** zmiana dotyczy wyłącznie biblioteki; sharing ceiling nie jest dowodem efektywnego dostępu.
+
+### Exercise 3 – Rollback (C01/E01)
+1. W uprawnieniach LabDocuments wybierz Delete unique permissions i potwierdź wyłącznie po sprawdzeniu, że nie ma nowych wyjątków do zachowania.
+2. B ponownie otwiera Test.txt; oczekuj ALLOW, A nadal ALLOW.
+3. Owner edytuje nawigację Portal i usuwa tylko dodany link. Prowadzący w Active sites przywraca poprzednie asocjacje HR/IT. Wyrejestruje hub tylko jeśli utworzony w tym labie i brak zależności.
+4. Zapisz rzeczywiste wyniki przed/po i UTC. Nie usuwaj witryn. Jeśli propagacja trwa, odnotuj odroczony cleanup.

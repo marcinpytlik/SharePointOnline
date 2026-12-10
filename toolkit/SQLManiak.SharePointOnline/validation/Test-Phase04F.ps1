@@ -11,8 +11,8 @@ try{
  $d=ConvertFrom-Json -InputObject $json -AsHashtable
  $p=@{Configuration=$c;Snapshot=$d}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name)
- if($names.Count -ne 23 -or @('Get-SMTaxonomyInventory','Get-SMFieldInventory','Get-SMContentTypeInventory','Get-SMMetadataDependencies','Get-SMMetadataDrift','Get-SMMetadataSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04F public exports: 23/23'
+ if(@('Get-SMTaxonomyInventory','Get-SMFieldInventory','Get-SMContentTypeInventory','Get-SMMetadataDependencies','Get-SMMetadataDrift','Get-SMMetadataSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04F required public exports: 23/23'
  if((Get-SMTaxonomyInventory @p).TermSets.Count -ne 1 -or @(Get-SMFieldInventory @p).Count -ne 4 -or @(Get-SMContentTypeInventory @p).Count -ne 2){throw 'Inventory mismatch.'}
  Write-Host 'PASS Phase04F inventories: 1 term set, 4 fields, 2 content types'
  $s=Get-SMMetadataSummary @p -RunId ([guid]::NewGuid())

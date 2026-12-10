@@ -363,4 +363,68 @@ Write-Host 'PASS LAB08 retention cases: 5/5'
 Write-Host 'PASS LAB08 DLP cases: 4/4'
 Write-Host 'PASS LAB08 audit summary: 3/3 (6 unique matched records)'
 Write-Host 'PASS LAB08 audit diagnostics: 5/5'
-Write-Host 'PASS Student Edition regression: LAB00-LAB08; runtime not assessed.'
+$lab09 = @('labs/LAB09_OperationalAdministration.md','scenarios/LAB09_Offline.md','data/LAB09_Baseline.json','data/LAB09_Current.json','data/LAB09_DriftCases.csv','data/LAB09_HealthCases.csv','data/LAB09_Recovery_V1.txt','data/LAB09_Recovery_V2.txt','data/LAB09_RecoveryCases.csv','data/LAB09_IncidentCases.csv')
+foreach ($p in $lab09) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB09 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab09[0]) -Raw -Encoding UTF8
+foreach ($marker in @('40 min','Get-M09TenantBaseline.ps1','Compare-M09TenantBaseline.ps1','Get-M09DailyHealthCheck.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB09 marker: $marker" }
+}
+$compare = Join-Path $root 'scripts/Compare-M09TenantBaseline.ps1'
+$baselineFile = Join-Path $student $lab09[2]
+$currentFile = Join-Path $student $lab09[3]
+$expectedDrift = @('SharingCapability|DRIFT','OneDriveSharingCapability|MATCH','DefaultSharingLinkType|MATCH','DefaultLinkPermission|DRIFT','StorageQuota|MATCH')
+Assert-Lab08Fixture (Join-Path $student $lab09[4]) 'Setting,ExpectedStatus' $expectedDrift
+$actualDrift = @(& $compare -BaselinePath $baselineFile -CurrentPath $currentFile)
+if ((@($actualDrift | ForEach-Object { '{0}|{1}' -f $_.Setting,$_.Status }) -join ';') -cne ($expectedDrift -join ';')) { throw 'LAB09 actual baseline comparison failed.' }
+$tempDir = Join-Path ([IO.Path]::GetTempPath()) ('LAB09-' + [guid]::NewGuid().ToString())
+[void](New-Item -ItemType Directory -Path $tempDir)
+try {
+ foreach ($test in @('DifferentHost','MissingSetting')) {
+  $bad = Get-Content -LiteralPath $currentFile -Raw | ConvertFrom-Json
+  if ($test -eq 'DifferentHost') { $bad.TenantAdminHost = 'different-example-admin.sharepoint.com'; $expectedError = 'Different tenant hosts.' }
+  else { $bad.Settings.PSObject.Properties.Remove('StorageQuota'); $expectedError = 'Unexpected settings count.' }
+  $badPath = Join-Path $tempDir ($test + '.json')
+  $bad | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $badPath -Encoding UTF8
+  $rejected = $false
+  try { $null = & $compare -BaselinePath $baselineFile -CurrentPath $badPath }
+  catch { if ($_.Exception.Message -ne $expectedError) { throw }; $rejected = $true }
+  if (-not $rejected) { throw "LAB09 negative comparison accepted: $test" }
+ }
+ $v1 = Join-Path $student $lab09[6]
+ $v2 = Join-Path $student $lab09[7]
+ $hash1 = (Get-FileHash -LiteralPath $v1 -Algorithm SHA256).Hash
+ $hash2 = (Get-FileHash -LiteralPath $v2 -Algorithm SHA256).Hash
+ if ($hash1 -eq $hash2 -or -not ((Get-Content -LiteralPath $v1 -Raw).Contains('Version: V1')) -or -not ((Get-Content -LiteralPath $v2 -Raw).Contains('Version: V2'))) { throw 'Invalid LAB09 recovery fixtures.' }
+ $copy = Join-Path $tempDir 'M09Recovery.txt'
+ Copy-Item -LiteralPath $v1 -Destination $copy
+ if ((Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -ne $hash1) { throw 'LAB09 local copy verification failed.' }
+} finally { Remove-Item -LiteralPath $tempDir -Recurse -Force }
+Assert-Lab08Fixture (Join-Path $student $lab09[5]) 'CaseId,Check,Input,Expected' @(
+ 'H01|Configuration|0|PASS','H02|Configuration|2|WARN','H03|Configuration|Error|UNKNOWN',
+ 'H04|SiteQuotaRatio|79.9|PASS','H05|SiteQuotaRatio|80|WARN','H06|SiteQuotaRatio|89.9|WARN','H07|SiteQuotaRatio|90|FAIL','H08|SiteQuotaRatio|Missing|UNKNOWN',
+ 'H09|LockState|Unlock|PASS','H10|LockState|ReadOnly|WARN','H11|LockState|Unrecognized|UNKNOWN','H12|ServiceHealth|NotChecked|UNKNOWN','H13|RecoveryReadiness|NotChecked|UNKNOWN'
+)
+$healthCases = @(Import-Csv -LiteralPath (Join-Path $student $lab09[5]))
+foreach ($case in @($healthCases | Where-Object { $_.Check -eq 'SiteQuotaRatio' -and $_.Input -ne 'Missing' })) {
+ $ratio = [decimal]::Parse($case.Input,[Globalization.CultureInfo]::InvariantCulture)
+ $status = if ($ratio -ge 90) {'FAIL'} elseif ($ratio -ge 80) {'WARN'} else {'PASS'}
+ if ($status -cne $case.Expected) { throw "LAB09 quota rule mismatch: $($case.CaseId)" }
+}
+Assert-Lab08Fixture (Join-Path $student $lab09[8]) 'CaseId,Stage,ExpectedContent,ExpectedAction' @(
+ 'R01|UploadV1|V1|RecordHash','R02|UpdateV2|V2|VerifyVersionHistory','R03|RestoreVersion|V1|VerifyOriginalHash',
+ 'R04|DeleteTestFile|None|VerifyFirstStageRecycleBin','R05|RestoreRecycleBin|V1|VerifyHashAndAccess','R06|HoldConflict|None|StopAndEscalate'
+)
+Assert-Lab08Fixture (Join-Path $student $lab09[9]) 'CaseId,Observation,ExpectedDecision' @(
+ 'I01|Unexpected sharing drift|ReviewApprovedChange','I02|Quota 90 percent and PHL growth|InvestigateAndEscalateCompliance',
+ 'I03|ServiceHealth UNKNOWN|RunIndependentM01Check','I04|Restore hash mismatch|StopAndInvestigate','I05|No approved restore evidence|RecoveryReadinessUnknown'
+)
+Write-Host 'PASS LAB09 files: 10/10'
+Write-Host 'PASS LAB09 baseline comparison: 5/5 (2 DRIFT, 3 MATCH)'
+Write-Host 'PASS LAB09 negative baseline tests: 2/2'
+Write-Host 'PASS LAB09 health cases: 13/13'
+Write-Host 'PASS LAB09 recovery cases: 6/6; local SHA256 copy verified'
+Write-Host 'PASS LAB09 incident cases: 5/5'
+Write-Host 'PASS Student Edition regression: LAB00-LAB09; runtime not assessed.'

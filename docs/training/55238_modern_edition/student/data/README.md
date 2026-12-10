@@ -10,3 +10,9 @@ Dla LAB06 utwórz dwa syntetyczne dokumenty Word zgodnie z instrukcją M06 (nie 
 - [LAB01_SiteInventory.csv](LAB01_SiteInventory.csv): syntetyczny raport zagregowany wg Template, bez URL i danych użytkowników.
 
 Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawiaj jako wyników rzeczywistego tenantu.
+
+## LAB02 – dane offline
+
+- [Access Matrix](LAB02_AccessMatrix.csv): 18 oczekiwań A/B, nie wyniki testów runtime.
+- [Sharing Cases](LAB02_SharingCases.csv): cztery syntetyczne konfiguracje tenant/site.
+- [Tabletop LAB02](../scenarios/LAB02_Offline.md).

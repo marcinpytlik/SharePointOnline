@@ -28,3 +28,6 @@ Controlled search observations, schema diagnostics and positive-control trimming
 
 ## Phase04H increment
 Synthetic audit event deduplication, explicit UTC window and independent coverage/activity checks. [Audit](Audit.md). Live providers remain disabled.
+
+## Phase04I increment
+Canonical snapshot fingerprint and explicit baseline comparison with independent coverage. [Configuration Drift](Configuration_Drift.md). Live providers remain disabled.

@@ -19,3 +19,7 @@ Autorski program administracyjny po polsku, inspirowany zakresem 55238, nie ofic
 Dzień 1: 01–03; dzień 2: 04–07; dzień 3: 08–09 oraz projekt końcowy. Przed zajęciami: [środowisko](00_Lab_Setup.md). Po zajęciach: [projekt](10_Capstone.md). Zobacz [matrycę modernizacji](11_Modernization.md).
 
 Istniejące narzędzia repo pozostają dostępne; nie zakładaj, że skrypty legacy są aktualne ani że eksport plików jest pełnym backupem.
+
+## Instructor Edition
+
+[Fundament metodyczny Phase 02A](instructor/README.md) · [Kryteria odbioru](validation/Phase02A_Acceptance.md). Materiały w tym publicznym repo nie są poufne; pełne moduły powstaną w kolejnych fazach.

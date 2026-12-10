@@ -1,0 +1,5 @@
+CaseId,Legacy,TargetPattern,Constraint
+M01,SharePointHostedAddIn,SPFx,ReviewUIAndData
+M02,ProviderHostedAddIn,SeparateBackendAndSPFx,ReviewIdentityAndIntegration
+M03,AzureACS,EntraApplication,ReviewPermissionsAndResourceScope
+M04,CustomScript,SupportedSPFxOrAutomation,ReviewFeatureCompatibility

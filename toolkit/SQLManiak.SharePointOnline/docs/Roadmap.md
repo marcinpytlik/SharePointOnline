@@ -9,8 +9,8 @@
 | 04E | Storage and capacity monitoring (offline) | LOCAL PASS |
 | 04F | Taxonomy and content types (offline) | LOCAL PASS |
 | 04G | Search diagnostics (offline) | LOCAL PASS |
-| 04H | Compliance and audit reporting (offline) | IMPLEMENTED – local acceptance pending |
-| 04I | Baseline and drift | PLANNED |
+| 04H | Compliance and audit reporting (offline) | LOCAL PASS |
+| 04I | Baseline and drift (offline) | IMPLEMENTED – local acceptance pending |
 | 04J | Daily Health Check | PLANNED |
 | 04K | Reporting and export | PLANNED |
 | 04L | Pester and technical acceptance | PLANNED |

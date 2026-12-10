@@ -57,3 +57,12 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Przegląd istniejących skryptów](architecture/M05_Legacy_Review.md)
 - [Runbook](troubleshooting/M05_Runbook.md)
 - [Odbiór](../validation/Phase02F_Acceptance.md)
+
+## Phase 02G – M06
+
+- [Wykład M06](modules/M06_MicrosoftSearch.md)
+- [Search i KeyQL](demonstrations/DEMO-M06-01_Search_KeyQL.md)
+- [Search Schema](demonstrations/DEMO-M06-02_SearchSchema.md)
+- [Security Trimming](demonstrations/DEMO-M06-03_SecurityTrimming.md)
+- [Runbook](troubleshooting/M06_Runbook.md)
+- [Odbiór](../validation/Phase02G_Acceptance.md)

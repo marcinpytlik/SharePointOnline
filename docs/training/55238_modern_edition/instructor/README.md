@@ -37,3 +37,13 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Offboarding](demonstrations/DEMO-M03-03_Offboarding.md)
 - [Runbook](troubleshooting/M03_Runbook.md)
 - [Odbiór](../validation/Phase02D_Acceptance.md)
+
+## Phase 02E – M04
+
+- [Wykład M04](modules/M04_DataIntegration_Automation.md)
+- [Lists](demonstrations/DEMO-M04-01_Lists.md)
+- [Approvals](demonstrations/DEMO-M04-02_Approvals.md)
+- [Governance i DLP/ACP](demonstrations/DEMO-M04-03_Governance.md)
+- [Matryca licencji i governance](licensing/M04_Governance_Matrix.md)
+- [Runbook](troubleshooting/M04_Runbook.md)
+- [Odbiór](../validation/Phase02E_Acceptance.md)

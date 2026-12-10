@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04D | 0.4.0 | offline permissions analysis | tenant runtime NOT RUN.
+Phase 04E | 0.5.0 | offline storage capacity | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -40,4 +40,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Permissions & Sharing](docs/Permissions_Sharing.md). Run `validation/Test-Phase04D.ps1` for cumulative regression. Synthetic input only; no effective-access claims.
 
-Status: 04A–04C LOCAL PASS; 04D implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Storage and capacity offline
+
+[Storage & Capacity](docs/Storage_Capacity.md). Run `validation/Test-Phase04E.ps1` for cumulative regression. Synthetic history, explicit AsOfUtc, no tenant capacity claims.
+
+Status: 04A–04D LOCAL PASS; 04E implemented, local acceptance pending. Tenant runtime NOT RUN.

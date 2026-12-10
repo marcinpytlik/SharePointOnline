@@ -1,6 +1,6 @@
 # SharePointOnline
 
-Jedno uporządkowane repo dla skryptów i materiałów związanych z **SharePoint Online**, **OneDrive for Business**, opcjonalnie **Microsoft Teams** oraz materiałami szkoleniowymi 55215 / Power Automate.
+Jedno uporządkowane repo dla skryptów i materiałów związanych z **SharePoint Online**, **OneDrive for Business**, opcjonalnie **Microsoft Teams** oraz materiałami szkoleniowymi 55215 / Power Automate oraz 55238 Modern Edition.
 
 Repo powstało z połączenia:
 
@@ -133,6 +133,12 @@ docs\training\55215_automation_edition
 ```
 
 Znajdziesz tam agendę, laboratoria, checklisty Power Automate, projekt końcowy i materiały DOCX.
+
+## 8. MS-55238 – Modern Edition 2026
+
+[Program administracyjny, laboratoria i matryca modernizacji](docs/training/55238_modern_edition/README.md).
+
+Materiały autorskie; dziewięć zaktualizowanych modułów, projekt końcowy i wymagania środowiskowe. Wycofane technologie nie są częścią aktywnych ćwiczeń.
 
 ## Praca z Git
 

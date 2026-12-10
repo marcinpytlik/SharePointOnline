@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04K | 0.11.0 | offline reporting | tenant runtime NOT RUN.
+Phase 04L | 0.12.0-alpha | offline technical acceptance PASS | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -68,4 +68,12 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Reporting](docs/Reporting.md). Run `validation/Test-Phase04K.ps1` for cumulative regression. Export minimized synthetic reports to an existing private directory outside Git.
 
-Status: 04A–04J LOCAL PASS; 04K implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Final technical acceptance
+
+[Phase04L acceptance](validation/Phase04L_Acceptance.md) and [runtime readiness gates](validation/Phase04L_Runtime_Readiness.md).
+
+```powershell
+.\toolkit\SQLManiak.SharePointOnline\validation\Test-Phase04L.ps1
+```
+
+Final acceptance requires installed Pester 5. User-confirmed offline results at 7b6ad3b: 68/68 parser files, 33/33 public functions, 24/24 acceptance artifacts, 30 local Markdown links and 123/123 Pester tests (13.78s). Windows PowerShell host: pwsh 7.6.11, Pester 5.6.1. All phases 04A–04L LOCAL PASS. No live tenant validation or production authorization. Post-merge local regression remains required.

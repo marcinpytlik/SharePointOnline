@@ -11,7 +11,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | testowe konta i provisionowane OneDrive A/B | LAB03 | prowadzący | koniec kursu |
 | LAB55238-M03-Profiles / strona i przygotowany targeted link | LAB03 | site owner | koniec LAB03; nie usuwać cudzych zasobów |
 | M03Share.txt w OneDrive A | LAB03 | LAB-A | po cofnięciu linku i weryfikacji A/B |
-| LAB55238-M04-Purchases / PurchaseRequests | LAB04 | maker/owner | Capstone |
+| LAB55238-M04-Purchases / PurchaseRequests, PurchaseDecisionLog | LAB04 | maker/owner | Capstone |
+| dedykowany flow LAB04, testowe połączenia i approvals | LAB04 | maker/approver | rozliczyć uruchomienia, wyłączyć po LAB04; ponownie zatwierdzić przed Capstone |
 | LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
 | LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |
 | M06Public.docx, M06Restricted.docx | LAB06 | owner | LAB06 |

@@ -4,8 +4,8 @@
 |---|---|---|
 | 04A | Module architecture and repository foundation | LOCAL PASS |
 | 04B | Configuration and connection planning | LOCAL PASS |
-| 04C | Tenant and site inventory (offline) | IMPLEMENTED – local acceptance pending |
-| 04D | Permissions and sharing analysis | PLANNED |
+| 04C | Tenant and site inventory (offline) | LOCAL PASS |
+| 04D | Permissions and sharing analysis (offline) | IMPLEMENTED – local acceptance pending |
 | 04E | Storage and capacity monitoring | PLANNED |
 | 04F | Taxonomy and content types | PLANNED |
 | 04G | Search diagnostics | PLANNED |

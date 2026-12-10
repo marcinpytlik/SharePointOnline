@@ -47,3 +47,13 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Matryca licencji i governance](licensing/M04_Governance_Matrix.md)
 - [Runbook](troubleshooting/M04_Runbook.md)
 - [Odbiór](../validation/Phase02E_Acceptance.md)
+
+## Phase 02F – M05
+
+- [Wykład M05](modules/M05_Taxonomy_ManagedMetadata.md)
+- [Term Store](demonstrations/DEMO-M05-01_TermStore.md)
+- [Content Types](demonstrations/DEMO-M05-02_ContentTypes.md)
+- [Propagacja](demonstrations/DEMO-M05-03_Propagation.md)
+- [Przegląd istniejących skryptów](architecture/M05_Legacy_Review.md)
+- [Runbook](troubleshooting/M05_Runbook.md)
+- [Odbiór](../validation/Phase02F_Acceptance.md)

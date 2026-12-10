@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03E: fundament i LAB00–LAB04 są gotowe jako instrukcje; LAB05–LAB09 oraz Capstone są planowane.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03F: fundament i LAB00–LAB05 są gotowe jako instrukcje; LAB06–LAB09 oraz Capstone są planowane.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -24,6 +24,8 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 ## Dzień 2 – laboratoria
 
 - [LAB04 – Data Integration & Automation](labs/LAB04_DataIntegration_Automation.md) – 45 min; [alternatywa offline](scenarios/LAB04_Offline.md), [projekt flow](scenarios/LAB04_FlowDesign.md).
+
+- [LAB05 – Taxonomy & Managed Metadata](labs/LAB05_Taxonomy_ManagedMetadata.md) – 35 min; [alternatywa offline](scenarios/LAB05_Offline.md).
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.

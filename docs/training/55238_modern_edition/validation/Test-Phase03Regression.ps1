@@ -62,4 +62,47 @@ for ($i=0; $i -lt $sharing.Count; $i++) {
 Write-Host 'PASS LAB02 files: 4/4'
 Write-Host 'PASS LAB02 access matrix: 18/18'
 Write-Host 'PASS LAB02 sharing cases: 4/4'
-Write-Host 'PASS Student Edition regression: LAB00-LAB02; runtime not assessed.'
+$lab03 = @('labs/LAB03_UserProfiles_OneDrive.md','scenarios/LAB03_Offline.md','scenarios/LAB03_Offboarding.md','data/LAB03_OneDriveStorage.csv','data/LAB03_AccessMatrix.csv')
+foreach ($p in $lab03) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB03 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab03[0]) -Raw -Encoding UTF8
+foreach ($marker in @('35 min','Get-M03OneDriveStorage.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB03 marker: $marker" }
+}
+$offboarding = Get-Content -LiteralPath (Join-Path $student $lab03[2]) -Raw -Encoding UTF8
+foreach ($id in @('O01','O02','O03')) {
+ if (-not $offboarding.Contains($id)) { throw "Missing offboarding case: $id" }
+}
+$storage = @(Import-Csv -LiteralPath (Join-Path $student $lab03[3]))
+if ($storage.Count -ne 3 -or ($storage[0].PSObject.Properties.Name -join ',') -cne 'Report Refresh Date,Site Type,Storage Used (Byte),Report Date,Report Period') { throw 'Invalid LAB03 storage schema.' }
+$dates = @('2026-12-06','2026-12-07','2026-12-08')
+$expectedBytes = @(107374182400L,110058536960L,112742891520L)
+$expectedGiB = @(100,102.5,105)
+for ($i=0; $i -lt $storage.Count; $i++) {
+ $row = $storage[$i]
+ $bytes = 0L
+ if (-not [long]::TryParse([string]$row.'Storage Used (Byte)', [ref]$bytes) -or $bytes -ne $expectedBytes[$i] -or $row.'Report Date' -cne $dates[$i] -or $row.'Report Refresh Date' -cne '2026-12-09' -or $row.'Site Type' -cne 'All' -or $row.'Report Period' -cne '30' -or [math]::Round($bytes / 1GB,3) -ne $expectedGiB[$i]) { throw "Invalid LAB03 storage observation: $i" }
+}
+$access = @(Import-Csv -LiteralPath (Join-Path $student $lab03[4]))
+if ($access.Count -ne 10 -or ($access[0].PSObject.Properties.Name -join ',') -cne 'Phase,Resource,Actor,Expected') { throw 'Invalid LAB03 access schema.' }
+$expectedAccess = @(
+ 'Prepared|TargetedLink|A|VISIBLE',
+ 'Prepared|TargetedLink|B|HIDDEN',
+ 'Prepared|TargetPage|A|ALLOW',
+ 'Prepared|TargetPage|B|ALLOW',
+ 'Before|OneDriveFile|A|ALLOW',
+ 'Before|OneDriveFile|B|DENY',
+ 'Shared|OneDriveFile|A|ALLOW',
+ 'Shared|OneDriveFile|B|ALLOW',
+ 'Rollback|OneDriveFile|A|ALLOW',
+ 'Rollback|OneDriveFile|B|DENY'
+)
+$actualAccess = @($access | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.Phase,$_.Resource,$_.Actor,$_.Expected })
+if (($actualAccess -join ';') -cne ($expectedAccess -join ';')) { throw 'Invalid LAB03 access observations.' }
+Write-Host 'PASS LAB03 files: 5/5'
+Write-Host 'PASS LAB03 storage observations: 3/3'
+Write-Host 'PASS LAB03 access matrix: 10/10'
+Write-Host 'PASS LAB03 offboarding cases: 3/3'
+Write-Host 'PASS Student Edition regression: LAB00-LAB03; runtime not assessed.'

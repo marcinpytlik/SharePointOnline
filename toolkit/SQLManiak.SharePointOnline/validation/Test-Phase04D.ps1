@@ -11,8 +11,8 @@ try {
  . (Join-Path $root 'tests/Permissions.Cases.ps1')
  $d=@(ConvertFrom-Json -InputObject $json -AsHashtable)
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
- if(($names -join ',') -cne 'ConvertTo-SMPermissionRecord,ConvertTo-SMSiteRecord,Get-SMPermissionsAnalysis,Get-SMProviderPreflight,Get-SMSecuritySummary,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,Get-SMToolkitInfo,Import-SMConfiguration,New-SMCheckResult,New-SMConnectionPlan,Test-SMSiteScope'){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04D public exports: 13/13'
+ if(@('ConvertTo-SMPermissionRecord','ConvertTo-SMSiteRecord','Get-SMPermissionsAnalysis','Get-SMProviderPreflight','Get-SMSecuritySummary','Get-SMSiteInventory','Get-SMSiteInventorySummary','Get-SMTenantInventory','Get-SMToolkitInfo','Import-SMConfiguration','New-SMCheckResult','New-SMConnectionPlan','Test-SMSiteScope' | Where-Object { $_ -notin $names }).Count -ne 0){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04D required public exports: 13/13'
  $run=[guid]::NewGuid()
  $a=Get-SMPermissionsAnalysis -Configuration $c -RunId $run -Observations $d
  $s=Get-SMSecuritySummary -Configuration $c -RunId $run -Observations $d

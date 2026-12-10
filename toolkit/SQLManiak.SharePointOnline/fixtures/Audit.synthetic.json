@@ -1,0 +1,74 @@
+[
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "Complete": true,
+    "LimitReached": false,
+    "ControlEventId": "E01",
+    "Events": [
+      {
+        "Id": "E01",
+        "Utc": "2026-12-10T08:10:00Z",
+        "Actor": "LAB-A",
+        "Operation": "FileUploaded",
+        "Resource": "DOC1"
+      },
+      {
+        "Id": "E02",
+        "Utc": "2026-12-10T08:20:00Z",
+        "Actor": "LAB-A",
+        "Operation": "FileAccessed",
+        "Resource": "DOC1"
+      },
+      {
+        "Id": "E03",
+        "Utc": "2026-12-10T08:30:00Z",
+        "Actor": "LAB-B",
+        "Operation": "FileDeleted",
+        "Resource": "DOC2"
+      },
+      {
+        "Id": "E03",
+        "Utc": "2026-12-10T08:30:00Z",
+        "Actor": "LAB-B",
+        "Operation": "FileDeleted",
+        "Resource": "DOC2"
+      }
+    ]
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "Complete": false,
+    "LimitReached": true,
+    "ControlEventId": "E11",
+    "Events": [
+      {
+        "Id": "E11",
+        "Utc": "2026-12-10T08:10:00Z",
+        "Actor": "LAB-A",
+        "Operation": "FileUploaded",
+        "Resource": "DOC1"
+      },
+      {
+        "Id": "E12",
+        "Utc": "2026-12-10T08:20:00Z",
+        "Actor": "LAB-A",
+        "Operation": "FileAccessed",
+        "Resource": "DOC1"
+      },
+      {
+        "Id": "E13",
+        "Utc": "2026-12-10T08:30:00Z",
+        "Actor": "LAB-B",
+        "Operation": "FileDeleted",
+        "Resource": "DOC2"
+      },
+      {
+        "Id": "E13",
+        "Utc": "2026-12-10T08:30:00Z",
+        "Actor": "LAB-B",
+        "Operation": "FileDeleted",
+        "Resource": "DOC2"
+      }
+    ]
+  }
+]

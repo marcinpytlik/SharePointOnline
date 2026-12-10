@@ -1,0 +1,20 @@
+# Rejestr zasobów i zależności
+
+Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty mają jawne ograniczenia nazw witryn. Nie dodawaj sufiksu do adresu oczekiwanego przez skrypt bez przeglądu kodu. Wspólny tenant: jedna grupa wykonuje zmiany na konkretnym zasobie naraz; inne obserwują lub korzystają z odrębnych tenantów. Nie zakładaj izolacji grup przez samą nazwę.
+
+| Zasób | Lab | Owner | Zachowaj do |
+|---|---|---|---|
+| LAB55238-M02-Portal, LAB55238-M02-HR | LAB02 | prowadzący/site owner | koniec LAB02 lub Capstone wg decyzji |
+| LAB55238-M02-ACL | LAB02 | owner | koniec LAB02 |
+| disposable non-group/non-hub site M02 | LAB02 | prowadzący | restore i weryfikacja |
+| testowe konta i OneDrive | LAB03 | prowadzący | koniec kursu |
+| LAB55238-M04-Purchases / PurchaseRequests | LAB04 | maker/owner | Capstone |
+| LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
+| LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |
+| M06Public.docx, M06Restricted.docx | LAB06 | owner | LAB06 |
+| LAB55238-M07-Apps / site catalog | LAB07 | prowadzący | LAB07 |
+| LAB55238-M08-Compliance | LAB08 | compliance/owner | koniec kursu zgodnie z polityką |
+| LAB55238-M09-Ops | LAB09 | owner | recovery validation |
+| LAB55238-Portal, LAB55238-IT, LAB55238-Projects | Capstone | owner | final review |
+
+Prowadzący uzupełnia lokalnie: rzeczywisty locator, owner, termin utworzenia, zależności, approval, cleanup status. Zasoby o zasięgu tenantowym (Term Store, gallery, hub, app/API consent, Purview) wymagają osobnego zatwierdzenia. Rejestr nie jest skryptem provisioning.

@@ -76,3 +76,13 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Macierz migracji](architecture/M07_Legacy_Migration.md)
 - [Runbook](troubleshooting/M07_Runbook.md)
 - [Odbiór](../validation/Phase02H_Acceptance.md)
+
+## Phase 02I – M08
+
+- [Wykład M08](modules/M08_Purview_InformationGovernance.md)
+- [Retention Design](demonstrations/DEMO-M08-01_RetentionDesign.md)
+- [Audit](demonstrations/DEMO-M08-02_Audit.md)
+- [DLP Simulation](demonstrations/DEMO-M08-03_DLPSimulation.md)
+- [Macierz licencji](licensing/M08_Purview_Matrix.md)
+- [Runbook](troubleshooting/M08_Runbook.md)
+- [Odbiór](../validation/Phase02I_Acceptance.md)

@@ -27,4 +27,39 @@ foreach ($name in @('Test-Phase03A.ps1','Test-Phase03Regression.ps1')) {
 }
 Write-Host 'PASS LAB01 files: 4/4'
 Write-Host 'PASS LAB01 fixture schemas and values'
-Write-Host 'PASS Student Edition regression: LAB00-LAB01; runtime not assessed.'
+$lab02 = @('labs/LAB02_Sites_Hubs_Permissions.md','scenarios/LAB02_Offline.md','data/LAB02_AccessMatrix.csv','data/LAB02_SharingCases.csv')
+foreach ($p in $lab02) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB02 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab02[0]) -Raw -Encoding UTF8
+foreach ($marker in @('55 min','Get-M02SitePolicy.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB02 marker: $marker" }
+}
+$matrix = @(Import-Csv -LiteralPath (Join-Path $student $lab02[2]))
+if ($matrix.Count -ne 18 -or ($matrix[0].PSObject.Properties.Name -join ',') -ne 'Phase,Resource,Actor,Expected') { throw 'Invalid LAB02 access matrix schema.' }
+foreach ($phase in @('Before','After','Rollback')) {
+ foreach ($resource in @('HR','ACL-Site','ACL-Document')) {
+  foreach ($actor in @('A','B')) {
+   $rows = @($matrix | Where-Object { $_.Phase -ceq $phase -and $_.Resource -ceq $resource -and $_.Actor -ceq $actor })
+   $expected = if ($actor -eq 'B' -and ($resource -eq 'HR' -or ($phase -eq 'After' -and $resource -eq 'ACL-Document'))) { 'DENY' } else { 'ALLOW' }
+   if ($rows.Count -ne 1 -or $rows[0].Expected -cne $expected) { throw "Invalid LAB02 access matrix: $phase/$resource/$actor" }
+  }
+ }
+}
+$sharing = @(Import-Csv -LiteralPath (Join-Path $student $lab02[3]))
+if ($sharing.Count -ne 4 -or ($sharing[0].PSObject.Properties.Name -join ',') -ne 'CaseId,TenantSharingCapability,SiteSharingCapability') { throw 'Invalid LAB02 sharing schema.' }
+$expectedSharing = @(
+ 'S01|ExternalUserAndGuestSharing|ExternalUserSharingOnly',
+ 'S02|ExternalUserSharingOnly|Disabled',
+ 'S03|ExistingExternalUserSharingOnly|ExistingExternalUserSharingOnly',
+ 'S04|Disabled|Disabled'
+)
+for ($i=0; $i -lt $sharing.Count; $i++) {
+ $row = $sharing[$i]
+ if (('{0}|{1}|{2}' -f $row.CaseId,$row.TenantSharingCapability,$row.SiteSharingCapability) -cne $expectedSharing[$i]) { throw "Invalid LAB02 sharing case: $i" }
+}
+Write-Host 'PASS LAB02 files: 4/4'
+Write-Host 'PASS LAB02 access matrix: 18/18'
+Write-Host 'PASS LAB02 sharing cases: 4/4'
+Write-Host 'PASS Student Edition regression: LAB00-LAB02; runtime not assessed.'

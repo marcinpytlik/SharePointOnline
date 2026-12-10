@@ -18,7 +18,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | M06Public.docx, M06Restricted.docx w HR / LabDocuments | LAB05–LAB06 | owner | koniec LAB06; zachować ACL A/B i Reference |
 | lokalne mapowanie LAB55238M06Reference i zatwierdzony wolny RefinableStringXX | LAB06 | prowadzący | po testach przywrócić baseline tylko jeśli zmieniono w labie |
 | M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
-| LAB55238-M07-Apps / site catalog | LAB07 | prowadzący | LAB07 |
+| LAB55238-M07-Apps / site catalog, testowa strona i aplikacja | LAB07 | prowadzący | cleanup wyłącznie testowej aplikacji po LAB07 |
+| pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | NOT PROVIDED; przygotować i zweryfikować przed runtime |
 | LAB55238-M08-Compliance | LAB08 | compliance/owner | koniec kursu zgodnie z polityką |
 | LAB55238-M09-Ops | LAB09 | owner | recovery validation |
 | LAB55238-Portal, LAB55238-IT, LAB55238-Projects | Capstone | owner | final review |

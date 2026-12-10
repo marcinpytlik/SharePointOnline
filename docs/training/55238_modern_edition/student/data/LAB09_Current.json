@@ -1,0 +1,12 @@
+{
+  "SchemaVersion": 1,
+  "TenantAdminHost": "lab55238-example-admin.sharepoint.com",
+  "CapturedUtc": "2026-12-10T08:00:00Z",
+  "Settings": {
+    "SharingCapability": "ExternalUserAndGuestSharing",
+    "OneDriveSharingCapability": "ExistingExternalUserSharingOnly",
+    "DefaultSharingLinkType": "Direct",
+    "DefaultLinkPermission": "Edit",
+    "StorageQuota": "1048576"
+  }
+}

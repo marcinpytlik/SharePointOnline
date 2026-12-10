@@ -13,3 +13,6 @@ Strict configuration, exact scope and data-only provider plans now implemented; 
 
 ## Phase04C increment
 Synthetic observation normalization, approved-site coverage and known-value summaries. [Inventory](Inventory.md). Tenant-wide discovery and live provider adapters remain disabled.
+
+## Phase04D increment
+Synthetic permission and link observations, independent coverage and finding status, no effective-access or compliance claim. [Permissions & Sharing](Permissions_Sharing.md). Live provider adapters remain disabled.

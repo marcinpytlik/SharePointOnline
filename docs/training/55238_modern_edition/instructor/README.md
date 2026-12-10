@@ -1,4 +1,4 @@
-# Instructor Edition – Foundation (02A)
+# Instructor Edition – Phase 02 (draft)
 
 Publiczna warstwa metodyczna autorskiego kursu. Nie jest miejscem na poufne notatki, klucze odpowiedzi do egzaminów ani dane klientów. Materiały wymagające ograniczenia dostępu będą utrzymywane w osobnym prywatnym repozytorium lub lokalnie poza tym repo; nie utworzono jeszcze takiego repozytorium.
 
@@ -95,3 +95,10 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Daily Health Check](demonstrations/DEMO-M09-03_DailyHealthCheck.md)
 - [Runbook](troubleshooting/M09_Runbook.md)
 - [Odbiór](../validation/Phase02J_Acceptance.md)
+
+## Phase 02K – Release review
+
+- [Static review and outstanding gates](../validation/Phase02K_Review.md)
+- [Syntax regression](../validation/Test-Phase02Syntax.ps1)
+
+Documentation draft; tenant validation pending. Do not treat as production-ready tooling.

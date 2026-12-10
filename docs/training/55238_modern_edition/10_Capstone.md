@@ -11,3 +11,7 @@ Zbuduj Communication Site i powiązaną Team Site. Ustal właścicieli i zasady 
 - Governance, audyt, odzyskiwanie: 25 pkt
 
 Próg: 75/100, bez nieautoryzowanego dostępu. Zmiany tylko w tenantcie testowym.
+
+## Student Edition – Phase 03K
+
+[Instrukcja 90 min](student/labs/CAPSTONE_EnterpriseITPortal.md), [rubryka](student/assessment/Capstone_Rubric.md), [handover](student/templates/Capstone_Handover.md). Projekt integruje przygotowane zasoby; nie provisioning od zera. Runtime NOT RUN.

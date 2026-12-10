@@ -28,3 +28,12 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Odzyskiwanie](demonstrations/DEMO-M02-03_Restore.md)
 - [Runbook](troubleshooting/M02_Runbook.md)
 - [Odbiór](../validation/Phase02C_Acceptance.md)
+
+## Phase 02D – M03
+
+- [Wykład M03](modules/M03_UserProfiles_OneDrive.md)
+- [Profile i targeting](demonstrations/DEMO-M03-01_Profiles_Targeting.md)
+- [OneDrive storage](demonstrations/DEMO-M03-02_OneDrive_Storage.md)
+- [Offboarding](demonstrations/DEMO-M03-03_Offboarding.md)
+- [Runbook](troubleshooting/M03_Runbook.md)
+- [Odbiór](../validation/Phase02D_Acceptance.md)

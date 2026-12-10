@@ -1,0 +1,7 @@
+CaseId,Query,Target,Prerequisite
+Q01,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND IsDocument:1",LabDocuments,Indexed
+Q02,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND FileType:docx",LabDocuments,Indexed
+Q03,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND IsDocument:1 AND FileName:""M06Public.docx""",M06Public.docx,Indexed
+Q04,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND IsDocument:1 AND FileName:""M06Restricted.docx""",M06Restricted.docx,Indexed
+Q05,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND LAB55238M06Reference:""LAB-M06-PUBLIC""",M06Public.docx,MappedAndIndexed
+Q06,"Path:""https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/"" AND LAB55238M06Reference:""LAB-M06-RESTRICTED""",M06Restricted.docx,MappedAndIndexed

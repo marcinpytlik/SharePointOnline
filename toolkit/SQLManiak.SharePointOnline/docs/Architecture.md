@@ -1,0 +1,9 @@
+# Toolkit architecture
+
+Separate root toolkit/SQLManiak.SharePointOnline; no changes to legacy scripts or existing course contracts. Core PS7.4+; provider compatibility verified individually. Explicit public exports; no implicit imports of arbitrary scripts. Private helpers and provider adapters added in later phases.
+
+Layers: public commands -> scope/configuration guards -> provider adapters -> normalized collectors -> result contract -> reporting. Read-only default. No automatic remediation. Connection and configuration functions begin 04B. A provider adapter may use SPO/PnP/Graph/EXO only after approved scope, dependency version and identity are checked. Do not mix delegated users or reuse unverified global sessions. Use explicit connection objects where supported and fresh isolated processes when not.
+
+Phase04A implements only Get-SMToolkitInfo and New-SMCheckResult. No cloud functionality, no installer, no scheduler, no persistent history. Future collectors must distinguish transport errors, authorization, unavailable data, truncation and actual observed failures. Do not derive PASS from missing observations. Report completeness separately in future reporting schema; no claim of exhaustive inventory from a bounded result.
+
+[Result contract](Result_Contract.md) · [Safety](Safety.md) · [Roadmap](Roadmap.md)

@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04F | 0.6.0 | offline metadata | tenant runtime NOT RUN.
+Phase 04G | 0.7.0 | offline search diagnostics | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -48,4 +48,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Metadata](docs/Metadata.md). Run `validation/Test-Phase04F.ps1` for cumulative regression. Synthetic declared metadata only.
 
-Status: 04A–04E LOCAL PASS; 04F implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Search offline
+
+[Search](docs/Search.md). Run `validation/Test-Phase04G.ps1` for cumulative regression. Synthetic controlled observations only.
+
+Status: 04A–04F LOCAL PASS; 04G implemented, local acceptance pending. Tenant runtime NOT RUN.

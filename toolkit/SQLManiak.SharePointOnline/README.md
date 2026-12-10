@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04B | 0.2.0 | offline configuration and connection planning | tenant runtime NOT RUN.
+Phase 04C | 0.3.0 | offline inventory | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -32,4 +32,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Configuration & Connection](docs/Configuration_Connection.md). Use only synthetic example offline. Run `validation/Test-Phase04B.ps1` for cumulative regression. Actual provider connections are not implemented.
 
-Status: 04A LOCAL PASS; 04B implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Inventory offline
+
+[Inventory](docs/Inventory.md). Run `validation/Test-Phase04C.ps1` for cumulative regression. Synthetic input only; tenant-wide discovery NOT RUN.
+
+Status: 04A–04B LOCAL PASS; 04C implemented, local acceptance pending. Tenant runtime NOT RUN.

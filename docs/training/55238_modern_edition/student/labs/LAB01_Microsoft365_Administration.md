@@ -84,7 +84,7 @@ Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwier
 5. W świeżym procesie uruchom polecenie Service Health z sekcji 3. Wprowadź zatwierdzony GUID i wybierz właściwe konto w oknie logowania. Przy 403 przerwij; nie udzielaj consent.
 **Expected result:** stan SharePoint Online z dwóch źródeł; brak awarii nie dowodzi dostępności portalu.
 
-### Exercise 2 – Inwentaryzacja i incydent (T04–T06)
+### Exercise 2 – Inwentaryzacja, incydent i cleanup (T04–T06)
 1. W Active sites sprawdź dostępne kolumny i filtry. Nie eksportuj listy adresów.
 2. W osobnym procesie uruchom blok Inventory z sekcji 4; wprowadź admin URL podany przez prowadzącego. Zapisz sumy SiteCount i StorageUsageMB oraz użyte filtry.
 3. Uruchom podaną kontrolę z example.invalid; oczekuj odrzucenia przed połączeniem.

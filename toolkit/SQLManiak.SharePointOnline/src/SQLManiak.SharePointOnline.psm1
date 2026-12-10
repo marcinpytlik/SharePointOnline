@@ -1,5 +1,5 @@
 Set-StrictMode -Version Latest
-$script:ToolkitVersion = '0.5.0'
+$script:ToolkitVersion = '0.6.0'
 $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Public/Get-SMToolkitInfo.ps1')
 . (Join-Path $PSScriptRoot 'Public/New-SMCheckResult.ps1')
@@ -21,4 +21,11 @@ $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Public/Get-SMStorageGrowth.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SMStorageForecast.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SMStorageSummary.ps1')
-Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,ConvertTo-SMPermissionRecord,Get-SMPermissionsAnalysis,Get-SMSecuritySummary,Get-SMStorageAnalysis,Get-SMStorageGrowth,Get-SMStorageForecast,Get-SMStorageSummary
+. (Join-Path $PSScriptRoot 'Private/Assert-SMMetadataSnapshot.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMTaxonomyInventory.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMFieldInventory.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMContentTypeInventory.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMMetadataDependencies.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMMetadataDrift.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMMetadataSummary.ps1')
+Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,ConvertTo-SMPermissionRecord,Get-SMPermissionsAnalysis,Get-SMSecuritySummary,Get-SMStorageAnalysis,Get-SMStorageGrowth,Get-SMStorageForecast,Get-SMStorageSummary,Get-SMTaxonomyInventory,Get-SMFieldInventory,Get-SMContentTypeInventory,Get-SMMetadataDependencies,Get-SMMetadataDrift,Get-SMMetadataSummary

@@ -16,3 +16,9 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [Access Matrix](LAB02_AccessMatrix.csv): 18 oczekiwań A/B, nie wyniki testów runtime.
 - [Sharing Cases](LAB02_SharingCases.csv): cztery syntetyczne konfiguracje tenant/site.
 - [Tabletop LAB02](../scenarios/LAB02_Offline.md).
+
+## LAB03 – dane offline
+
+- [OneDrive Storage](LAB03_OneDriveStorage.csv): trzy próbki syntetycznego raportu D30, bajty; nie sumować dni.
+- [Access Matrix](LAB03_AccessMatrix.csv): dziesięć oczekiwanych obserwacji targeting i sharing.
+- [Tabletop LAB03](../scenarios/LAB03_Offline.md), [Offboarding](../scenarios/LAB03_Offboarding.md).

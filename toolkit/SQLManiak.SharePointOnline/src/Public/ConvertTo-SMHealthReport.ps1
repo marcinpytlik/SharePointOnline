@@ -25,6 +25,9 @@ function ConvertTo-SMHealthReport {
    $sc[$c.Status]++;$counts[$c.Status]++
    $rows.Add([pscustomobject][ordered]@{RunId=$id.ToString('D');Section=$section.Name;CheckId=$c.CheckId;Status=$c.Status;ReasonCode=$c.ReasonCode})
   }
+  if($section.Execution -ceq 'NotRun' -and ($sc['NOT RUN'] -ne 1 -or @($section.Checks).Count -ne 1)){throw 'Invalid not-run section.'}
+  if($section.Execution -ceq 'Error' -and ($sc.UNKNOWN -ne 1 -or @($section.Checks).Count -ne 1)){throw 'Invalid error section.'}
+  if($section.Execution -ceq 'Completed' -and $sc['NOT RUN']){throw 'Invalid completed section.'}
   if($section.Completeness -eq 'Complete' -and ($section.Execution -ne 'Completed' -or $sc.UNKNOWN -or $sc.BLOCKED -or $sc['NOT RUN'])){throw 'Contradictory section completeness.'}
   $sections.Add([pscustomobject][ordered]@{Name=$section.Name;Execution=$section.Execution;Completeness=$section.Completeness;CheckCount=@($section.Checks).Count;StatusCounts=$sc})
  }
@@ -33,7 +36,8 @@ function ConvertTo-SMHealthReport {
   $c=$h.Checks[$j];$v=$rows[$j]
   if($c.RunId -cne $v.RunId -or $c.CheckId -cne $v.CheckId -or $c.Status -cne $v.Status -or $c.ReasonCode -cne $v.ReasonCode){throw 'Flattened check mismatch.'}
  }
- foreach($s in $states){if($h.StatusCounts[$s] -ne $counts[$s]){throw 'Status count mismatch.'}}
+ if($h.StatusCounts -isnot [System.Collections.IDictionary] -or $h.StatusCounts.Count -ne 6){throw 'Invalid status counts.'}
+ foreach($s in $states){if(-not (@($h.StatusCounts.Keys) -ccontains $s) -or ($h.StatusCounts[$s] -isnot [int] -and $h.StatusCounts[$s] -isnot [long]) -or $h.StatusCounts[$s] -ne $counts[$s]){throw 'Status count mismatch.'}}
  $execution=if(@($sections.ToArray() | Where-Object Execution -ne Completed).Count){'Partial'}else{'Complete'}
  $coverage=if(@($sections.ToArray() | Where-Object Completeness -ne Complete).Count){'Partial'}else{'Complete'}
  $overall=if($counts.FAIL){'FAIL'}elseif($counts.WARN){'WARN'}elseif($coverage -eq 'Partial'){'UNKNOWN'}else{'PASS'}

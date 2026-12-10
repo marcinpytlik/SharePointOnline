@@ -1,5 +1,5 @@
 Set-StrictMode -Version Latest
-$script:ToolkitVersion = '0.9.0'
+$script:ToolkitVersion = '0.10.0'
 $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Public/Get-SMToolkitInfo.ps1')
 . (Join-Path $PSScriptRoot 'Public/New-SMCheckResult.ps1')
@@ -37,4 +37,5 @@ $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Private/ConvertTo-SMConfigurationSnapshot.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SMConfigurationFingerprint.ps1')
 . (Join-Path $PSScriptRoot 'Public/Compare-SMConfigurationBaseline.ps1')
-Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,ConvertTo-SMPermissionRecord,Get-SMPermissionsAnalysis,Get-SMSecuritySummary,Get-SMStorageAnalysis,Get-SMStorageGrowth,Get-SMStorageForecast,Get-SMStorageSummary,Get-SMTaxonomyInventory,Get-SMFieldInventory,Get-SMContentTypeInventory,Get-SMMetadataDependencies,Get-SMMetadataDrift,Get-SMMetadataSummary,Get-SMSearchSchemaAnalysis,Get-SMSearchDiagnostics,Get-SMSearchSummary,Get-SMAuditAnalysis,Get-SMAuditSummary,Get-SMConfigurationFingerprint,Compare-SMConfigurationBaseline
+. (Join-Path $PSScriptRoot 'Public/Invoke-SMDailyHealthCheck.ps1')
+Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,ConvertTo-SMPermissionRecord,Get-SMPermissionsAnalysis,Get-SMSecuritySummary,Get-SMStorageAnalysis,Get-SMStorageGrowth,Get-SMStorageForecast,Get-SMStorageSummary,Get-SMTaxonomyInventory,Get-SMFieldInventory,Get-SMContentTypeInventory,Get-SMMetadataDependencies,Get-SMMetadataDrift,Get-SMMetadataSummary,Get-SMSearchSchemaAnalysis,Get-SMSearchDiagnostics,Get-SMSearchSummary,Get-SMAuditAnalysis,Get-SMAuditSummary,Get-SMConfigurationFingerprint,Compare-SMConfigurationBaseline,Invoke-SMDailyHealthCheck

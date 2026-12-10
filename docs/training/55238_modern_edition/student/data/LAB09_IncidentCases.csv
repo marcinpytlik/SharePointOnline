@@ -1,0 +1,6 @@
+CaseId,Observation,ExpectedDecision
+I01,Unexpected sharing drift,ReviewApprovedChange
+I02,Quota 90 percent and PHL growth,InvestigateAndEscalateCompliance
+I03,ServiceHealth UNKNOWN,RunIndependentM01Check
+I04,Restore hash mismatch,StopAndInvestigate
+I05,No approved restore evidence,RecoveryReadinessUnknown

@@ -10,7 +10,7 @@
 | 02G | [M06](../../06_Module.md) | DEMO-M06-01 search, 02 schema, 03 security trimming | security trimming i opóźnienie indeksu | IMPLEMENTED – NOT RUN |
 | 02H | [M07](../../07_Module.md) | DEMO-M07-01 catalog, 02 permissions, 03 lifecycle | przegląd zakresu zgód i rollback | IMPLEMENTED – NOT RUN |
 | 02I | [M08](../../08_Module.md) | DEMO-M08-01 retention design, 02 audit, 03 DLP simulation | brak zmian produkcyjnych, dowód audytu | IMPLEMENTED – NOT RUN |
-| 02J | [M09](../../09_Module.md) | DEMO-M09-01 baseline, 02 versions/restore | porównanie konfiguracji i odzyskanie | PLANNED |
+| 02J | [M09](../../09_Module.md) | DEMO-M09-01 baseline, 02 versions/restore, 03 DHC | porównanie konfiguracji i odzyskanie | IMPLEMENTED – NOT RUN |
 | 02K | Wszystkie | przegląd dokumentacji i zależności | kompletność, źródła, gotowość do testów | PLANNED |
 
-Identyfikatory faz 02J są rezerwacją nazw; demonstracje M01–M08 istnieją. Parser M01–M07: 8/8 PASS lokalnie (raport użytkownika); runtime NOT RUN. Testy runtime w Phase 06, a doraźne smoke testy przy tworzeniu materiałów, jeśli tenant jest dostępny.
+Demonstracje M01–M09 istnieją. Parser M01–M08: 9/9 PASS lokalnie (raport użytkownika); M09 oczekuje; runtime NOT RUN. Testy runtime w Phase 06, a doraźne smoke testy przy tworzeniu materiałów, jeśli tenant jest dostępny.

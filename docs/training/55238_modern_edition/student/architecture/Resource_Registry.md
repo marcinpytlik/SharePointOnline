@@ -13,10 +13,10 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | M03Share.txt w OneDrive A | LAB03 | LAB-A | po cofnięciu linku i weryfikacji A/B |
 | LAB55238-M04-Purchases / PurchaseRequests, PurchaseDecisionLog | LAB04 | maker/owner | Capstone |
 | dedykowany flow LAB04, testowe połączenia i approvals | LAB04 | maker/approver | rozliczyć uruchomienia, wyłączyć po LAB04; ponownie zatwierdzić przed Capstone |
-| LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
-| LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |
-| M06Public.docx, M06Restricted.docx w HR / LabDocuments | LAB05–LAB06 | owner | koniec LAB06; zachować ACL A/B i Reference |
-| lokalne mapowanie LAB55238M06Reference i zatwierdzony wolny RefinableStringXX | LAB06 | prowadzący | po testach przywrócić baseline tylko jeśli zmieniono w labie |
+| LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06; zachować do Capstone jeśli używane |
+| LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | Capstone jeśli używane / cleanup zależności |
+| M06Public.docx, M06Restricted.docx w HR / LabDocuments | LAB05–LAB06 | owner | Capstone jeśli używane; zachować ACL A/B i Reference |
+| lokalne mapowanie LAB55238M06Reference i zatwierdzony wolny RefinableStringXX | LAB06 | prowadzący | po Capstone jeśli używane; przywrócić baseline tylko jeśli zmieniono w labie |
 | M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
 | LAB55238-M07-Apps / site catalog, testowa strona i aplikacja | LAB07 | prowadzący | cleanup wyłącznie testowej aplikacji po LAB07 |
 | pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | NOT PROVIDED; przygotować i zweryfikować przed runtime |

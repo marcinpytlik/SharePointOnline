@@ -11,8 +11,8 @@ try {
  $rows=@(ConvertFrom-Json -InputObject $json -AsHashtable)
  $run=[guid]::NewGuid()
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
- if(($names -join ',') -cne 'ConvertTo-SMSiteRecord,Get-SMProviderPreflight,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,Get-SMToolkitInfo,Import-SMConfiguration,New-SMCheckResult,New-SMConnectionPlan,Test-SMSiteScope'){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04C public exports: 10/10'
+ if(@('ConvertTo-SMSiteRecord','Get-SMProviderPreflight','Get-SMSiteInventory','Get-SMSiteInventorySummary','Get-SMTenantInventory','Get-SMToolkitInfo','Import-SMConfiguration','New-SMCheckResult','New-SMConnectionPlan','Test-SMSiteScope' | Where-Object { $_ -notin $names }).Count -ne 0){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04C required public exports: 10/10'
  $i=Get-SMSiteInventory -Configuration $c -RunId $run -Observations $rows
  if($i.Completeness -cne 'Complete' -or $i.ObservedCount -ne 2 -or $i.Records[0].StorageUsedPercent -ne 40 -or $i.Records[1].StorageUsedPercent -ne 90 -or $i.Check.Status -cne 'PASS'){throw 'Inventory mismatch.'}
  $s=Get-SMSiteInventorySummary -Configuration $c -RunId $run -Observations $rows

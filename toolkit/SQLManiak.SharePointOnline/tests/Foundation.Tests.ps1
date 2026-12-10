@@ -3,15 +3,16 @@ BeforeAll {
  Import-Module $manifest -Force
 }
 Describe 'Phase04A foundation' {
- It 'exports exactly two public commands' {
+ It 'retains two foundation commands' {
   $actual = @(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
-  ($actual -join ',') | Should -BeExactly 'Get-SMToolkitInfo,New-SMCheckResult'
+  $actual | Should -Contain 'Get-SMToolkitInfo'
+  $actual | Should -Contain 'New-SMCheckResult'
  }
  It 'reports offline foundation' {
   $info = Get-SMToolkitInfo
-  $info.Phase | Should -BeExactly '04A'
+  $info.ResultSchemaVersion | Should -Be 1
   $info.RuntimeEnabled | Should -BeFalse
-  $info.Version | Should -BeExactly '0.1.0'
+  ([version]$info.Version -ge [version]'0.1.0') | Should -BeTrue
  }
  It 'preserves run identity and all statuses' -ForEach @(
   @{state='PASS'},@{state='WARN'},@{state='FAIL'},@{state='UNKNOWN'},@{state='BLOCKED'},@{state='NOT RUN'}

@@ -1,0 +1,6 @@
+Setting,ExpectedStatus
+SharingCapability,DRIFT
+OneDriveSharingCapability,MATCH
+DefaultSharingLinkType,MATCH
+DefaultLinkPermission,DRIFT
+StorageQuota,MATCH

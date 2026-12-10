@@ -1,0 +1,9 @@
+CaseId,Stage,CatalogVersion,InstalledVersion,Expected,Mode
+L01,Baseline,None,None,NoTestApp,Runtime
+L02,UploadV1,1.0.0.0,None,CatalogOnly,Runtime
+L03,InstallV1,1.0.0.0,1.0.0.0,RenderV1,Runtime
+L04,UploadV2,1.1.0.0,1.0.0.0,UpgradeRequired,Runtime
+L05,UpgradeV2,1.1.0.0,1.1.0.0,RenderV2,Runtime
+L06,RegressionV2,1.1.0.0,1.1.0.0,StopAndAssess,Tabletop
+L07,ForwardRollback,1.2.0.0,1.2.0.0,RenderV1Behavior,Tabletop
+L08,Cleanup,None,None,NoTestApp,Runtime

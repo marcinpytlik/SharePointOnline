@@ -1,0 +1,5 @@
+CaseId,FileName,MarkerPresent,ClassifierState,Mode,Expected
+D01,M08DlpPositive.docx,true,Approved,Simulation,Match
+D02,M08DlpNegative.docx,false,Approved,Simulation,NoMatch
+D03,M08DlpPositive.docx,true,Missing,Tabletop,Blocked
+D04,M08DlpPositive.docx,true,Approved,Enforcement,NotAuthorized

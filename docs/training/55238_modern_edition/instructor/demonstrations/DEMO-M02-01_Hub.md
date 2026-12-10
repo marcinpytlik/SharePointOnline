@@ -12,3 +12,5 @@
 Rollback: usuń dodany link, odłącz HR przez Active sites > Hub, wyrejestruj wyłącznie testowy hub po sprawdzeniu wszystkich skojarzeń. Sprawdź ponownie ACL. Jeżeli zasoby pozostają na kolejny lab, odnotuj świadome odroczenie rollbacku.
 Dowody: stan skojarzenia, wyniki dwóch kont, czas UTC. NOT RUN.
 Źródła: https://learn.microsoft.com/en-us/sharepoint/create-hub-site ; https://learn.microsoft.com/en-us/sharepoint/planning-hub-sites
+
+Przed LAB02: demonstracja ma odrębny baseline (A bez dostępu HR). Prowadzący zatwierdza i weryfikuje baseline studenta zgodnie z LAB02 (A dostęp HR, B odmowa), nie przenosi wyników demo jako dowodu labu. Get-SPOHubSite obsługuje lookup skojarzonej witryny wg https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/get-spohubsite ; opcjonalnie porównaj HubSiteId z Get-SPOSite.

@@ -1,0 +1,5 @@
+CaseId,Architecture,Scope,ExpectedDecision
+A01,SPFx,None,ReviewPackageOnly
+A02,SPFx,User.Read,RequireJustification
+A03,SPFx,Sites.Read.All,RejectForLab
+A04,SeparateBackend,Sites.Selected,ConsentAndResourceGrantRequired

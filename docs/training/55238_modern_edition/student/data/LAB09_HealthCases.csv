@@ -1,0 +1,14 @@
+CaseId,Check,Input,Expected
+H01,Configuration,0,PASS
+H02,Configuration,2,WARN
+H03,Configuration,Error,UNKNOWN
+H04,SiteQuotaRatio,79.9,PASS
+H05,SiteQuotaRatio,80,WARN
+H06,SiteQuotaRatio,89.9,WARN
+H07,SiteQuotaRatio,90,FAIL
+H08,SiteQuotaRatio,Missing,UNKNOWN
+H09,LockState,Unlock,PASS
+H10,LockState,ReadOnly,WARN
+H11,LockState,Unrecognized,UNKNOWN
+H12,ServiceHealth,NotChecked,UNKNOWN
+H13,RecoveryReadiness,NotChecked,UNKNOWN

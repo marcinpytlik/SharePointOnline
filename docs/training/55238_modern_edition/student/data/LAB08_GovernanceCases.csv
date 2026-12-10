@@ -1,0 +1,7 @@
+CaseId,Mechanism,Scenario,ExpectedDecision
+G01,Sensitivity,Container label applied,VerifyContainerSettingsNotFileLabel
+G02,Sensitivity,File encryption planned,ReviewAccessAndClientCompatibility
+G03,Taxonomy,Confidential metadata,NotPurviewProtection
+G04,eDiscovery,Active hold and deletion request,EscalateToCompliance
+G05,PHL,Quota growth,ReviewPolicyAndHoldDoNotDeletePHL
+G06,Records,Regulatory record or Preservation Lock,TabletopOnly

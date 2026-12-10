@@ -1,0 +1,9 @@
+Actor,FileName,Surface,Expected
+A,M06Public.docx,Direct,ALLOW
+A,M06Public.docx,Search,FOUND
+A,M06Restricted.docx,Direct,ALLOW
+A,M06Restricted.docx,Search,FOUND
+B,M06Public.docx,Direct,ALLOW
+B,M06Public.docx,Search,FOUND
+B,M06Restricted.docx,Direct,DENY
+B,M06Restricted.docx,Search,NOT_FOUND

@@ -1,0 +1,11 @@
+CaseId,Amount,InitialStatus,Event,ExpectedStatus,ExpectedAction,Mode
+P01,300,New,None,Approved,AutoApprove,Runtime
+P02,1000,New,None,Approved,AutoApprove,Runtime
+P03,2500,New,Approve,Approved,Approval,Runtime
+P04,5000,New,Reject,Rejected,Approval,Runtime
+N01,0,New,None,NotCreated,RejectInput,Runtime
+N02,-1,New,None,NotCreated,RejectInput,Runtime
+N03,0,New,BypassForm,Error,RejectInput,Tabletop
+N04,2500,New,Timeout,Error,ReconcileApproval,Tabletop
+N05,2500,Approved,Replay,Approved,SkipOrReconcile,Tabletop
+N06,2500,New,LogWriteFailure,Reconcile,PreserveDecision,Tabletop

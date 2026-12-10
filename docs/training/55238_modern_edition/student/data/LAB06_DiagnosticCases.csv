@@ -1,0 +1,7 @@
+CaseId,Observation,ExpectedDecision
+D01,A cannot find Restricted despite direct access,CheckIndexAndScope
+D02,Filename works but alias does not,CheckMappingAndReindex
+D03,Delegated query returns 403,CheckIdentityAndPermissions
+D04,B sees Restricted despite direct denial,StopAndEscalate
+D05,Results may be truncated,Inconclusive
+D06,A finds both B finds Public only and direct ACL matches,ControlledTrimmingEvidence

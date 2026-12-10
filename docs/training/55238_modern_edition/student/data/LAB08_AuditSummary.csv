@@ -1,0 +1,4 @@
+Operation,MatchedUniqueRecords,ReturnedRecords,UnmatchedScopeRecords,LimitReached,StartUtc,EndUtc
+FileUploaded,2,8,1,false,2026-12-09T08:00:00Z,2026-12-09T12:00:00Z
+FileAccessed,3,8,1,false,2026-12-09T08:00:00Z,2026-12-09T12:00:00Z
+FileModified,1,8,1,false,2026-12-09T08:00:00Z,2026-12-09T12:00:00Z

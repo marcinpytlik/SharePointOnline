@@ -27,3 +27,6 @@ Scope reviewed: compare main against feature branch at Phase 02J head 2faf29f: 1
 - Full relative-link audit, external documentation and feature availability; validate using real module versions and lab tenant.
 
 Merge permitted as documentation draft by request, not approval of scripts for production. No release tag implying runtime validation. Phase 03 student labs, Phase 04 toolkit, Phase 05 enterprise governance, Phase 06 runtime validation, Phase 07 final release remain separate.
+
+## Post-merge evidence
+User executed Test-Phase02Syntax.ps1 after merge a3769f3: 12/12 PASS. This supersedes pending M09 parser status only. Offline functional regression and tenant runtime remain NOT RUN.

@@ -54,5 +54,6 @@ try {
         }
     }
 } finally {
-    Disconnect-PnPOnline -Connection $connection
+    # ReturnConnection is not the global current connection. Close the dedicated process after use.
+    $connection = $null
 }

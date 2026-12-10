@@ -19,8 +19,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | lokalne mapowanie LAB55238M06Reference i zatwierdzony wolny RefinableStringXX | LAB06 | prowadzący | po Capstone jeśli używane; przywrócić baseline tylko jeśli zmieniono w labie |
 | M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
 | LAB55238-M07-Apps / site catalog, testowa strona i aplikacja | LAB07 | prowadzący | cleanup wyłącznie testowej aplikacji po LAB07 |
-| pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | NOT PROVIDED; przygotować i zweryfikować przed runtime |
-| LAB55238-M08-Compliance, M08Audit.docx, M08DlpPositive.docx, M08DlpNegative.docx | LAB08 | compliance/owner | koniec kursu zgodnie z polityką; pliki do przygotowania |
+| pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | źródło komponentu i instrukcja Phase03N; pakiety NOT PROVIDED, zbudować i zweryfikować przed runtime |
+| LAB55238-M08-Compliance, M08Audit.docx, M08DlpPositive.docx, M08DlpNegative.docx | LAB08 | compliance/owner | koniec kursu zgodnie z polityką; pliki generowane lokalnie przez Phase03N |
 | zatwierdzona izolowana symulacja DLP i klasyfikator | LAB08 | compliance | NOT PROVIDED; read-only, cleanup tylko po zatwierdzeniu |
 | LAB55238-M09-Ops / syntetyczna biblioteka i M09Recovery.txt | LAB09 | owner | recovery validation; bez hold konfliktu |
 | zatwierdzony baseline M09 i dowody odzyskiwania | LAB09 | prowadzący | Capstone; rzeczywiste pliki prywatnie poza Git |
@@ -29,3 +29,5 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | przygotowane zasoby M04/M05/M06/M08/M09 i dowody | Capstone | odpowiedni owner | ponownie zatwierdzić zakres; nie odtwarzać usuniętych zasobów bez zgody |
 
 Prowadzący uzupełnia lokalnie: rzeczywisty locator, owner, termin utworzenia, zależności, approval, cleanup status. Zasoby o zasięgu tenantowym (Term Store, gallery, hub, app/API consent, Purview) wymagają osobnego zatwierdzenia. Rejestr nie jest skryptem provisioning.
+
+[Phase03N – generator i materiały](../assets/README.md).

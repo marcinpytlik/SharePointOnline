@@ -1,0 +1,3 @@
+# Phase03N acceptance
+
+Phase03M user-confirmed structural PASS at f8b7ea6: 11 manuals, 272 links, 12 syntax checks, 470 min budget, 16 capstone requirements, 30 tests. Phase04L post-merge PASS also confirmed. Phase03N adds a local generator (8 DOCX, 1 XLSX, 2 TXT), flow construction guide, SPFx web part source/build guide and instructor provisioning runbook. No binaries committed; generate locally. No importable flow or built sppkg; tenant/licensing/index/classifier gates remain. Test-Phase03N.ps1 checks actual local generated files and previous regression. Office rendering, SPFx compilation and live runtime require separate validation. Local Phase03N execution pending at merge request; user explicitly requested merge. No claim of production or delivery readiness.

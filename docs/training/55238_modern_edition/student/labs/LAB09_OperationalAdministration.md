@@ -62,3 +62,35 @@ Zapisz UTC, alias zasobu, statusy, różnice, hash, czasy i ograniczenia lokalni
 | C01 | cleanup | 10 |
 
 75/100, bramka bezpieczeństwa obowiązkowa. Źródła odziedziczone z M09 wymagają weryfikacji przed delivery.
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Baseline i Daily Health Check (T01–T04)
+1. Otwórz zatwierdzone LAB55238-M09-Ops. Owner sprawdza bibliotekę, ustawienia wersjonowania i brak konfliktu hold. Potwierdź zgodę na test M09Recovery.txt.
+2. W świeżym PowerShell na Windows uruchom blok sekcji 2. Wskaż istniejący prywatny katalog i zatwierdzony admin URL; zapisz ścieżkę wygenerowanego JSON w zmiennej current. Wyświetl `Get-Content -LiteralPath $current -Raw` wyłącznie lokalnie.
+3. Wykonaj blok sekcji 3 z niezależnie zatwierdzonym baseline. Zapisz MATCH/DRIFT i właściciela decyzji. Offline użyj obu JSON z data, nie zmieniaj tenantu dla uzyskania driftu.
+4. W świeżym procesie wykonaj blok Get-M09DailyHealthCheck z sekcji 4. Podaj ponownie zatwierdzone wartości; porównaj quota z progami 80/90, LockState i UNKNOWN. Nie naprawiaj automatycznie.
+**Expected result:** raport porównania i DHC; ServiceHealth/RecoveryReadiness pozostają UNKNOWN bez osobnych dowodów.
+
+### Exercise 2 – Przywróć wersję pliku (T05)
+1. Skopiuj lokalnie LAB09_Recovery_V1.txt do prywatnego katalogu pod nazwą M09Recovery.txt. W zatwierdzonej bibliotece wybierz Upload > Files, wskaż plik V1. Nie nadpisuj nieznanego istniejącego pliku.
+2. Zaznacz plik > Download. W prywatnym katalogu oblicz hash: `Get-FileHash -LiteralPath (Read-Host 'Downloaded V1 path') -Algorithm SHA256`. Zapisz SHA256 i UTC.
+3. W innym lokalnym katalogu skopiuj LAB09_Recovery_V2.txt jako M09Recovery.txt. Upload > Files > wybierz V2 > Replace (wyłącznie własny test). Pobierz nową wersję i oblicz hash; oczekuj innego niż V1.
+4. W bibliotece przy M09Recovery.txt wybierz ... > Version history. Odszukaj wersję odpowiadającą V1 według czasu i wcześniejszej obserwacji, wybierz Restore i potwierdź. Nie wybieraj Delete.
+5. Pobierz bieżący plik, oblicz SHA256 i porównaj z V1. Sprawdź odczyt przez zatwierdzonego zwykłego użytkownika. Jeśli hash niezgodny, STOP przed testem kosza.
+**Expected result:** odzyskana treść V1, zgodny hash i dostęp.
+
+### Exercise 3 – Przywróć plik z kosza (T05–T06)
+1. Zmierz UTC startu testu, zaznacz tylko własny M09Recovery.txt > Delete > potwierdź zwykłe usunięcie.
+2. W witrynie wybierz Recycle bin (lub Site contents > Recycle bin), znajdź dokładny plik i ścieżkę, zaznacz jeden wiersz > Restore. Nie opróżniaj kosza.
+3. Otwórz bibliotekę, pobierz odzyskany plik, porównaj hash z V1, sprawdź dostęp zwykłego użytkownika i zapisz UTC końca.
+4. Wyznacz zaobserwowany czas odzyskania; w LAB09_IncidentCases.csv rozdziel RPO/RTO od SLA i opisz utratę V2 przy świadomym odtworzeniu V1.
+**Expected result:** dwa niezależne testy recovery; brak zgodnego hasha lub dostępu = brak PASS.
+
+### Exercise 4 – Cleanup (E01/C01)
+1. Zapisz różnice, hash, pomiary, statusy i właściciela dalszych działań w Evidence. Nie publikuj snapshotów.
+2. Pozostaw lub usuń wyłącznie własny syntetyczny plik zgodnie z uzgodnionym planem; nie usuwaj wersji zbiorczo ani trwale. Zamknij sesje.
+**Expected result:** raport odbioru i uzgodniony stan końcowy.

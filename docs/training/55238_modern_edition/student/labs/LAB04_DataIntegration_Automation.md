@@ -51,3 +51,37 @@ Zatrzymaj nowe wnioski, sprawdź aktywne runy i approvals, rozlicz/anuluj wyłą
 
 ## Źródła
 Odziedziczone z M04; aktualność przed delivery: https://learn.microsoft.com/en-us/power-automate/limits-and-config ; https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention ; https://learn.microsoft.com/en-us/graph/api/list-list-columns?view=graph-rest-1.0 .
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Lista i kontrakt (T01–T02)
+1. Otwórz zatwierdzony LAB55238-M04-Purchases > Site contents > PurchaseRequests. Maker sprawdza właściciela, listę i stan flow; flow ma być wyłączony podczas przygotowania.
+2. W Settings > List settings > Columns otwórz Title, Amount, RequestStatus, DecisionUtc, DecisionComment. Porównaj typy i wymagania z LAB04_ListContract.csv. Dla Amount sprawdź Currency PLN, Required Yes; dla RequestStatus Choice sprawdź New, Pending, Approved, Rejected, Error i domyślną wartość New. Nie zmieniaj internal names.
+3. Jeżeli prowadzący zatwierdził zmianę brakującej walidacji na dedykowanej liście, w List settings > Validation settings wpisz formułę `=[Amount]>0` (użyj faktycznej nazwy wyświetlanej pola) i komunikat „Kwota musi być większa od zera”. Zapisz tylko po potwierdzeniu baseline. Przy konflikcie z istniejącą formułą STOP.
+4. W widoku listy wybierz menu aktualnego widoku > Create new view (lub Save view as); nazwa LAB-NewPending. W ustawieniach filtra wybierz RequestStatus = New OR RequestStatus = Pending. W List settings > Indexed columns sprawdź indeks statusu; utwórz wyłącznie po zatwierdzeniu, jeśli brak. Nie modyfikuj współdzielonego widoku.
+5. W osobnym PowerShell wykonaj skrypt z sekcji 2, podaj GUID tenantu, site URL i list GUID od prowadzącego; porównaj InternalName, Required i Indexed z GUI.
+**Expected result:** kontrakt listy zgodny; odczyt Graph nie zastępuje walidacji formularza.
+
+### Exercise 2 – Przejrzyj przygotowany flow (T03)
+1. Maker otwiera https://make.powerautomate.com, wybiera zatwierdzone środowisko w selektorze u góry > My flows (lub Solutions i właściwe rozwiązanie) > zatwierdzony flow > Edit. Sprawdza Site Address, List Name i połączenia triggera When an item is created.
+2. Rozwiń Get item, Condition walidacji New i Amount > 0, oraz warunek Amount is less than or equal to 1000. Porównaj obie gałęzie z LAB04_FlowDesign.md.
+3. W gałęzi <=1000 sprawdź Update item: Approved, DecisionUtc z utcNow(), komentarz automatyczny. W drugiej sprawdź Pending, Start and wait for an approval (Approve/Reject – First to respond, jeśli taki typ zatwierdzono), Assigned to wyłącznie testowy approver z konfiguracji, a nie z pola wniosku.
+4. Rozwiń warunki outcome; sprawdź Approved/Rejected, ścieżkę Error dla nieznanego wyniku i Catch run after failed/timed out. W PurchaseDecisionLog sprawdź RequestKey, Outcome, DecisionUtc, RunReference. Nie zmieniaj połączeń ani adresatów.
+5. Maker wychodzi bez zapisu, potwierdza brak aktywnych testów i wybiera Turn on tylko dla zatwierdzonego flow.
+**Expected result:** przygotowany flow gotowy do testu; bez niego wykonaj tabletop, nie buduj niezweryfikowanego flow na żywo.
+
+### Exercise 3 – Cztery testy i negatywne kontrole (T04–T06)
+1. W PurchaseRequests kliknij New. Wpisz Title z unikatowym sufiksem grupy: LAB-PR-001, Amount 300, RequestStatus New. Nie wpisuj DecisionUtc ani DecisionComment. Kliknij Save.
+2. W flow > Run history otwórz uruchomienie odpowiadające ID elementu; odśwież listę i log. Oczekuj Approved bez approval, jednej decyzji i czasu UTC.
+3. Powtórz dla LAB-PR-002/1000 (Approved), LAB-PR-003/2500 (Pending, approver wybiera Approve w Approvals), LAB-PR-004/5000 (Pending, Reject). Po odpowiedzi sprawdź końcowy status i log. Nie wysyłaj wniosków ponownie, jeśli Pending.
+4. W formularzu New wpisz 0, potem -1; spróbuj zatwierdzić wyłącznie przy potwierdzonej walidacji. Jeżeli formularz pozwala zapisać, STOP przed zapisem nieprawidłowego wniosku; zgłoś błąd. Sprawdź konto czytelnika – nie powinno edytować.
+5. Otwórz scenariusze timeout/replay/log failure, zapisz decyzję i właściciela uzgodnienia. Prowadzący pokazuje data policies w Power Platform admin center bez zmian.
+**Expected result:** 4 końcowe decyzje albo jawne NOT RUN; błędy procesu nie oznaczają odrzucenia ani zatwierdzenia.
+
+### Exercise 4 – Cleanup (E01/C01)
+1. Zatrzymaj dodawanie wniosków, sprawdź Run history i Approvals; rozlicz wyłącznie własne testy. Maker wybiera Turn off po uzgodnieniu; aktywne runy wymagają osobnego rozliczenia.
+2. Przywróć tylko zatwierdzone zmiany walidacji/widoku/indeksu, jeśli nie są potrzebne Capstone i nie mają zależności. Nie kasuj listy ani logu. Zapisz wyniki i ewentualne odroczenie.
+**Expected result:** brak nowych runów, zasoby zachowane do Capstone.

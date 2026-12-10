@@ -70,3 +70,25 @@ https://learn.microsoft.com/graph/api/serviceannouncement-list-healthoverviews?v
 https://learn.microsoft.com/powershell/sharepoint/sharepoint-online/connect-sharepoint-online
 https://learn.microsoft.com/powershell/module/sharepoint-online/get-sposite
 Źródła odziedziczone z M01; ponowna weryfikacja przed delivery.
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Sprawdź dostępność usług (T01–T03)
+1. W profilu administratora labu otwórz https://admin.microsoft.com. Sprawdź konto i organizację w prawym górnym rogu.
+2. W lewym menu wybierz Show all > Health > Service health. Wyszukaj SharePoint Online; otwórz szczegóły statusu, zanotuj stan, UTC i ewentualny identyfikator incydentu w prywatnym raporcie.
+3. Przejdź do Health > Message center. Odczytaj przykładową zapowiedź zmiany; nie oznaczaj wiadomości ani nie zmieniaj preferencji. Rozróżnij zapowiedź i incydent.
+4. W Show all > Admin centers > SharePoint otwórz Sites > Active sites. Porównaj zakres z Service health.
+5. W świeżym procesie uruchom polecenie Service Health z sekcji 3. Wprowadź zatwierdzony GUID i wybierz właściwe konto w oknie logowania. Przy 403 przerwij; nie udzielaj consent.
+**Expected result:** stan SharePoint Online z dwóch źródeł; brak awarii nie dowodzi dostępności portalu.
+
+### Exercise 2 – Inwentaryzacja, incydent i cleanup (T04–T06)
+1. W Active sites sprawdź dostępne kolumny i filtry. Nie eksportuj listy adresów.
+2. W osobnym procesie uruchom blok Inventory z sekcji 4; wprowadź admin URL podany przez prowadzącego. Zapisz sumy SiteCount i StorageUsageMB oraz użyte filtry.
+3. Uruchom podaną kontrolę z example.invalid; oczekuj odrzucenia przed połączeniem.
+4. W profilach A/B otwórz zatwierdzony portal z identycznego URL, odnotuj rezultat każdego konta i UTC. Przy nieoczekiwanym dostępie STOP.
+5. Zapisz hipotezę i następne działanie: jeśli usługa działa, a problem dotyczy jednego konta, skieruj do weryfikacji tożsamości/ACL, bez zmiany praw.
+6. Zamknij procesy i sesję administratora; zapisz Evidence T01–T06/E01/C01 poza Git.
+**Expected result:** agregat i decyzja diagnostyczna, żadnych zmian.

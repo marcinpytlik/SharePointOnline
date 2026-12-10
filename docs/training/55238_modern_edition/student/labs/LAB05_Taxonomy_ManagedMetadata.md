@@ -50,3 +50,29 @@ Zachowaj HR/IT, Term Set, Content Type i oba dokumenty HR do LAB06. Nie usuwaj t
 
 ## Źródła
 Odziedziczone z M05, ponowna weryfikacja przed delivery: https://learn.microsoft.com/sharepoint/set-up-new-term-set ; https://learn.microsoft.com/sharepoint/publish-content-type ; https://learn.microsoft.com/en-us/sharepoint/add-columns-content-type .
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Term Store (T01–T02)
+1. Otwórz SharePoint admin center > Content services > Term store. Prowadzący wybiera grupę LAB55238-M05 z przydzielonym sufiksem, następnie Departments.
+2. Sprawdź tryb Closed (submission policy), terminy HR, IT, Finance, identyfikator zestawu i przypisane role. Nie dodawaj terminów.
+3. W profilu A otwórz HR > LabDocuments, sprawdź oba dokumenty; w B sprawdź publiczny i odmowę restricted. Nie używaj konta administratora.
+**Expected result:** zatwierdzony Term Set i poprawny baseline A/B.
+
+### Exercise 2 – Typ zawartości i metadane (T03–T04)
+1. Prowadzący: SharePoint admin center > Content services > Content type gallery > LAB55238-M05-Policy. Sprawdź parent Document, kolumny LAB55238 Department i LAB55238 Reference oraz status publikacji.
+2. Otwórz HR > LabDocuments > Settings > Library settings > More library settings (jeśli potrzebne). Sprawdź sekcję Content Types i kolumny; jeśli niewidoczna, odczytaj Advanced settings, nie zmieniaj ustawień bez zgody.
+3. Otwórz panel Details dokumentu M06Public.docx > Edit all; sprawdź Content Type, Department=HR, Reference=LAB-M06-PUBLIC. Powtórz M06Restricted.docx, Reference=LAB-M06-RESTRICTED, oraz IT/M05ITPolicy.docx, Department=IT, Reference=LAB-M05-IT. Nie zmieniaj wcześniej zindeksowanych dokumentów bez zatwierdzenia.
+4. Jeśli prowadzący wyznaczył nowy syntetyczny plik do testu, wybierz typ LAB55238-M05-Policy, w polu Department otwórz selektor terminów i wybierz HR albo IT, wpisz zatwierdzony Reference, zapisz. Sprawdź, że zwykły użytkownik nie może dodać terminu do Closed Departments.
+5. W świeżym PS7 wykonaj blok Get-M05ContentTypeSchema z sekcji 4, następnie powtórz dla IT. Zapisz FieldId, TypeAsString, Required, TermSetId i rzeczywiste internal names.
+**Expected result:** typ rzeczywiście zastosowany w obu bibliotekach; identyfikatory i wartości udokumentowane.
+
+### Exercise 3 – Propagacja i cleanup (T05–T06/E01/C01)
+1. Otwórz LAB05_PropagationMatrix.csv; porównaj stan v1/v2 dla Site i Library w obu witrynach. Sprawdź pole ReviewNote (opcjonalny tekst) w przygotowanej obserwacji v2.
+2. Jeżeli prowadzący zatwierdził osobne demo publikacji, w Content type gallery wybiera typ lab, dodaje opcjonalne pole ReviewNote i używa Publish/Republish; sprawdza stan bez wymuszania push. Podstawowy lab pozostaje odczytowy.
+3. W bibliotekach sprawdź, czy stare pola i wartości pozostały; brak nowego pola oznacza oczekiwanie na propagację, nie automatyczną awarię. Porównaj GUID zamiast nazw/WssId.
+4. Zapisz Evidence i pozostaw terminy, typ oraz dokumenty do LAB06. Zamknij sesje; nie usuwaj zależności.
+**Expected result:** macierz propagacji z UTC i statusami, żadnej niezatwierdzonej zmiany.

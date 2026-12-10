@@ -51,3 +51,32 @@ Usuń wyłącznie testową instancję web partu ze strony, odinstaluj aplikację
 | C01 | cleanup | 10 |
 
 75/100, bramka bezpieczeństwa obowiązkowa. T04/T06 koncepcyjne; fixture nie dowodzi runtime. Źródła odziedziczone z M07 wymagają ponownej weryfikacji przed delivery.
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Package review (T01–T02)
+1. Prowadzący przekazuje rzeczywiste zatwierdzone v1/v2, źródła i manifest hash poza Git. Jeżeli ich nie ma, otwórz LAB07_Offline.md i wykonaj tabletop; nie pobieraj przypadkowego pakietu.
+2. Uruchom Get-FileHash z sekcji 1 dla obu pakietów. Porównaj z manifestem. W źródle otwórz config/package-solution.json: sprawdź solution.id, version, skipFeatureDeployment=false i brak webApiPermissionRequests; w manifestach komponentów porównaj id.
+3. W zatwierdzonym LAB55238-M07-Apps otwórz Site contents > Apps for SharePoint (lokalny katalog). Potwierdź URL katalogu i zakres, nie przechodź do katalogu tenantowego. Jeśli katalog niedostępny, BLOCKED.
+**Expected result:** zatwierdzony pakiet i lokalny katalog; brak pakietów oznacza BLOCKED.
+
+### Exercise 2 – Wdrożenie i upgrade (T03–T05)
+1. Owner katalogu wybiera Upload > Files, wskazuje zatwierdzony v1 .sppkg. W oknie deployment sprawdza nazwę, źródło, brak żądań API i brak opcji globalnego udostępnienia. Potwierdza tylko lokalny zakres; przy nieoczekiwanym żądaniu STOP.
+2. W witrynie lab > Site contents > New > App (lub Add an app) wybierz zatwierdzone rozwiązanie, dodaj i poczekaj na stan zainstalowany.
+3. Otwórz dedykowaną stronę > Edit > plus w sekcji > wybierz zatwierdzony web part > Publish/Republish. A otwiera stronę w osobnym profilu; potwierdź renderowanie.
+4. Uruchom Get-M07AppCatalogInventory z sekcji 3, Scope Site; zapisz CatalogVersion i InstalledVersion 1.0.0.0. W LAB07_ApiReview.csv rozpatrz każdy przypadek, nie wykonuj consent.
+5. Po weryfikacji v2 (1.1.0.0, te same ID, inny zatwierdzony hash) owner uploaduje aktualizację do tego samego katalogu. W Site contents otwórz szczegóły zainstalowanej aplikacji i dostępną akcję Update/Upgrade; jeśli nie ma, NOT RUN i sprawdź propagację.
+6. Powtórz odczyt skryptu i test strony A. Sam upload nie jest dowodem upgrade.
+**Expected result:** wersja zainstalowana zgodna z pakietem i renderowanie jako A, albo jawny BLOCKED/NOT RUN.
+
+### Exercise 3 – Forward rollback i cleanup (T06/E01/C01)
+1. W LAB07_LifecycleMatrix.csv zaplanuj v3=1.2.0.0 z poprzednim kodem V1; zachowaj ID i sprawdź zgodność danych. To tabletop, bez pakietu nie wykonuj.
+2. Owner edytuje stronę i usuwa tylko testowy web part, publikuje. W Site contents wybiera testową aplikację i Remove, po sprawdzeniu zależności.
+3. Owner katalogu usuwa wyłącznie pakiet przypisany do testu, jeśli nie ma innych instalacji; przy niepewności pozostaw i uzgodnij cleanup. Nie usuwaj katalogu ani grantów.
+4. Zapisz wersje, hash, status i UTC poza Git.
+**Expected result:** uzgodniony stan końcowy i plan rollbacku, bez zmian tenant-wide.
+
+Dokumentacja lokalnego katalogu: https://learn.microsoft.com/en-us/sharepoint/dev/general-development/site-collection-app-catalog .

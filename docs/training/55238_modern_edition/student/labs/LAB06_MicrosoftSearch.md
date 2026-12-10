@@ -50,3 +50,29 @@ Przeanalizuj [DiagnosticCases](../data/LAB06_DiagnosticCases.csv). Odróżnij br
 
 ## Źródła
 Odziedziczone z M06; ponowna weryfikacja przed delivery: https://learn.microsoft.com/en-us/sharepoint/manage-search-schema ; https://learn.microsoft.com/en-us/sharepoint/crawl-site-content ; https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference .
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Bezpośredni dostęp i KeyQL (T01–T02)
+1. W A otwórz zatwierdzony HR > LabDocuments > M06Public.docx i M06Restricted.docx; powtórz w B. A oba ALLOW, B publiczny ALLOW, restricted DENY. Jeżeli inaczej, STOP.
+2. W wyszukiwarce witryny HR wpisz po kolei Q01–Q06 z LAB06_QueryCases.csv; zastąp TENANT zatwierdzonym hostem. Jeżeli powierzchnia GUI nie obsługuje KeyQL, użyj zatwierdzonego odczytu PnP lub tabletop.
+3. Przykład Q03: `Path:"https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/" AND IsDocument:1 AND FileName:"M06Public.docx"`. Q04 zmienia nazwę na M06Restricted.docx.
+4. Q05: `Path:"https://TENANT.sharepoint.com/sites/LAB55238-M05-HR/" AND LAB55238M06Reference:"LAB-M06-PUBLIC"`. Q06 używa LAB-M06-RESTRICTED. Porównaj dokładną nazwę i ścieżkę, nie tylko liczbę wyników.
+**Expected result:** kontrolowane trafienia zgodne z ACL i przygotowanym indeksem.
+
+### Exercise 2 – Search Schema (T03–T04)
+1. Prowadzący w ustawieniach zatwierdzonej witryny/site collection otwiera Search schema (jeśli właściwy zakres udostępnia tę opcję); alternatywnie pokazuje zatwierdzony widok search schema admin center. Potwierdź zakres.
+2. W Crawled Properties wyszukaj rzeczywiste pole Reference na podstawie internal name i przygotowanego mapowania. W Managed Properties wyszukaj zatwierdzony RefinableStringXX, otwórz szczegóły, sprawdź alias LAB55238M06Reference, Queryable i powiązanie. Nie zgaduj slotu.
+3. Porównaj z LAB06_SchemaContract.csv. Nie klikaj zapisu. Reindex tylko jako osobne zatwierdzone demo: LabDocuments > Library settings > Advanced settings > Reindex Document Library; jedno zgłoszenie, nie powtarzaj.
+4. Po potwierdzeniu zakończenia indeksowania powtórz Q05/Q06. Brak dowodu gotowości indeksu oznacza NOT RUN.
+**Expected result:** mapa właściwości i dowód indeksu, nie sam fakt zgłoszenia reindex.
+
+### Exercise 3 – Security Trimming i cleanup (T05–T06/E01/C01)
+1. Otwórz osobny PS7 dla A; wykonaj dwa polecenia z sekcji 5, potwierdź konto w każdym logowaniu. Zamknij proces.
+2. Powtórz dla B w nowym procesie. Porównaj ExactNameHits, ReturnedRows, ReportedTotalRows i PageLimit. A musi znaleźć oba, B publiczny; brak restricted uznaj tylko przy kompletnych kontrolach pozytywnych i bez obcięcia.
+3. Jeżeli B znajduje restricted, STOP i eskalacja bez publikacji treści. Jeżeli nikt nie znajduje pliku, sprawdź indeks/query, nie zmieniaj ACL.
+4. Wypełnij LAB06_SecurityMatrix i Evidence poza Git; zamknij procesy i nie usuwaj dokumentów. Ewentualny rollback mapowania wyłącznie przez prowadzącego.
+**Expected result:** osiem kontroli z rzeczywistym statusem, bez nieuprawnionego dostępu.

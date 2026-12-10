@@ -32,3 +32,49 @@ C25. Uzupełnij [Handover](../templates/Capstone_Handover.md) i macierz testów 
 
 ## Zaliczenie
 100 pkt: witryny 20, metadane 20, automatyzacja 20, search 15, governance/operacje 25. Próg 75 i bramka bezpieczeństwa. Punkty per wymaganie w CSV, bez podwójnego liczenia przypadków. Tabletop wymagany dla B03/B08/B11/B12; zastępczy tabletop dla niedostępnego runtime oceniany osobno i nie daje pełnego odbioru runtime. [Rubryka](../assessment/Capstone_Rubric.md), [alternatywa offline](../scenarios/CAPSTONE_Offline.md).
+
+
+## Instrukcja wykonawcza krok po kroku – Phase 03M
+
+Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwierdzonego przez prowadzącego. Poniższe kroki uszczegóławiają zadania powyżej, nie dodają czasu ani praw. Runtime NOT RUN.
+
+### Exercise 1 – Portal i ACL (B01–B03, C01–C04)
+1. Otwórz CAPSTONE_Requirements.csv i CAPSTONE_TestMatrix.csv; skopiuj je do prywatnego katalogu dowodowego. Wpisz przydzielony zakres, ownera i UTC.
+2. Owner otwiera LAB55238-Portal, potwierdza Communication Site, następnie LAB55238-IT i opcjonalnie Projects. W portalu wybierz Edit przy nawigacji > Add link > nazwa IT > zatwierdzony URL IT > Save, jeśli brak i zmiana zatwierdzona. Nie włączaj synchronizacji uprawnień.
+3. W profilach A/B otwórz dedykowany chroniony dokument IT. Zapisz A ALLOW, B DENY tylko jeśli rzeczywiście zaobserwowano. Oddziel widoczność linku od bezpośredniego dostępu.
+4. W raporcie przedstaw plan przekazania OneDrive z LAB03, bez operacji na kontach.
+**Expected result:** C01–C04 z dowodami, bez rozszerzenia ACL.
+
+### Exercise 2 – Dokumentacja (B04–B05, C05–C06)
+1. W IT > ITDocumentation > Library settings sprawdź Versioning settings oraz Content Types. Potwierdź LAB55238-M05-Policy i powiązania pól na podstawie zatwierdzonych GUID, nie samej nazwy.
+2. Otwórz dedykowany CAP-IT-Policy.docx lub załaduj przygotowany plik po zgodzie. W Details > Edit all wybierz typ Policy, Department IT, Reference CAP-IT-POLICY; zapisz wyłącznie własny dokument.
+3. Ponownie otwórz Details i Version history, odnotuj wartości i wersję. Jeżeli typ nie dotarł, NOT RUN; nie uruchamiaj skryptu M05 dla portalu.
+**Expected result:** rzeczywiście zastosowany typ, metadane i dowód wersjonowania.
+
+### Exercise 3 – Rejestr i zakupy (B06–B08, C07–C13/C26)
+1. Otwórz IT > ITRequests > List settings. Potwierdź Title, Category Choice, RequestStatus Choice i ACL. Odczytaj faktyczne dostępne wartości Choice.
+2. Kliknij New; Title CAP-IT-TICKET z unikatowym sufiksem, Category i RequestStatus wybierz z zatwierdzonych wartości (nie dodawaj nowych opcji). Save. Zweryfikuj wpis i brak edycji przez czytelnika.
+3. Owner dodaje lub weryfikuje link do istniejącej PurchaseRequests w LAB55238-M04-Purchases. Nie wiąż flow z ITRequests.
+4. Wykonaj lub wykorzystaj aktualne dowody czterech testów LAB04 po sprawdzeniu niezmienionego środowiska; kwoty 300, 1000, 2500 Approve, 5000 Reject. Nowe testy tylko z nowymi ID i zgodą maker.
+5. W tabletop opisz timeout, replay i awarię logu, zachowanie decyzji i ownera uzgodnienia.
+**Expected result:** kontrakt listy, cztery decyzje, trzy osobne scenariusze koncepcyjne.
+
+### Exercise 4 – Search (B09–B10, C14–C18/C27–C30)
+1. W A/B powtórz cztery bezpośrednie kontrole M06Public/Restricted w HR. Wpisz wyniki C27–C30.
+2. W zatwierdzonym zakresie HR wykonaj Q03–Q06 z LAB06_QueryCases.csv; użyj faktycznego hosta. Zapisz C14 i C15–C18, exact hits i UTC. Nie uruchamiaj skryptu M06 wobec portalu.
+3. Jeśli brakuje pozytywnych kontroli lub wynik jest obcięty, NOT RUN dla wniosku negatywnego. Jeśli B widzi restricted, STOP.
+**Expected result:** kontrola bezpośrednia oraz wyszukiwanie, bez mieszania dwóch rodzajów dowodów.
+
+### Exercise 5 – Governance i operacje (B11–B16, C19–C24)
+1. Otwórz LAB07_PackageContract i ApiReview; wpisz decyzję no unapproved consent, wersje i forward rollback. Nie instaluj brakującego pakietu.
+2. Otwórz LAB08_RetentionCases i GovernanceCases; zapisz decyzje bez aktywacji. Użyj aktualnego dowodu znanego zdarzenia Audit z LAB08, potwierdź okno i scope.
+3. Odczytaj niezależny Service Health z LAB01, porównanie baseline i DHC z LAB09 dla M09-Ops. Zapisz drift, quota i UNKNOWN; nie rozszerzaj zakresu skryptów.
+4. Sprawdź dowód dwóch odzyskań LAB09: hash, UTC i dostęp. Jeśli konfiguracja się zmieniła, zatwierdź ponowny test lub oznacz NOT RUN.
+**Expected result:** C19–C24 z dowodami, tabletop oddzielnie od runtime.
+
+### Exercise 6 – Handover i cleanup (C25)
+1. W Capstone_Handover.md wpisz status każdego B01–B16 i C01–C30, link do prywatnego dowodu, właściciela i ograniczenia.
+2. Oblicz punkty wyłącznie wg rubryki, bez podwójnego liczenia. Brak runtime nie zastępuje się PASS z tabletop.
+3. Rozlicz approvals, linki, ACL i zasoby zgodnie z Cleanup oraz rejestrem; pozostawienie wymaga ownera i terminu. Nie usuwaj współdzielonych zasobów.
+4. Przekaż raport prowadzącemu, zamknij sesje.
+**Expected result:** 16 wymagań, 30 rozliczonych przypadków i jawny status odbioru.

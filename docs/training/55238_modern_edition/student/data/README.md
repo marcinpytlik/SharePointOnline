@@ -57,3 +57,10 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [DLP](LAB08_DlpCases.csv): cztery oczekiwania, tylko simulation może być obserwowana runtime.
 - [Audit summary](LAB08_AuditSummary.csv): trzy agregaty syntetyczne, 8 zwróconych rekordów, 1 poza zakresem, 1 duplikat, 6 unikatowych dopasowań. Nie sumować powtarzanych liczników.
 - [Audit diagnostics](LAB08_AuditCases.csv): pięć decyzji; [Tabletop LAB08](../scenarios/LAB08_Offline.md).
+
+## LAB09 – administracja operacyjna
+
+- [Baseline](LAB09_Baseline.json) i [Current](LAB09_Current.json): syntetyczne snapshoty, bez połączenia do hosta.
+- [Drift](LAB09_DriftCases.csv), [Health](LAB09_HealthCases.csv): oczekiwania konfiguracji i progów szkoleniowych.
+- [Recovery V1](LAB09_Recovery_V1.txt), [Recovery V2](LAB09_Recovery_V2.txt), [Recovery cases](LAB09_RecoveryCases.csv): syntetyczne treści i oczekiwania, lokalny hash nie dowodzi restore SPO.
+- [Incident cases](LAB09_IncidentCases.csv); [Tabletop LAB09](../scenarios/LAB09_Offline.md).

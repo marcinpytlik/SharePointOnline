@@ -8,3 +8,6 @@ LAB02 55 min, offline tabletop, two CSV fixtures and regression extension implem
 - Tenant tests: approved lab, A/B direct URL, hub sync disabled, baseline and rollback, M02 read-only report. No guest invitation required, no site deletion.
 - Verify actual module behavior and sources before delivery. No claim of tenant certification.
 Next 03D after local acceptance.
+
+## Local acceptance
+User reported PASS at 5977612: 12/12 syntax, 14 foundation files, 52 links, 11 blocks / 470 minutes, LAB01 4/4, LAB02 4/4, access 18/18 and sharing 4/4; clean working tree. Runtime NOT RUN.

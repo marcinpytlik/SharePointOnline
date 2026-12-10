@@ -1,12 +1,12 @@
 @{
  RootModule = 'SQLManiak.SharePointOnline.psm1'
- ModuleVersion = '0.4.0'
+ ModuleVersion = '0.5.0'
  GUID = 'b3505461-5058-4bea-8c68-4f2df7da04a1'
  Author = 'SQLManiak'
  Description = 'SharePoint Online administration toolkit – offline foundation.'
  PowerShellVersion = '7.4'
  CompatiblePSEditions = @('Core')
- FunctionsToExport = @('Get-SMToolkitInfo','New-SMCheckResult','Import-SMConfiguration','Test-SMSiteScope','Get-SMProviderPreflight','New-SMConnectionPlan','ConvertTo-SMSiteRecord','Get-SMSiteInventory','Get-SMSiteInventorySummary','Get-SMTenantInventory','ConvertTo-SMPermissionRecord','Get-SMPermissionsAnalysis','Get-SMSecuritySummary')
+ FunctionsToExport = @('Get-SMToolkitInfo','New-SMCheckResult','Import-SMConfiguration','Test-SMSiteScope','Get-SMProviderPreflight','New-SMConnectionPlan','ConvertTo-SMSiteRecord','Get-SMSiteInventory','Get-SMSiteInventorySummary','Get-SMTenantInventory','ConvertTo-SMPermissionRecord','Get-SMPermissionsAnalysis','Get-SMSecuritySummary','Get-SMStorageAnalysis','Get-SMStorageGrowth','Get-SMStorageForecast','Get-SMStorageSummary')
  CmdletsToExport = @()
  VariablesToExport = @()
  AliasesToExport = @()

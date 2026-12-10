@@ -83,3 +83,7 @@ Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwier
 2. B ponownie otwiera Test.txt; oczekuj ALLOW, A nadal ALLOW.
 3. Owner edytuje nawigację Portal i usuwa tylko dodany link. Prowadzący w Active sites przywraca poprzednie asocjacje HR/IT. Wyrejestruje hub tylko jeśli utworzony w tym labie i brak zależności.
 4. Zapisz rzeczywiste wyniki przed/po i UTC. Nie usuwaj witryn. Jeśli propagacja trwa, odnotuj odroczony cleanup.
+
+**Expected result:** dziedziczenie i dostęp B przywrócone, asocjacje i nawigacja zgodne z baseline lub odroczony cleanup udokumentowany.
+
+Dokumentacja GUI: https://learn.microsoft.com/en-us/sharepoint/create-hub-site ; https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center .

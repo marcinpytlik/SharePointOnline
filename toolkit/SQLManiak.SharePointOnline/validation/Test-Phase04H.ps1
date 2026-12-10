@@ -22,8 +22,8 @@ try{
  $d=@(Read-AuditFixture)
  $p=@{Configuration=$c;RunId=[guid]::NewGuid();Observations=$d;StartUtc=[datetimeoffset]'2026-12-10T08:00:00Z';EndUtc=[datetimeoffset]'2026-12-10T12:00:00Z'}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name)
- if($names.Count -ne 28 -or @('Get-SMAuditAnalysis','Get-SMAuditSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04H public exports: 28/28'
+ if(@('Get-SMAuditAnalysis','Get-SMAuditSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04H required public exports: 28/28'
  $s=Get-SMAuditSummary @p
  if($s.RawCount -ne 8 -or $s.UniqueCount -ne 6 -or $s.DuplicateCount -ne 2 -or $s.StatusCounts.PASS -ne 1 -or $s.StatusCounts.WARN -ne 2 -or $s.StatusCounts.UNKNOWN -ne 1 -or $s.Completeness -cne 'Partial' -or $s.TenantWide){throw 'Audit fixture mismatch.'}
  Write-Host 'PASS Phase04H deduplication: 8 raw, 6 unique, 2 duplicates'

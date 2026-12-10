@@ -1,0 +1,60 @@
+[
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+    "TenantSharingCapability": "ExternalUserSharingOnly",
+    "SiteSharingCapability": "ExternalUserSharingOnly",
+    "PermissionsComplete": true,
+    "LinksComplete": true,
+    "Permissions": [
+      {
+        "ResourceId": "DOC01",
+        "PrincipalId": "LAB-GUEST",
+        "PrincipalKind": "External",
+        "Role": "Edit",
+        "Inherited": false
+      },
+      {
+        "ResourceId": "DOC02",
+        "PrincipalId": "LAB-A",
+        "PrincipalKind": "Internal",
+        "Role": "Read",
+        "Inherited": true
+      }
+    ],
+    "Links": [
+      {
+        "LinkId": "LINK01",
+        "Kind": "SpecificPeople",
+        "Active": true
+      }
+    ]
+  },
+  {
+    "Url": "https://lab55238-example.sharepoint.com/sites/LAB55238-Ops",
+    "TenantSharingCapability": "ExternalUserSharingOnly",
+    "SiteSharingCapability": "ExternalUserAndGuestSharing",
+    "PermissionsComplete": true,
+    "LinksComplete": true,
+    "Permissions": [
+      {
+        "ResourceId": "DOC03",
+        "PrincipalId": "LAB-GUEST",
+        "PrincipalKind": "External",
+        "Role": "FullControl",
+        "Inherited": false
+      }
+    ],
+    "Links": [
+      {
+        "LinkId": "LINK02",
+        "Kind": "Anyone",
+        "Active": true
+      },
+      {
+        "LinkId": "LINK03",
+        "Kind": "Anyone",
+        "Active": false
+      }
+    ]
+  }
+]

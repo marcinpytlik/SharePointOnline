@@ -1,0 +1,7 @@
+CaseId,Stage,ExpectedContent,ExpectedAction
+R01,UploadV1,V1,RecordHash
+R02,UpdateV2,V2,VerifyVersionHistory
+R03,RestoreVersion,V1,VerifyOriginalHash
+R04,DeleteTestFile,None,VerifyFirstStageRecycleBin
+R05,RestoreRecycleBin,V1,VerifyHashAndAccess
+R06,HoldConflict,None,StopAndEscalate

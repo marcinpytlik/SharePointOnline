@@ -16,6 +16,7 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
 | LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |
 | M06Public.docx, M06Restricted.docx w HR / LabDocuments | LAB05–LAB06 | owner | koniec LAB06; zachować ACL A/B i Reference |
+| lokalne mapowanie LAB55238M06Reference i zatwierdzony wolny RefinableStringXX | LAB06 | prowadzący | po testach przywrócić baseline tylko jeśli zmieniono w labie |
 | M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
 | LAB55238-M07-Apps / site catalog | LAB07 | prowadzący | LAB07 |
 | LAB55238-M08-Compliance | LAB08 | compliance/owner | koniec kursu zgodnie z polityką |

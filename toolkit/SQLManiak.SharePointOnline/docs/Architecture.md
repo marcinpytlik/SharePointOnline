@@ -10,3 +10,6 @@ Phase04A implements only Get-SMToolkitInfo and New-SMCheckResult. No cloud funct
 
 ## Phase04B increment
 Strict configuration, exact scope and data-only provider plans now implemented; see [Configuration & Connection](Configuration_Connection.md). Live authentication remains disabled.
+
+## Phase04C increment
+Synthetic observation normalization, approved-site coverage and known-value summaries. [Inventory](Inventory.md). Tenant-wide discovery and live provider adapters remain disabled.

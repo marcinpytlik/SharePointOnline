@@ -15,7 +15,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | dedykowany flow LAB04, testowe połączenia i approvals | LAB04 | maker/approver | rozliczyć uruchomienia, wyłączyć po LAB04; ponownie zatwierdzić przed Capstone |
 | LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
 | LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |
-| M06Public.docx, M06Restricted.docx | LAB06 | owner | LAB06 |
+| M06Public.docx, M06Restricted.docx w HR / LabDocuments | LAB05–LAB06 | owner | koniec LAB06; zachować ACL A/B i Reference |
+| M05ITPolicy.docx w IT / LabDocuments | LAB05 | owner | koniec LAB06 / cleanup zależności |
 | LAB55238-M07-Apps / site catalog | LAB07 | prowadzący | LAB07 |
 | LAB55238-M08-Compliance | LAB08 | compliance/owner | koniec kursu zgodnie z polityką |
 | LAB55238-M09-Ops | LAB09 | owner | recovery validation |

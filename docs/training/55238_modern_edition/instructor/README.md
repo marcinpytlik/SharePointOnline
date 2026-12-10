@@ -66,3 +66,13 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Security Trimming](demonstrations/DEMO-M06-03_SecurityTrimming.md)
 - [Runbook](troubleshooting/M06_Runbook.md)
 - [Odbiór](../validation/Phase02G_Acceptance.md)
+
+## Phase 02H – M07
+
+- [Wykład M07](modules/M07_SPFx_AppManagement.md)
+- [App Catalog](demonstrations/DEMO-M07-01_AppCatalog.md)
+- [API Permissions](demonstrations/DEMO-M07-02_ApiPermissions.md)
+- [Application Lifecycle](demonstrations/DEMO-M07-03_Lifecycle.md)
+- [Macierz migracji](architecture/M07_Legacy_Migration.md)
+- [Runbook](troubleshooting/M07_Runbook.md)
+- [Odbiór](../validation/Phase02H_Acceptance.md)

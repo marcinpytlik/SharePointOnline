@@ -19,3 +19,12 @@ W kolejnych etapach 02B–02J powstaną publiczne przewodniki techniczne; prywat
 - [Inventory](demonstrations/DEMO-M01-02_Inventory.md)
 - [Runbook](troubleshooting/M01_Runbook.md)
 - [Odbiór](../validation/Phase02B_Acceptance.md)
+
+## Phase 02C – M02
+
+- [Wykład M02](modules/M02_Sites_Hubs_Permissions.md)
+- [Hub i portal](demonstrations/DEMO-M02-01_Hub.md)
+- [ACL i sharing](demonstrations/DEMO-M02-02_Permissions.md)
+- [Odzyskiwanie](demonstrations/DEMO-M02-03_Restore.md)
+- [Runbook](troubleshooting/M02_Runbook.md)
+- [Odbiór](../validation/Phase02C_Acceptance.md)

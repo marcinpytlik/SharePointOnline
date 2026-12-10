@@ -22,7 +22,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | pakiety SPFx V1/V2, opcjonalny V3 | LAB07 | prowadzący | NOT PROVIDED; przygotować i zweryfikować przed runtime |
 | LAB55238-M08-Compliance, M08Audit.docx, M08DlpPositive.docx, M08DlpNegative.docx | LAB08 | compliance/owner | koniec kursu zgodnie z polityką; pliki do przygotowania |
 | zatwierdzona izolowana symulacja DLP i klasyfikator | LAB08 | compliance | NOT PROVIDED; read-only, cleanup tylko po zatwierdzeniu |
-| LAB55238-M09-Ops | LAB09 | owner | recovery validation |
+| LAB55238-M09-Ops / syntetyczna biblioteka i M09Recovery.txt | LAB09 | owner | recovery validation; bez hold konfliktu |
+| zatwierdzony baseline M09 i dowody odzyskiwania | LAB09 | prowadzący | Capstone; rzeczywiste pliki prywatnie poza Git |
 | LAB55238-Portal, LAB55238-IT, LAB55238-Projects | Capstone | owner | final review |
 
 Prowadzący uzupełnia lokalnie: rzeczywisty locator, owner, termin utworzenia, zależności, approval, cleanup status. Zasoby o zasięgu tenantowym (Term Store, gallery, hub, app/API consent, Purview) wymagają osobnego zatwierdzenia. Rejestr nie jest skryptem provisioning.

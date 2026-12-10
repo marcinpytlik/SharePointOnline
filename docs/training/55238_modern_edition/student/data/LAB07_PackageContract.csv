@@ -1,0 +1,4 @@
+PackageKey,SolutionKey,ComponentKey,Version,CodeBaseline,Scope,SkipFeatureDeployment,ApiRequestCount,ArtifactState
+V1,LAB07-SOLUTION,LAB07-WEBPART,1.0.0.0,V1,Site,false,0,NOT_PROVIDED
+V2,LAB07-SOLUTION,LAB07-WEBPART,1.1.0.0,V2,Site,false,0,NOT_PROVIDED
+V3,LAB07-SOLUTION,LAB07-WEBPART,1.2.0.0,V1,Site,false,0,NOT_PROVIDED

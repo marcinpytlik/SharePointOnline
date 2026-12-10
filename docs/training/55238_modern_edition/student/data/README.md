@@ -42,3 +42,10 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [Schema Contract](LAB06_SchemaContract.csv): mapowanie symboliczne, nie rzeczywista konfiguracja.
 - [Security Matrix](LAB06_SecurityMatrix.csv): osiem oczekiwań A/B zgodnych z LAB05.
 - [Diagnostic Cases](LAB06_DiagnosticCases.csv): sześć decyzji diagnostycznych; [Tabletop LAB06](../scenarios/LAB06_Offline.md).
+
+## LAB07 – SPFx
+
+- [Package Contract](LAB07_PackageContract.csv): trzy symboliczne wersje, nie rzeczywiste pakiety.
+- [Lifecycle Matrix](LAB07_LifecycleMatrix.csv): osiem oczekiwań wdrożenia i powrotu.
+- [API Review](LAB07_ApiReview.csv): cztery scenariusze bez nadawania zgód.
+- [Legacy Migration](LAB07_LegacyMigration.csv): cztery wzorce migracji; [Tabletop LAB07](../scenarios/LAB07_Offline.md).

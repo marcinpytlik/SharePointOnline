@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04J | 0.10.0 | offline daily health check | tenant runtime NOT RUN.
+Phase 04K | 0.11.0 | offline reporting | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -64,4 +64,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Daily Health Check](docs/Daily_Health_Check.md). Run `validation/Test-Phase04J.ps1` for cumulative regression. Seven synthetic sections; no live collection.
 
-Status: 04A–04I LOCAL PASS; 04J implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Reporting offline
+
+[Reporting](docs/Reporting.md). Run `validation/Test-Phase04K.ps1` for cumulative regression. Export minimized synthetic reports to an existing private directory outside Git.
+
+Status: 04A–04J LOCAL PASS; 04K implemented, local acceptance pending. Tenant runtime NOT RUN.

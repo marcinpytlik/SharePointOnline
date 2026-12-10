@@ -78,3 +78,5 @@ Nazwy GUI są angielskie; przy różnicach interfejsu użyj odpowiednika zatwier
 3. Owner katalogu usuwa wyłącznie pakiet przypisany do testu, jeśli nie ma innych instalacji; przy niepewności pozostaw i uzgodnij cleanup. Nie usuwaj katalogu ani grantów.
 4. Zapisz wersje, hash, status i UTC poza Git.
 **Expected result:** uzgodniony stan końcowy i plan rollbacku, bez zmian tenant-wide.
+
+Dokumentacja lokalnego katalogu: https://learn.microsoft.com/en-us/sharepoint/dev/general-development/site-collection-app-catalog .

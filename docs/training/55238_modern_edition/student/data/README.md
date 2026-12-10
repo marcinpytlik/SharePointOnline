@@ -22,3 +22,9 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [OneDrive Storage](LAB03_OneDriveStorage.csv): trzy próbki syntetycznego raportu D30, bajty; nie sumować dni.
 - [Access Matrix](LAB03_AccessMatrix.csv): dziesięć oczekiwanych obserwacji targeting i sharing.
 - [Tabletop LAB03](../scenarios/LAB03_Offline.md), [Offboarding](../scenarios/LAB03_Offboarding.md).
+
+## LAB04 – kontrakt i testy
+
+- [List Contract](LAB04_ListContract.csv): pięć pól szkoleniowych; internal names należy zweryfikować w rzeczywistej liście.
+- [Test Cases](LAB04_TestCases.csv): dziesięć oczekiwań, sześć kandydatów runtime i cztery tabletop. Reconcile jest wynikiem diagnostycznym, nie wartością RequestStatus.
+- [PurchaseRequests](PurchaseRequests.csv) pozostaje bez zmian; [Tabletop LAB04](../scenarios/LAB04_Offline.md).

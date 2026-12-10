@@ -300,4 +300,67 @@ Write-Host 'PASS LAB07 package contract: 3/3 (artifacts NOT PROVIDED)'
 Write-Host 'PASS LAB07 lifecycle matrix: 8/8'
 Write-Host 'PASS LAB07 API review: 4/4'
 Write-Host 'PASS LAB07 migration cases: 4/4'
-Write-Host 'PASS Student Edition regression: LAB00-LAB07; runtime not assessed.'
+$lab08 = @('labs/LAB08_Purview_InformationGovernance.md','scenarios/LAB08_Offline.md','data/LAB08_GovernanceCases.csv','data/LAB08_RetentionCases.csv','data/LAB08_DlpCases.csv','data/LAB08_AuditSummary.csv','data/LAB08_AuditCases.csv')
+foreach ($p in $lab08) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB08 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab08[0]) -Raw -Encoding UTF8
+foreach ($marker in @('55 min','Get-M08AuditSummary.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB08 marker: $marker" }
+}
+function Assert-Lab08Fixture {
+ param([string]$Path,[string]$Header,[string[]]$Expected)
+ $rows = @(Import-Csv -LiteralPath $Path)
+ if ($rows.Count -ne $Expected.Count -or ($rows[0].PSObject.Properties.Name -join ',') -cne $Header) { throw "Invalid LAB08 schema: $Path" }
+ $actual = @($rows | ForEach-Object { $_.PSObject.Properties.Value -join '|' })
+ if (($actual -join ';') -cne ($Expected -join ';')) { throw "Invalid LAB08 fixture values: $Path" }
+}
+Assert-Lab08Fixture (Join-Path $student $lab08[2]) 'CaseId,Mechanism,Scenario,ExpectedDecision' @(
+ 'G01|Sensitivity|Container label applied|VerifyContainerSettingsNotFileLabel',
+ 'G02|Sensitivity|File encryption planned|ReviewAccessAndClientCompatibility',
+ 'G03|Taxonomy|Confidential metadata|NotPurviewProtection',
+ 'G04|eDiscovery|Active hold and deletion request|EscalateToCompliance',
+ 'G05|PHL|Quota growth|ReviewPolicyAndHoldDoNotDeletePHL',
+ 'G06|Records|Regulatory record or Preservation Lock|TabletopOnly'
+)
+Assert-Lab08Fixture (Join-Path $student $lab08[3]) 'CaseId,RetainYears,DeleteAfterYears,Hold,ExpectedDecision' @(
+ 'R01|7|3|false|PreserveDuringRetention',
+ 'R02|0|3|true|PreserveUnderHold',
+ 'R03|7|0|false|RetainOnlyNoAutomaticDeleteAssumed',
+ 'R04|0|3|false|VerifyAllPoliciesAndStartDate',
+ 'R05|7|10|false|VerifyDeletionRulesAndStartDate'
+)
+Assert-Lab08Fixture (Join-Path $student $lab08[4]) 'CaseId,FileName,MarkerPresent,ClassifierState,Mode,Expected' @(
+ 'D01|M08DlpPositive.docx|true|Approved|Simulation|Match',
+ 'D02|M08DlpNegative.docx|false|Approved|Simulation|NoMatch',
+ 'D03|M08DlpPositive.docx|true|Missing|Tabletop|Blocked',
+ 'D04|M08DlpPositive.docx|true|Approved|Enforcement|NotAuthorized'
+)
+Assert-Lab08Fixture (Join-Path $student $lab08[5]) 'Operation,MatchedUniqueRecords,ReturnedRecords,UnmatchedScopeRecords,LimitReached,StartUtc,EndUtc' @(
+ 'FileUploaded|2|8|1|false|2026-12-09T08:00:00Z|2026-12-09T12:00:00Z',
+ 'FileAccessed|3|8|1|false|2026-12-09T08:00:00Z|2026-12-09T12:00:00Z',
+ 'FileModified|1|8|1|false|2026-12-09T08:00:00Z|2026-12-09T12:00:00Z'
+)
+$auditRows = @(Import-Csv -LiteralPath (Join-Path $student $lab08[5]))
+$matched = ($auditRows | Measure-Object -Property MatchedUniqueRecords -Sum).Sum
+$returned = [int]$auditRows[0].ReturnedRecords
+$unmatched = [int]$auditRows[0].UnmatchedScopeRecords
+if ($matched -ne 6 -or ($returned - $unmatched - $matched) -ne 1) { throw 'Invalid LAB08 audit reconciliation.' }
+$start = [datetimeoffset]::Parse($auditRows[0].StartUtc)
+$end = [datetimeoffset]::Parse($auditRows[0].EndUtc)
+if ($start.Offset.TotalMinutes -ne 0 -or $end.Offset.TotalMinutes -ne 0 -or ($end - $start).TotalHours -ne 4) { throw 'Invalid LAB08 audit interval.' }
+Assert-Lab08Fixture (Join-Path $student $lab08[6]) 'CaseId,Observation,ExpectedDecision' @(
+ 'A01|Known event missing|CheckIngestScopeAndRole',
+ 'A02|ReturnedRecords reaches 5000|NarrowIntervalIncomplete',
+ 'A03|Organization verification fails|StopAndCheckConnection',
+ 'A04|Zero matches|Inconclusive',
+ 'A05|Known event found in portal and aggregate plausible|BoundedDiagnosticEvidence'
+)
+Write-Host 'PASS LAB08 files: 7/7'
+Write-Host 'PASS LAB08 governance cases: 6/6'
+Write-Host 'PASS LAB08 retention cases: 5/5'
+Write-Host 'PASS LAB08 DLP cases: 4/4'
+Write-Host 'PASS LAB08 audit summary: 3/3 (6 unique matched records)'
+Write-Host 'PASS LAB08 audit diagnostics: 5/5'
+Write-Host 'PASS Student Edition regression: LAB00-LAB08; runtime not assessed.'

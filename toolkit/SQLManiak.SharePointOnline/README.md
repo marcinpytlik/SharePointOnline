@@ -1,6 +1,6 @@
 # SQLManiak.SharePointOnline Toolkit
 
-Phase 04I | 0.9.0 | offline configuration drift | tenant runtime NOT RUN.
+Phase 04J | 0.10.0 | offline daily health check | tenant runtime NOT RUN.
 
 Niezależny moduł administracyjny PowerShell 7.4+ (minimalna wersja rdzenia; wymagania dostawców będą ustalone osobno). Nie zastępuje jeszcze istniejących skryptów ani materiałów szkoleniowych. Import nie instaluje modułów, nie loguje, nie zapisuje plików i nie wykonuje operacji chmurowych.
 
@@ -60,4 +60,8 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 
 [Configuration Drift](docs/Configuration_Drift.md). Run `validation/Test-Phase04I.ps1` for cumulative regression. Synthetic snapshots only; no automatic remediation.
 
-Status: 04A–04H LOCAL PASS; 04I implemented, local acceptance pending. Tenant runtime NOT RUN.
+## Daily Health Check offline
+
+[Daily Health Check](docs/Daily_Health_Check.md). Run `validation/Test-Phase04J.ps1` for cumulative regression. Seven synthetic sections; no live collection.
+
+Status: 04A–04I LOCAL PASS; 04J implemented, local acceptance pending. Tenant runtime NOT RUN.

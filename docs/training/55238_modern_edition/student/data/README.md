@@ -64,3 +64,9 @@ Użyj ich w [scenariuszu offline](../scenarios/LAB01_Offline.md), nie przedstawi
 - [Drift](LAB09_DriftCases.csv), [Health](LAB09_HealthCases.csv): oczekiwania konfiguracji i progów szkoleniowych.
 - [Recovery V1](LAB09_Recovery_V1.txt), [Recovery V2](LAB09_Recovery_V2.txt), [Recovery cases](LAB09_RecoveryCases.csv): syntetyczne treści i oczekiwania, lokalny hash nie dowodzi restore SPO.
 - [Incident cases](LAB09_IncidentCases.csv); [Tabletop LAB09](../scenarios/LAB09_Offline.md).
+
+## CAPSTONE – Enterprise IT Portal
+
+- [Requirements](CAPSTONE_Requirements.csv): 16 wymagań, 100 pkt.
+- [Test Matrix](CAPSTONE_TestMatrix.csv): 30 oczekiwań, nie dowody wykonania.
+- [Rubryka](../assessment/Capstone_Rubric.md), [tabletop](../scenarios/CAPSTONE_Offline.md), [handover](../templates/Capstone_Handover.md).

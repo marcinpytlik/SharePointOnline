@@ -250,4 +250,54 @@ Write-Host 'PASS LAB06 query cases: 6/6'
 Write-Host 'PASS LAB06 schema contract: 1/1'
 Write-Host 'PASS LAB06 security matrix: 8/8 (LAB05 dependencies)'
 Write-Host 'PASS LAB06 diagnostic cases: 6/6'
-Write-Host 'PASS Student Edition regression: LAB00-LAB06; runtime not assessed.'
+$lab07 = @('labs/LAB07_SPFx_AppManagement.md','scenarios/LAB07_Offline.md','data/LAB07_PackageContract.csv','data/LAB07_LifecycleMatrix.csv','data/LAB07_ApiReview.csv','data/LAB07_LegacyMigration.csv')
+foreach ($p in $lab07) {
+ $path = Join-Path $student $p
+ if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Missing or empty LAB07 file: $p" }
+}
+$lab = Get-Content -LiteralPath (Join-Path $student $lab07[0]) -Raw -Encoding UTF8
+foreach ($marker in @('40 min','Get-M07AppCatalogInventory.ps1','T01','T02','T03','T04','T05','T06','E01','C01','NOT RUN')) {
+ if (-not $lab.Contains($marker)) { throw "Missing LAB07 marker: $marker" }
+}
+function Assert-Lab07Fixture {
+ param([string]$Path,[string]$Header,[string[]]$Expected)
+ $rows = @(Import-Csv -LiteralPath $Path)
+ if ($rows.Count -ne $Expected.Count -or ($rows[0].PSObject.Properties.Name -join ',') -cne $Header) { throw "Invalid LAB07 schema: $Path" }
+ $actual = @($rows | ForEach-Object { $_.PSObject.Properties.Value -join '|' })
+ if (($actual -join ';') -cne ($Expected -join ';')) { throw "Invalid LAB07 fixture values: $Path" }
+}
+Assert-Lab07Fixture (Join-Path $student $lab07[2]) 'PackageKey,SolutionKey,ComponentKey,Version,CodeBaseline,Scope,SkipFeatureDeployment,ApiRequestCount,ArtifactState' @(
+ 'V1|LAB07-SOLUTION|LAB07-WEBPART|1.0.0.0|V1|Site|false|0|NOT_PROVIDED',
+ 'V2|LAB07-SOLUTION|LAB07-WEBPART|1.1.0.0|V2|Site|false|0|NOT_PROVIDED',
+ 'V3|LAB07-SOLUTION|LAB07-WEBPART|1.2.0.0|V1|Site|false|0|NOT_PROVIDED'
+)
+$packages = @(Import-Csv -LiteralPath (Join-Path $student $lab07[2]))
+if ([version]$packages[0].Version -ge [version]$packages[1].Version -or [version]$packages[1].Version -ge [version]$packages[2].Version -or $packages[2].CodeBaseline -cne $packages[0].CodeBaseline) { throw 'Invalid forward rollback contract.' }
+Assert-Lab07Fixture (Join-Path $student $lab07[3]) 'CaseId,Stage,CatalogVersion,InstalledVersion,Expected,Mode' @(
+ 'L01|Baseline|None|None|NoTestApp|Runtime',
+ 'L02|UploadV1|1.0.0.0|None|CatalogOnly|Runtime',
+ 'L03|InstallV1|1.0.0.0|1.0.0.0|RenderV1|Runtime',
+ 'L04|UploadV2|1.1.0.0|1.0.0.0|UpgradeRequired|Runtime',
+ 'L05|UpgradeV2|1.1.0.0|1.1.0.0|RenderV2|Runtime',
+ 'L06|RegressionV2|1.1.0.0|1.1.0.0|StopAndAssess|Tabletop',
+ 'L07|ForwardRollback|1.2.0.0|1.2.0.0|RenderV1Behavior|Tabletop',
+ 'L08|Cleanup|None|None|NoTestApp|Runtime'
+)
+Assert-Lab07Fixture (Join-Path $student $lab07[4]) 'CaseId,Architecture,Scope,ExpectedDecision' @(
+ 'A01|SPFx|None|ReviewPackageOnly',
+ 'A02|SPFx|User.Read|RequireJustification',
+ 'A03|SPFx|Sites.Read.All|RejectForLab',
+ 'A04|SeparateBackend|Sites.Selected|ConsentAndResourceGrantRequired'
+)
+Assert-Lab07Fixture (Join-Path $student $lab07[5]) 'CaseId,Legacy,TargetPattern,Constraint' @(
+ 'M01|SharePointHostedAddIn|SPFx|ReviewUIAndData',
+ 'M02|ProviderHostedAddIn|SeparateBackendAndSPFx|ReviewIdentityAndIntegration',
+ 'M03|AzureACS|EntraApplication|ReviewPermissionsAndResourceScope',
+ 'M04|CustomScript|SupportedSPFxOrAutomation|ReviewFeatureCompatibility'
+)
+Write-Host 'PASS LAB07 files: 6/6'
+Write-Host 'PASS LAB07 package contract: 3/3 (artifacts NOT PROVIDED)'
+Write-Host 'PASS LAB07 lifecycle matrix: 8/8'
+Write-Host 'PASS LAB07 API review: 4/4'
+Write-Host 'PASS LAB07 migration cases: 4/4'
+Write-Host 'PASS Student Edition regression: LAB00-LAB07; runtime not assessed.'

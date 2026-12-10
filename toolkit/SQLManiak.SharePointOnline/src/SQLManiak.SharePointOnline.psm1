@@ -1,5 +1,5 @@
 Set-StrictMode -Version Latest
-$script:ToolkitVersion = '0.3.0'
+$script:ToolkitVersion = '0.4.0'
 $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Public/Get-SMToolkitInfo.ps1')
 . (Join-Path $PSScriptRoot 'Public/New-SMCheckResult.ps1')
@@ -12,4 +12,7 @@ $script:ResultSchemaVersion = 1
 . (Join-Path $PSScriptRoot 'Public/Get-SMSiteInventory.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SMSiteInventorySummary.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SMTenantInventory.ps1')
-Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory
+. (Join-Path $PSScriptRoot 'Public/ConvertTo-SMPermissionRecord.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMPermissionsAnalysis.ps1')
+. (Join-Path $PSScriptRoot 'Public/Get-SMSecuritySummary.ps1')
+Export-ModuleMember -Function Get-SMToolkitInfo,New-SMCheckResult,Import-SMConfiguration,Test-SMSiteScope,Get-SMProviderPreflight,New-SMConnectionPlan,ConvertTo-SMSiteRecord,Get-SMSiteInventory,Get-SMSiteInventorySummary,Get-SMTenantInventory,ConvertTo-SMPermissionRecord,Get-SMPermissionsAnalysis,Get-SMSecuritySummary

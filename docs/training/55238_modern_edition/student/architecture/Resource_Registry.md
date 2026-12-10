@@ -8,7 +8,9 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | LAB55238-M02-IT | LAB02 | prowadzący/site owner | koniec LAB02 lub Capstone wg decyzji |
 | LAB55238-M02-ACL | LAB02 | owner | koniec LAB02 |
 | disposable non-group/non-hub site M02 | demo prowadzącego M02 | prowadzący | restore i weryfikacja |
-| testowe konta i OneDrive | LAB03 | prowadzący | koniec kursu |
+| testowe konta i provisionowane OneDrive A/B | LAB03 | prowadzący | koniec kursu |
+| LAB55238-M03-Profiles / strona i przygotowany targeted link | LAB03 | site owner | koniec LAB03; nie usuwać cudzych zasobów |
+| M03Share.txt w OneDrive A | LAB03 | LAB-A | po cofnięciu linku i weryfikacji A/B |
 | LAB55238-M04-Purchases / PurchaseRequests | LAB04 | maker/owner | Capstone |
 | LAB55238-M05-HR, LAB55238-M05-IT / LabDocuments | LAB05 | owner | LAB06 |
 | LAB55238-M05 term group, Departments, LAB55238-M05-Policy | LAB05 | prowadzący | LAB06 / cleanup zależności |

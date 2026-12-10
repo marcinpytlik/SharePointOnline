@@ -1,0 +1,3 @@
+# Phase 03O – Student Lab Distribution
+
+Scope: generator of eleven independent ZIP archives, single LAB option, local Markdown link closure, student-only dependencies, report rows, synthetic file selection and SHA256. Phase03M user-confirmed structural PASS; Phase03N asset generation 11/11 confirmed separately, validator hotfix 26f3798 awaiting local confirmation. Phase03O implementation pending local execution. No claim of complete tenant or Office compatibility. No compiled SPFx or importable flow. Instructor content omitted from ZIP, public repository access unchanged. Run Test-Phase03O.ps1 before distribution, then open LAB01 ZIP on a clean workstation without the repository and verify both tabletop and authorized runtime paths.

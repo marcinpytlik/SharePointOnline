@@ -1,0 +1,6 @@
+InternalName,Type,Required,Constraint
+Title,text,true,NonEmpty
+Amount,currency,true,PositivePLN
+RequestStatus,choice,true,New|Pending|Approved|Rejected|Error
+DecisionUtc,dateTime,false,UTC
+DecisionComment,text,false,Multiline

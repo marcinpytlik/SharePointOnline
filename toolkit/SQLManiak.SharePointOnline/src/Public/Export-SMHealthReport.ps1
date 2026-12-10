@@ -3,6 +3,7 @@ function Export-SMHealthReport {
  param([Parameter(Mandatory)]$HealthCheck,[Parameter(Mandatory)][string]$OutputDirectory,
  [ValidateSet('JSON','CSV','HTML')][string[]]$Format=@('JSON','CSV','HTML'))
  $ErrorActionPreference='Stop'
+ if($null -eq $Format -or @($Format).Count -eq 0){throw 'At least one export format is required.'}
  $report=ConvertTo-SMHealthReport -HealthCheck $HealthCheck
  if(-not [IO.Path]::IsPathFullyQualified($OutputDirectory)){throw 'An absolute output directory is required.'}
  $dir=[IO.Path]::GetFullPath($OutputDirectory)

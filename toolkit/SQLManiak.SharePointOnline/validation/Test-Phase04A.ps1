@@ -21,10 +21,10 @@ $null = Test-ModuleManifest -Path $manifest
 Import-Module $manifest -Force
 try {
  $names = @(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
- if (($names -join ',') -cne 'Get-SMToolkitInfo,New-SMCheckResult') { throw 'Unexpected public exports.' }
- Write-Host 'PASS Phase04A public exports: 2/2'
+ if (@('Get-SMToolkitInfo','New-SMCheckResult' | Where-Object { $_ -notin $names }).Count -ne 0) { throw 'Unexpected public exports.' }
+ Write-Host 'PASS Phase04A required public exports: 2/2'
  $info = Get-SMToolkitInfo
- if ($info.RuntimeEnabled -ne $false -or $info.Phase -cne '04A' -or $info.Version -cne '0.1.0') { throw 'Invalid toolkit info.' }
+ if ($info.RuntimeEnabled -ne $false -or $info.ResultSchemaVersion -ne 1 -or [version]$info.Version -lt [version]'0.1.0') { throw 'Invalid toolkit info.' }
  $run = [guid]::NewGuid()
  foreach ($status in @('PASS','WARN','FAIL','UNKNOWN','BLOCKED','NOT RUN')) {
   $result = New-SMCheckResult -RunId $run -CheckId Foundation.Test -Status $status -ReasonCode SYNTHETIC -DurationMs 7

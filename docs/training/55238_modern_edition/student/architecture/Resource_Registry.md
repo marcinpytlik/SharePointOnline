@@ -24,6 +24,8 @@ Nazwy zgodne z Instructor Edition; host/GUID przekazywane prywatnie. Skrypty maj
 | zatwierdzona izolowana symulacja DLP i klasyfikator | LAB08 | compliance | NOT PROVIDED; read-only, cleanup tylko po zatwierdzeniu |
 | LAB55238-M09-Ops / syntetyczna biblioteka i M09Recovery.txt | LAB09 | owner | recovery validation; bez hold konfliktu |
 | zatwierdzony baseline M09 i dowody odzyskiwania | LAB09 | prowadzący | Capstone; rzeczywiste pliki prywatnie poza Git |
-| LAB55238-Portal, LAB55238-IT, LAB55238-Projects | Capstone | owner | final review |
+| LAB55238-Portal, LAB55238-IT, opcjonalny LAB55238-Projects | Capstone | owner | final review |
+| ITDocumentation, CAP-IT-Policy.docx, chroniony dokument IT, ITRequests | Capstone | owner | przygotować, zweryfikować ACL i oddać ownerowi |
+| przygotowane zasoby M04/M05/M06/M08/M09 i dowody | Capstone | odpowiedni owner | ponownie zatwierdzić zakres; nie odtwarzać usuniętych zasobów bez zgody |
 
 Prowadzący uzupełnia lokalnie: rzeczywisty locator, owner, termin utworzenia, zależności, approval, cleanup status. Zasoby o zasięgu tenantowym (Term Store, gallery, hub, app/API consent, Purview) wymagają osobnego zatwierdzenia. Rejestr nie jest skryptem provisioning.

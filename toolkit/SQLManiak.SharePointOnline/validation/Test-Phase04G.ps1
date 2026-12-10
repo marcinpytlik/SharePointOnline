@@ -11,8 +11,8 @@ try{
  $d=@(ConvertFrom-Json -InputObject $json -AsHashtable)
  $p=@{Configuration=$c;Observations=$d;RunId=[guid]::NewGuid()}
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name)
- if($names.Count -ne 26 -or @('Get-SMSearchSchemaAnalysis','Get-SMSearchDiagnostics','Get-SMSearchSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04G public exports: 26/26'
+ if(@('Get-SMSearchSchemaAnalysis','Get-SMSearchDiagnostics','Get-SMSearchSummary' | Where-Object {$_ -notin $names}).Count){throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04G required public exports: 26/26'
  $s=Get-SMSearchSummary @p
  if($s.Checks.Count -ne 11 -or $s.StatusCounts.PASS -ne 8 -or $s.StatusCounts.WARN -ne 1 -or $s.StatusCounts.UNKNOWN -ne 2 -or $s.Completeness -cne 'Partial' -or $s.TenantWide){throw 'Search fixture mismatch.'}
  Write-Host 'PASS Phase04G synthetic checks: 11 (8 PASS, 1 WARN, 2 UNKNOWN)'

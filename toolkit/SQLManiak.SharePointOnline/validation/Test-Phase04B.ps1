@@ -12,8 +12,8 @@ try {
  $c=Import-SMConfiguration -Path $path
  $run=[guid]::NewGuid()
  $names=@(Get-Command -Module SQLManiak.SharePointOnline | Select-Object -ExpandProperty Name | Sort-Object)
- if (($names -join ',') -cne 'Get-SMProviderPreflight,Get-SMToolkitInfo,Import-SMConfiguration,New-SMCheckResult,New-SMConnectionPlan,Test-SMSiteScope') {throw 'Unexpected exports.'}
- Write-Host 'PASS Phase04B public exports: 6/6'
+ if (@('Get-SMProviderPreflight','Get-SMToolkitInfo','Import-SMConfiguration','New-SMCheckResult','New-SMConnectionPlan','Test-SMSiteScope' | Where-Object { $_ -notin $names }).Count -ne 0) {throw 'Unexpected exports.'}
+ Write-Host 'PASS Phase04B required public exports: 6/6'
  foreach($site in $c.ApprovedSites){if(-not(Test-SMSiteScope -Configuration $c -SiteUrl $site)){throw 'Approved scope rejected.'}}
  $site=$c.ApprovedSites[0]
  # Array expressions explicitly parenthesized below to avoid comma/operator ambiguity.

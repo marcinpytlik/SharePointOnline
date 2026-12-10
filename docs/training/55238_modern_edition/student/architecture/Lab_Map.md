@@ -16,4 +16,4 @@ Zgodna z [Delivery Plan](../../instructor/architecture/Delivery_Plan.md). Minuty
 | LAB09 | Operational Administration | 3 | 40 | 03J | LAB00, LAB01, LAB08 |
 | CAPSTONE | Enterprise IT Portal | 3 | 90 | 03K | LAB01–LAB09; approved substitutes for blocked tasks |
  
-Dzień 1: 135 min; dzień 2: 150 min; dzień 3: 185 min; razem 470 min. Retrospektywa 30 min jest odrębnym blokiem dnia 3. LAB00–LAB09 i CAPSTONE gotowe jako instrukcje; przegląd techniczny 03L pozostaje do wykonania. Runtime NOT RUN. Przy opóźnieniu indeksowania lub braku licencji użyj tabletop i odnotuj BLOCKED dla runtime. Nie przekraczaj czasu przez niekontrolowane ponawianie operacji.
+Dzień 1: 135 min; dzień 2: 150 min; dzień 3: 185 min; razem 470 min. Retrospektywa 30 min jest odrębnym blokiem dnia 3. LAB00–LAB09 i CAPSTONE gotowe jako instrukcje; przegląd techniczny 03L przygotowany; końcowy odbiór offline oczekuje. Runtime NOT RUN. Przy opóźnieniu indeksowania lub braku licencji użyj tabletop i odnotuj BLOCKED dla runtime. Nie przekraczaj czasu przez niekontrolowane ponawianie operacji.

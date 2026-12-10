@@ -19,3 +19,6 @@ Synthetic permission and link observations, independent coverage and finding sta
 
 ## Phase04E increment
 Capacity, historical growth, bounded linear forecast and paired-value summary. [Storage & Capacity](Storage_Capacity.md). Synthetic only; provider runtime remains disabled.
+
+## Phase04F increment
+Declared metadata inventories, dependency validation and baseline comparison. [Metadata](Metadata.md). Live providers remain disabled.

@@ -22,3 +22,6 @@ Capacity, historical growth, bounded linear forecast and paired-value summary. [
 
 ## Phase04F increment
 Declared metadata inventories, dependency validation and baseline comparison. [Metadata](Metadata.md). Live providers remain disabled.
+
+## Phase04G increment
+Controlled search observations, schema diagnostics and positive-control trimming assessment. [Search](Search.md). Live providers remain disabled.

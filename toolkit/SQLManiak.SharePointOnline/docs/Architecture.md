@@ -16,3 +16,6 @@ Synthetic observation normalization, approved-site coverage and known-value summ
 
 ## Phase04D increment
 Synthetic permission and link observations, independent coverage and finding status, no effective-access or compliance claim. [Permissions & Sharing](Permissions_Sharing.md). Live provider adapters remain disabled.
+
+## Phase04E increment
+Capacity, historical growth, bounded linear forecast and paired-value summary. [Storage & Capacity](Storage_Capacity.md). Synthetic only; provider runtime remains disabled.

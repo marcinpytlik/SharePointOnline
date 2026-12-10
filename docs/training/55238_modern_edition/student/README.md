@@ -4,7 +4,7 @@ Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne
 
 ## Instrukcje krok po kroku (Phase 03M)
 
-Wszystkie LAB00–LAB09 i CAPSTONE mają sekcję **Instrukcja wykonawcza krok po kroku – Phase 03M**. Przeczytaj najpierw wymagania i STOP, następnie wykonaj Exercises; bloki poleceń w pierwotnej części pozostają obowiązujące. Nie wykonuj obu części jako dwóch osobnych przebiegów. [Standard instrukcji](architecture/Lab_Manual_Standard.md) · [Walidacja Phase03M](../validation/Test-Phase03M.ps1) · [Odbiór](../validation/Phase03M_Acceptance.md). Local acceptance pending; runtime NOT RUN.
+Wszystkie LAB00–LAB09 i CAPSTONE mają sekcję **Instrukcja wykonawcza krok po kroku – Phase 03M**. Przeczytaj najpierw wymagania i STOP, następnie wykonaj Exercises; bloki poleceń w pierwotnej części pozostają obowiązujące. Nie wykonuj obu części jako dwóch osobnych przebiegów. [Standard instrukcji](architecture/Lab_Manual_Standard.md) · [Walidacja Phase03M](../validation/Test-Phase03M.ps1) · [Odbiór](../validation/Phase03M_Acceptance.md). Phase 03M local structural acceptance PASS (f8b7ea6); runtime NOT RUN.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -47,3 +47,7 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.
 
 [Przegląd 03L](../validation/Phase03L_Review.md) · [Runtime readiness](../validation/Phase03L_Runtime_Readiness.md) · [Test-Phase03L.ps1](../validation/Test-Phase03L.ps1).
+
+## Phase 03N – materiały praktyczne
+
+[Generator dokumentów i arkusza](assets/README.md) · [Budowa flow](assets/powerautomate/Build-Flow.md) · [SPFx](assets/spfx/README.md) · [Runbook prowadzącego](../instructor/architecture/Phase03N_Provisioning.md) · [Walidacja](../validation/Test-Phase03N.ps1). Wygeneruj pliki przed zajęciami; pakiety SPFx i flow wymagają osobnego przygotowania. Phase03N local acceptance pending.

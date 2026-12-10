@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L technical review pozostaje do wykonania.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03K: fundament, LAB00–LAB09 i Capstone są gotowe jako instrukcje; Phase 03L: przegląd techniczny przygotowany, końcowa regresja oczekuje. Runtime NOT RUN.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -41,3 +41,5 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.
+
+[Przegląd 03L](../validation/Phase03L_Review.md) · [Runtime readiness](../validation/Phase03L_Runtime_Readiness.md) · [Test-Phase03L.ps1](../validation/Test-Phase03L.ps1).

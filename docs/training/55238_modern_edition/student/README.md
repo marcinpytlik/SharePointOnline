@@ -1,6 +1,6 @@
 # Student Edition – MS-55238 Modern Edition
 
-Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03B: fundament, LAB00 i LAB01 są gotowe jako instrukcje; LAB02–LAB09 oraz Capstone są planowane.
+Autorski kurs po polsku, 3 dni, 21 godzin zegarowych netto. Materiały publiczne, bez danych klientów, sekretów i kluczy oceniania. Phase 03A–03C: fundament i LAB00–LAB02 są gotowe jako instrukcje; LAB03–LAB09 oraz Capstone są planowane.
 
 ## Zacznij tutaj
 1. [Środowisko](00_Environment.md), [role](architecture/Role_Matrix.md) i [reguły bezpieczeństwa](00_Safety.md).
@@ -16,6 +16,8 @@ Prowadzący potwierdza dostępność licencji i funkcji; uczestnik nie nadaje so
 
 - [LAB00 – Preflight](labs/LAB00_Preflight.md) – 15 min.
 - [LAB01 – Microsoft 365 Administration](labs/LAB01_Microsoft365_Administration.md) – 30 min; [alternatywa offline](scenarios/LAB01_Offline.md).
+
+- [LAB02 – Sites, Hubs & Permissions](labs/LAB02_Sites_Hubs_Permissions.md) – 55 min; [alternatywa offline](scenarios/LAB02_Offline.md).
 
 ## Walidacja lokalna
 Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z PowerShell. Offline, bez logowania. Test nie potwierdza dostępności usług.

@@ -88,4 +88,8 @@ Final acceptance requires installed Pester 5. User-confirmed offline results at 
 
 ## Phase05C – Secret Management
 
-[Secret reference policy](docs/governance/Secret_Management.md) · [Acceptance](validation/Phase05C_Acceptance.md). Run `validation/Test-Phase05C.ps1` for cumulative regression. Synthetic readiness only, no real secret resolution; local acceptance pending.
+[Secret reference policy](docs/governance/Secret_Management.md) · [Acceptance](validation/Phase05C_Acceptance.md). Run `validation/Test-Phase05C.ps1` for cumulative regression. Synthetic readiness only, no real secret resolution; LOCAL PASS at 93b6a3c.
+
+## Phase05D – Operational Security & Audit
+
+[Operational audit](docs/governance/Operational_Audit.md) · [Acceptance](validation/Phase05D_Acceptance.md). Run `validation/Test-Phase05D.ps1` for cumulative regression. Synthetic in-memory chain only; no persistent audit or authenticated evidence; local acceptance pending.

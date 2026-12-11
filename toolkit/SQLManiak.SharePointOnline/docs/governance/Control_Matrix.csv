@@ -1,0 +1,12 @@
+ControlId,Domain,Owner,RequiredEvidence,ImplementationPhase,State
+G01,Scope,GovernanceOwner,Exact approved lab scope and independent tenant binding,05B,PLANNED
+G02,Identity,IdentityOwner,Capability-specific least privilege and denied scope tests,05B,PLANNED
+G03,Secret,IdentityOwner,Reference-only secret resolution and rotation test,05C,PLANNED
+G04,Audit,SecurityOwner,Minimized operational events and forbidden payload rejection,05D,PLANNED
+G05,Schedule,Operator,Per-scope lease and missed-run recovery,05E,PLANNED
+G06,History,HistoryCustodian,Idempotent persistence tenant isolation backup restore,05F,PLANNED
+G07,Alert,NotificationOwner,Stable event keys outbox retry and recipient allowlist,05G,PLANNED
+G08,Runbook,Operator,Documented escalation and human approval,05H,PLANNED
+G09,Acceptance,Reviewer,Cumulative offline regression and negative controls,05I,PLANNED
+G10,Runtime,TenantAdministrator,Real provider identity coverage and safe error behavior,06,NOT_RUN
+G11,Release,GovernanceOwner,Deployment rollback and supported versions,07,NOT_RUN

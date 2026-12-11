@@ -9,7 +9,20 @@ Import-Module (Join-Path $root 'governance/IdentityPolicy.psm1') -Force
 try{
  $config=Import-SMConfiguration -Path (Join-Path $root 'config/lab.example.json')
  $raw=Get-Content -LiteralPath (Join-Path $root 'governance/identity.example.json') -Raw
- function Get-Policy {ConvertFrom-Json -InputObject $raw -AsHashtable -DateKind String}
+ function Get-Policy {
+  if((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')){
+   return (ConvertFrom-Json -InputObject $raw -AsHashtable -DateKind String)
+  }
+  $parsed=ConvertFrom-Json -InputObject $raw -AsHashtable
+  # Compatibility with PS7.4 JSON timestamp conversion; synthetic fixture only.
+  foreach($grant in $parsed.Grants){
+   foreach($key in @('ValidFromUtc','ValidUntilUtc')){
+    if($grant[$key] -is [datetime]){$grant[$key]=$grant[$key].ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss'Z'",[cultureinfo]::InvariantCulture)}
+    elseif($grant[$key] -is [datetimeoffset]){$grant[$key]=$grant[$key].UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss'Z'",[cultureinfo]::InvariantCulture)}
+   }
+  }
+  return $parsed
+ }
  function New-Request($policy,$index){
   $g=$policy.Grants[$index]
   @{
@@ -55,6 +68,7 @@ try{
  @{Index=2;Field='Capability';Value='PnP.SiteMetadata.Write';Reason='UNKNOWN_CAPABILITY'},
  @{Index=2;Field='Permissions';Value=@('Sites.FullControl.All');Reason='PERMISSIONS_MISMATCH'},
  @{Index=2;Field='IdentityAlias';Value='LAB-GRAPH';Reason='DUPLICATE_GRANT'},
+ @{Index=2;Field='PrincipalId';Value='33333333-3333-4333-8333-333333333333';Reason='DUPLICATE_GRANT'},
  @{Index=2;Field='ClientId';Value='77777777-7777-4777-8777-777777777777';Reason='CLIENT_MISMATCH'},
  @{Index=2;Field='ValidUntilUtc';Value='2026-12-10T00:00:00Z';Reason='INVALID_APPROVAL_WINDOW'}
  )
@@ -62,7 +76,7 @@ try{
   $policy=Get-Policy;$q=New-Request $policy 2;$policy.Grants[$c.Index][$c.Field]=$c.Value
   Assert-Result (Test-SMGIdentityAdmission -Configuration $config -Policy $policy -Request $q -AsOfUtc $now) 'Denied' $c.Reason
  }
- Write-Host 'PASS Phase05B negative grants: 9/9'
+ Write-Host 'PASS Phase05B negative grants: 10/10'
  $policy=Get-Policy;$q=New-Request $policy 2
  foreach($time in @('2026-12-10T23:59:59Z','2026-12-12T00:00:00Z')){
   Assert-Result (Test-SMGIdentityAdmission -Configuration $config -Policy $policy -Request $q -AsOfUtc $time) 'Denied' 'APPROVAL_EXPIRED_OR_NOT_YET_VALID'

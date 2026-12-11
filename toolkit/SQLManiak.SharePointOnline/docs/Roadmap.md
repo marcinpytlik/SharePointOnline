@@ -25,8 +25,8 @@ Each phase: code, offline tests, review, local acceptance. Final suite 04L passe
 | 05B | Identity, scope and least privilege | LOCAL PASS |
 | 05C | Secret management | LOCAL PASS |
 | 05D | Operational security and audit | LOCAL PASS |
-| 05E | Scheduling and concurrency | IMPLEMENTED – local acceptance pending |
-| 05F | Historical repository | PLANNED |
+| 05E | Scheduling and concurrency | LOCAL PASS |
+| 05F | Historical repository | SQL FOUNDATION – acceptance pending |
 | 05G | Alerting and notifications | PLANNED |
 | 05H | Operational runbooks | PLANNED |
 | 05I | Cumulative technical acceptance | PLANNED |

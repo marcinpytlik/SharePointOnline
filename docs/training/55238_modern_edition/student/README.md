@@ -54,4 +54,4 @@ Uruchom [Test-Phase03Regression.ps1](../validation/Test-Phase03Regression.ps1) z
 
 ## Phase 03O – paczki dla uczestników
 
-[Dystrybucja Student Edition](distribution/README.md) – generuj wszystkie 11 ZIP lub pojedynczy LAB, bez klonowania repozytorium przez uczestnika. [Walidacja paczek](../validation/Test-Phase03O.ps1). Phase03O local acceptance pending.
+[Dystrybucja Student Edition](distribution/README.md) – generuj wszystkie 11 ZIP lub pojedynczy LAB, bez klonowania repozytorium przez uczestnika. [Walidacja paczek](../validation/Test-Phase03O.ps1). Phase03O local packaging acceptance PASS (bb01c86, 2026-12-11); 11/11 ZIP, single LAB and no overwrite. Runtime NOT RUN. [Odbiór](../validation/Phase03O_Acceptance.md).

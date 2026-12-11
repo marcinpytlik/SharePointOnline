@@ -37,7 +37,7 @@ EXEC ops.TransitionLease @tenant,3,'Release',@new,2,NULL,@reason OUTPUT;
 IF ISNULL(@reason,'')<>'LEASE_RELEASED' THROW 51113,'Second release failed.',1;
 PRINT 'PASS Phase05F.3 ownership, fencing, slot replay and stale report rejection';
 -- Fresh unused expiry tenant: align its anchor to current time before first claim only.
-SET @slot=DATEADD(minute,DATEDIFF(minute,CONVERT(datetime2,'20000101'),SYSUTCDATETIME()),CONVERT(datetime2,'20000101'));
+SET @slot=DATEADD(second,-1,CONVERT(datetime2(0),SYSUTCDATETIME()));
 IF NOT EXISTS(SELECT 1 FROM ops.Lease WHERE TenantId=@expiryTenant AND Revision=0 AND State='Idle') OR EXISTS(SELECT 1 FROM ops.Run WHERE TenantId=@expiryTenant) THROW 51114,'Expiry fixture not fresh.',1;
 UPDATE ops.Schedule SET AnchorUtc=@slot WHERE TenantId=@expiryTenant;
 EXEC ops.TransitionLease @expiryTenant,0,'Acquire',@expiryRun,NULL,@slot,@reason OUTPUT;

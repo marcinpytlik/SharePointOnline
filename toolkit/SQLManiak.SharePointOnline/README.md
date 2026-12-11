@@ -92,4 +92,8 @@ Final acceptance requires installed Pester 5. User-confirmed offline results at 
 
 ## Phase05D – Operational Security & Audit
 
-[Operational audit](docs/governance/Operational_Audit.md) · [Acceptance](validation/Phase05D_Acceptance.md). Run `validation/Test-Phase05D.ps1` for cumulative regression. Synthetic in-memory chain only; no persistent audit or authenticated evidence; local acceptance pending.
+[Operational audit](docs/governance/Operational_Audit.md) · [Acceptance](validation/Phase05D_Acceptance.md). Run `validation/Test-Phase05D.ps1` for cumulative regression. Synthetic in-memory chain only; no persistent audit or authenticated evidence; LOCAL PASS at ffbc385.
+
+## Phase05E – Scheduling & Concurrency
+
+[Scheduling model](docs/governance/Scheduling_Concurrency.md) · [Acceptance](validation/Phase05E_Acceptance.md). Run `validation/Test-Phase05E.ps1` for cumulative regression. Synthetic scheduling and lease state only; no actual scheduler or distributed lock; local acceptance pending.

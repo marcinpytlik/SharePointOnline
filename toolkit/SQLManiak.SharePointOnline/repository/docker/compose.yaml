@@ -1,0 +1,24 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlmaniak-spo-history
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${SPO_LAB_SA_PASSWORD:?Set SPO_LAB_SA_PASSWORD in the local session}"
+      MSSQL_MEMORY_LIMIT_MB: "3072"
+    ports:
+      - "127.0.0.1:15439:1433"
+    mem_limit: 4g
+    cpus: 2
+    volumes:
+      - history-data:/var/opt/mssql
+      - ../sql:/lab/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SET NOCOUNT ON; SELECT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  history-data:

@@ -45,7 +45,7 @@ function Assert-SMAEvent($e){
 function Get-SMAHash($e){
  # Fixed field order, UTF8, LF delimiter, invariant integer representation.
  $parts=foreach($k in $script:Fields){if($k -ne 'EventHash'){if($k -in @('SchemaVersion','Sequence')){$e[$k].ToString([cultureinfo]::InvariantCulture)}else{$e[$k]}}}
- [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($parts -join "\n"))))
+ [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($parts -join "`n"))))
 }
 function Get-SMATransition($previous,$e){
  if($null -eq $previous){return ($e.EventType -ceq 'Requested')}

@@ -41,7 +41,8 @@ CREATE TABLE ops.Run(
 CREATE TABLE ops.Lease(
  TenantId uniqueidentifier NOT NULL CONSTRAINT PK_Lease PRIMARY KEY,
  Revision bigint NOT NULL DEFAULT 0 CHECK(Revision>=0),
- Fence bigint NOT NULL DEFAULT 0 CHECK(Fence>=0 AND Fence<=Revision),
+ Fence bigint NOT NULL DEFAULT 0,
+ CONSTRAINT CK_Lease_Fence CHECK(Fence>=0 AND Fence<=Revision),
  State varchar(20) COLLATE Latin1_General_100_BIN2 NOT NULL DEFAULT 'Idle',
  RunId uniqueidentifier NULL, ExpiresUtc datetime2(7) NULL, DeadlineUtc datetime2(7) NULL,
  LastActionUtc datetime2(7) NULL, LastClaimedSlotUtc datetime2(0) NULL,

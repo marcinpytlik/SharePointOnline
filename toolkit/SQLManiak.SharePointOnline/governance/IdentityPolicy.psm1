@@ -38,14 +38,14 @@ function Test-SMGIdentityAdmission {
   # Mirror Phase04 configuration guard without importing providers or modifying core module.
   Assert-SMGFields $Configuration @('SchemaVersion','TenantId','TenantName','ClientId','Environment','ApprovedSites')
   if($Configuration.SchemaVersion -isnot [int] -and $Configuration.SchemaVersion -isnot [long]){throw 'INVALID_CONFIGURATION'}
-  if($Configuration.SchemaVersion -ne 1 -or $Configuration.Environment -cne 'Lab' -or $Configuration.TenantName -isnot [string] -or $Configuration.TenantName -cnotmatch '^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$'){throw 'INVALID_CONFIGURATION'}
+  if($Configuration.SchemaVersion -ne 1 -or $Configuration.Environment -isnot [string] -or $Configuration.Environment -cne 'Lab' -or $Configuration.TenantName -isnot [string] -or $Configuration.TenantName -cnotmatch '^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$'){throw 'INVALID_CONFIGURATION'}
   Assert-SMGGuid $Configuration.TenantId;Assert-SMGGuid $Configuration.ClientId
   if($Configuration.ApprovedSites -isnot [array] -or $Configuration.ApprovedSites.Count -lt 1 -or $Configuration.ApprovedSites.Count -gt 100){throw 'INVALID_CONFIGURATION'}
   $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
   $pattern='^https://'+[regex]::Escape($Configuration.TenantName+'.sharepoint.com')+'/sites/LAB55238-[A-Za-z0-9-]+$'
   foreach($site in $Configuration.ApprovedSites){if($site -isnot [string] -or $site -cnotmatch $pattern -or -not $seen.Add($site)){throw 'INVALID_CONFIGURATION'}}
   Assert-SMGFields $Policy @('SchemaVersion','Environment','TenantId','PolicyId','Revision','Source','Grants')
-  if(($Policy.SchemaVersion -isnot [int] -and $Policy.SchemaVersion -isnot [long]) -or $Policy.SchemaVersion -ne 1 -or $Policy.Environment -cne 'Lab' -or $Policy.Source -cne 'Synthetic'){throw 'INVALID_POLICY'}
+  if(($Policy.SchemaVersion -isnot [int] -and $Policy.SchemaVersion -isnot [long]) -or $Policy.SchemaVersion -ne 1 -or $Policy.Environment -isnot [string] -or $Policy.Environment -cne 'Lab' -or $Policy.Source -isnot [string] -or $Policy.Source -cne 'Synthetic'){throw 'INVALID_POLICY'}
   Assert-SMGGuid $Policy.TenantId;Assert-SMGAlias $Policy.PolicyId
   if(($Policy.Revision -isnot [int] -and $Policy.Revision -isnot [long]) -or $Policy.Revision -lt 1){throw 'INVALID_POLICY'}
   if($Policy.TenantId -cne $Configuration.TenantId){throw 'TENANT_MISMATCH'}

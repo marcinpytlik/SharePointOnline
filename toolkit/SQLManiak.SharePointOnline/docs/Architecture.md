@@ -37,3 +37,7 @@ Seven offline analyzers orchestrated with one RunId, isolated section errors and
 
 ## Phase04K increment
 Validated minimized health report projection and explicit JSON/CSV/HTML export outside Git, SHA-256 and no overwrite. [Reporting](Reporting.md). Live providers remain disabled.
+
+## Phase05A increment
+
+[Enterprise governance architecture](governance/Architecture.md) defines separate admission, identity, persistence, alerting and operating responsibilities. These are design contracts, not implemented services. Existing public API unchanged.

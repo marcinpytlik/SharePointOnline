@@ -1,0 +1,7 @@
+# Phase05F.5 repository adapter
+
+HistoricalRepository.psm1 exports eight functions separately from the 33 core functions. Requires a compatible, already loaded Microsoft.Data.SqlClient assembly and dependencies. No auto-download or assembly discovery. Local Windows PowerShell 7 lab endpoint only: tcp:127.0.0.1,15439 / SQLManiakSPOHistoryLab, SQL 2022 compatibility 160. Explicit PSCredential, SqlCredential, nonpooled connection, encryption with self-signed certificate trust for this lab only. Caller disposes connection. Fixed endpoint/contract checks are not cryptographic identity verification. No production authorization. No automatic retry.
+
+Use typed SQL parameters, fixed command text and stored procedure names; no arbitrary SQL entry point. Report takes exact minimized JSON string; audit event takes canonical v1 dictionary. SQL performs final validation and fencing. Readback can be checked with OperationalAudit.psm1. Read-only history is bounded, filtered by requested tenant; this is not tenant authorization. Combined lab test needs an administrator to seed a fresh synthetic tenant; never use sa for real adapter operation. Existing Phase05F.4 fixture is referenced by its exact IDs and head hash from local evidence. No checkpoint-writing API in this adapter; custodian role separate. No runtime orchestration or pre-admission audit. Driver version and dependency loading, real connection, least privilege and recovery tests remain acceptance gates.
+
+[Historical repository](Historical_Repository.md).

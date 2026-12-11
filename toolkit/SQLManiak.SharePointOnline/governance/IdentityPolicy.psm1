@@ -35,7 +35,7 @@ function Test-SMGIdentityAdmission {
  $decision='Denied';$reason='INVALID_INPUT'
  try{
   $now=Assert-SMGUtc $AsOfUtc
-  # Reuse exact Phase04 configuration guard without importing providers or modifying core module.
+  # Mirror Phase04 configuration guard without importing providers or modifying core module.
   Assert-SMGFields $Configuration @('SchemaVersion','TenantId','TenantName','ClientId','Environment','ApprovedSites')
   if($Configuration.SchemaVersion -isnot [int] -and $Configuration.SchemaVersion -isnot [long]){throw 'INVALID_CONFIGURATION'}
   if($Configuration.SchemaVersion -ne 1 -or $Configuration.Environment -cne 'Lab' -or $Configuration.TenantName -isnot [string] -or $Configuration.TenantName -cnotmatch '^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$'){throw 'INVALID_CONFIGURATION'}
@@ -52,15 +52,16 @@ function Test-SMGIdentityAdmission {
   if($Policy.Grants -isnot [array] -or $Policy.Grants.Count -lt 1 -or $Policy.Grants.Count -gt 100){throw 'INVALID_POLICY'}
   $grantIds=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
   $identities=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+  $principals=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
   foreach($g in $Policy.Grants){
    Assert-SMGFields $g @('GrantId','IdentityAlias','PrincipalId','ClientId','Capability','Authentication','Target','Permissions','TenantWideApproved','ValidFromUtc','ValidUntilUtc')
    Assert-SMGAlias $g.GrantId;Assert-SMGAlias $g.IdentityAlias;Assert-SMGGuid $g.PrincipalId;Assert-SMGGuid $g.ClientId
-   if(-not $grantIds.Add($g.GrantId) -or -not $identities.Add($g.IdentityAlias)){throw 'DUPLICATE_GRANT'}
+   if(-not $grantIds.Add($g.GrantId) -or -not $identities.Add($g.IdentityAlias) -or -not $principals.Add($g.PrincipalId)){throw 'DUPLICATE_GRANT'}
    if($g.Capability -isnot [string] -or @($script:Rules.Keys) -cnotcontains $g.Capability){throw 'UNKNOWN_CAPABILITY'}
    $rule=$script:Rules[$g.Capability]
    if($g.Authentication -isnot [string] -or $rule.Modes -cnotcontains $g.Authentication){throw 'AUTH_MODE_DENIED'}
    if($g.ClientId -cne $Configuration.ClientId){throw 'CLIENT_MISMATCH'}
-   if($g.Permissions -isnot [array] -or $g.Permissions.Count -ne $rule.Permissions.Count -or ($g.Permissions -join ',') -cne ($rule.Permissions -join ',')){throw 'PERMISSIONS_MISMATCH'}
+   if($g.Permissions -isnot [array] -or $g.Permissions.Count -ne $rule.Permissions.Count -or @($g.Permissions | Where-Object {$_ -isnot [string]}).Count -ne 0 -or ($g.Permissions -join ',') -cne ($rule.Permissions -join ',')){throw 'PERMISSIONS_MISMATCH'}
    if($g.TenantWideApproved -isnot [bool] -or $g.Target -isnot [string]){throw 'INVALID_POLICY'}
    if($rule.Scope -eq 'Tenant'){
     if(-not $g.TenantWideApproved -or $g.Target -cne $Configuration.TenantId){throw 'TENANT_SCOPE_DENIED'}
@@ -72,7 +73,8 @@ function Test-SMGIdentityAdmission {
   }
   Assert-SMGFields $Request @('RunId','TenantId','PolicyId','Revision','GrantId','IdentityAlias','PrincipalId','ClientId','Capability','Authentication','Target','Permissions','Source')
   Assert-SMGGuid $Request.RunId;Assert-SMGGuid $Request.TenantId;Assert-SMGGuid $Request.PrincipalId;Assert-SMGGuid $Request.ClientId
-  if($Request.Source -cne 'Synthetic'){throw 'LIVE_SOURCE_DENIED'}
+  Assert-SMGAlias $Request.GrantId;Assert-SMGAlias $Request.PolicyId
+  if($Request.Source -isnot [string] -or $Request.Source -cne 'Synthetic'){throw 'LIVE_SOURCE_DENIED'}
   if($Request.TenantId -cne $Configuration.TenantId){throw 'TENANT_MISMATCH'}
   if($Request.PolicyId -cne $Policy.PolicyId -or $Request.Revision -ne $Policy.Revision -or ($Request.Revision -isnot [int] -and $Request.Revision -isnot [long])){throw 'POLICY_MISMATCH'}
   $matches=@($Policy.Grants|Where-Object {$_.GrantId -ceq $Request.GrantId})
@@ -81,7 +83,7 @@ function Test-SMGIdentityAdmission {
   foreach($key in @('IdentityAlias','PrincipalId','ClientId','Capability','Authentication','Target')){
    if($Request[$key] -isnot [string] -or $Request[$key] -cne $grant[$key]){throw 'GRANT_BINDING_MISMATCH'}
   }
-  if($Request.Permissions -isnot [array] -or $Request.Permissions.Count -ne $grant.Permissions.Count -or ($Request.Permissions -join ',') -cne ($grant.Permissions -join ',')){throw 'PERMISSIONS_MISMATCH'}
+  if($Request.Permissions -isnot [array] -or $Request.Permissions.Count -ne $grant.Permissions.Count -or @($Request.Permissions | Where-Object {$_ -isnot [string]}).Count -ne 0 -or ($Request.Permissions -join ',') -cne ($grant.Permissions -join ',')){throw 'PERMISSIONS_MISMATCH'}
   if($now -lt (Assert-SMGUtc $grant.ValidFromUtc) -or $now -ge (Assert-SMGUtc $grant.ValidUntilUtc)){throw 'APPROVAL_EXPIRED_OR_NOT_YET_VALID'}
   $decision='PlanAccepted';$reason='SYNTHETIC_PLAN_MATCH'
  }catch{

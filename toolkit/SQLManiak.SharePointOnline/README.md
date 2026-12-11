@@ -77,3 +77,7 @@ Nie instaluj automatycznie zależności. Wynik PASS powyższego przykładu jest 
 ```
 
 Final acceptance requires installed Pester 5. User-confirmed offline results at 7b6ad3b: 68/68 parser files, 33/33 public functions, 24/24 acceptance artifacts, 30 local Markdown links and 123/123 Pester tests (13.78s). Windows PowerShell host: pwsh 7.6.11, Pester 5.6.1. All phases 04A–04L LOCAL PASS. No live tenant validation or production authorization. Post-merge local regression remains required.
+
+## Phase05A – Enterprise Governance Architecture
+
+[Governance architecture](docs/governance/Architecture.md) · [Acceptance](validation/Phase05A_Acceptance.md). Design-only increment; module remains 0.12.0-alpha. Run `validation/Test-Phase05A.ps1` for cumulative regression. Local acceptance pending; runtime disabled.

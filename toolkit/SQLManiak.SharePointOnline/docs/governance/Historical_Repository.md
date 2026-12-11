@@ -17,3 +17,7 @@ Use SSMS or sqlcmd with stop-on-error (-b), target an explicitly created empty S
 Security roles are lab-only: writer executes procedures, reader reads view. They are NOT tenant-isolated, no users provisioned; production security needs per-tenant authorization and verified identity independent of caller-provided IDs. No retention deletion or backup configuration. No live authorization.
 
 [Architecture](Architecture.md) · [Acceptance](../../validation/Phase05F_Acceptance.md).
+
+## Phase05F.3
+
+[Docker lab and concurrency test](../../repository/docker/README.md). Two independent sqlcmd sessions share a server UTC barrier; the harness verifies distinct SPIDs, one acquisition, one revision conflict, one run, monotonic fencing and blocked stale writes. Expiry fixture retains RecoveryRequired for inspection. This is a lab race test, not proof of all possible interleavings. Actual lock-wait instrumentation, worker termination and controlled reset remain pending.

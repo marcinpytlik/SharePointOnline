@@ -80,4 +80,8 @@ Final acceptance requires installed Pester 5. User-confirmed offline results at 
 
 ## Phase05A – Enterprise Governance Architecture
 
-[Governance architecture](docs/governance/Architecture.md) · [Acceptance](validation/Phase05A_Acceptance.md). Design-only increment; module remains 0.12.0-alpha. Run `validation/Test-Phase05A.ps1` for cumulative regression. Local acceptance pending; runtime disabled.
+[Governance architecture](docs/governance/Architecture.md) · [Acceptance](validation/Phase05A_Acceptance.md). Design-only increment; module remains 0.12.0-alpha. Run `validation/Test-Phase05A.ps1` for cumulative regression. Local acceptance PASS at 28baa59; runtime disabled.
+
+## Phase05B – Identity & Least Privilege
+
+[Identity policy](docs/governance/Identity_Least_Privilege.md) · [Acceptance](validation/Phase05B_Acceptance.md). Separate synthetic admission module, not a live authorization mechanism. Run `validation/Test-Phase05B.ps1`. Core API unchanged; local acceptance pending.

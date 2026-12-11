@@ -9,3 +9,7 @@ Initialization refuses an existing database; partial install requires manual ins
 ## Phase05F.3 concurrency test
 
 After successful initialization, run `./Test-Concurrency.ps1` in PowerShell. It upgrades only the repository procedures, generates two new synthetic tenants, synchronizes independent sqlcmd workers on server UTC, and validates fencing, slot replay, stale report rejection and expiry/recovery blocking. It may wait for the next two-minute schedule slot. No database or volume reset; each invocation retains its own test records. Do not run simultaneously with other lab setup or maintenance. No actual provider worker is killed; expiry is simulated by leaving a short lease unrenewed. SQL execution pending.
+
+## Phase05F.4 audit persistence test
+
+Run `./Test-AuditPersistence.ps1` against the healthy existing lab. Installs only audit procedures/functions and grants, creates one new synthetic tenant/run, generates ten canonical audit events using OperationalAudit.psm1, checks PowerShell/SQL SHA256 parity and validates append/replay, checkpoint and tamper gates. Fault injection is transactionally rolled back in the generated fixture. No reset. Checkpoints in this database are not independent evidence. SQL execution pending.

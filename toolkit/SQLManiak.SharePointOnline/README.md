@@ -96,4 +96,8 @@ Final acceptance requires installed Pester 5. User-confirmed offline results at 
 
 ## Phase05E – Scheduling & Concurrency
 
-[Scheduling model](docs/governance/Scheduling_Concurrency.md) · [Acceptance](validation/Phase05E_Acceptance.md). Run `validation/Test-Phase05E.ps1` for cumulative regression. Synthetic scheduling and lease state only; no actual scheduler or distributed lock; local acceptance pending.
+[Scheduling model](docs/governance/Scheduling_Concurrency.md) · [Acceptance](validation/Phase05E_Acceptance.md). Run `validation/Test-Phase05E.ps1` for cumulative regression. Synthetic scheduling and lease state only; no actual scheduler or distributed lock; LOCAL PASS at aab295e.
+
+## Phase05F – Historical Repository
+
+[SQL repository](docs/governance/Historical_Repository.md) · [Acceptance](validation/Phase05F_Acceptance.md). SQL Server 2022 lab foundation; run `validation/Test-Phase05F.ps1` and SQL scripts in the dedicated lab database. SQL smoke and full acceptance pending.

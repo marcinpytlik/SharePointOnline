@@ -84,4 +84,8 @@ Final acceptance requires installed Pester 5. User-confirmed offline results at 
 
 ## Phase05B – Identity & Least Privilege
 
-[Identity policy](docs/governance/Identity_Least_Privilege.md) · [Acceptance](validation/Phase05B_Acceptance.md). Separate synthetic admission module, not a live authorization mechanism. Run `validation/Test-Phase05B.ps1`. Core API unchanged; local acceptance pending.
+[Identity policy](docs/governance/Identity_Least_Privilege.md) · [Acceptance](validation/Phase05B_Acceptance.md). Separate synthetic admission module, not a live authorization mechanism. Run `validation/Test-Phase05B.ps1`. Core API unchanged; LOCAL PASS at c405d07.
+
+## Phase05C – Secret Management
+
+[Secret reference policy](docs/governance/Secret_Management.md) · [Acceptance](validation/Phase05C_Acceptance.md). Run `validation/Test-Phase05C.ps1` for cumulative regression. Synthetic readiness only, no real secret resolution; local acceptance pending.

@@ -1,0 +1,3 @@
+# Phase05A acceptance
+
+Architecture-only milestone. Preserve exact Phase04L module version, 33 public exports, schema 1 and 123 Pester tests; no new public commands. Verify design contract, eleven controls, ten ADRs and linked documents. Run Test-Phase05A.ps1 from a clean PowerShell 7.4+ session with Pester 5 installed. No provider connection, scheduler, history storage, secret resolution, alert delivery or tenant mutations. Local execution pending. Phase05B begins after architecture acceptance; operational decisions and production scope remain deferred.

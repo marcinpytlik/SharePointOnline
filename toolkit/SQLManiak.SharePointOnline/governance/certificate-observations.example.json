@@ -1,0 +1,13 @@
+[
+  {
+    "ReferenceId": "CERT-GRAPH",
+    "Version": "V1",
+    "Backend": "CertificateStore",
+    "Source": "Synthetic",
+    "State": "Available",
+    "PrivateKeyUsable": true,
+    "ObservedUtc": "2026-12-11T11:00:00Z",
+    "NotBeforeUtc": "2026-11-01T00:00:00Z",
+    "NotAfterUtc": "2027-06-01T00:00:00Z"
+  }
+]

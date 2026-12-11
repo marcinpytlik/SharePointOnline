@@ -2,7 +2,7 @@ IF DB_NAME() <> N'SQLManiakSPOHistoryLab' THROW 51000, 'Dedicated lab database r
 GO
 CREATE OR ALTER PROCEDURE ops.TransitionLease
  @TenantId uniqueidentifier,@ExpectedRevision bigint,@Action varchar(12),@RunId uniqueidentifier=NULL,
- @Fence bigint=NULL,@ScheduledUtc datetime2(0)=NULL
+ @Fence bigint=NULL,@ScheduledUtc datetime2(0)=NULL,@ReasonCode varchar(40)=NULL OUTPUT
 AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT ON;
@@ -65,6 +65,7 @@ BEGIN
  -- Materialize result before releasing lock.
  DECLARE @response table(ReasonCode varchar(40),Revision bigint,Fence bigint,State varchar(20),RunId uniqueidentifier);
  INSERT @response SELECT @result,Revision,Fence,State,RunId FROM ops.Lease WHERE TenantId=@TenantId;
+ SET @ReasonCode=@result;
  COMMIT;
  SELECT ReasonCode,Revision,Fence,State,RunId,CAST(0 AS bit) AS ExecutionAuthorized FROM @response;
  END TRY
@@ -72,7 +73,7 @@ BEGIN
 END;
 GO
 CREATE OR ALTER PROCEDURE dhc.StoreReport
- @TenantId uniqueidentifier,@RunId uniqueidentifier,@Fence bigint,@Report nvarchar(max)
+ @TenantId uniqueidentifier,@RunId uniqueidentifier,@Fence bigint,@Report nvarchar(max),@ReasonCode varchar(40)=NULL OUTPUT
 AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT ON;
@@ -108,14 +109,14 @@ BEGIN
  IF @old IS NOT NULL
  BEGIN
   IF @old<>@hash THROW 51015,'Conflicting replay.',1;
-  COMMIT; SELECT 'ALREADY_STORED' AS ReasonCode; RETURN;
+  SET @ReasonCode='ALREADY_STORED'; COMMIT; SELECT 'ALREADY_STORED' AS ReasonCode; RETURN;
  END;
  SET @now=SYSUTCDATETIME();
  IF @owner IS NULL OR @owner<>@RunId OR @Fence IS NULL OR @currentFence<>@Fence OR @state<>'Active' OR @now>=@expiry OR @now>=@deadline THROW 51014,'Active fence required.',1;
  INSERT dhc.RunSummary(TenantId,RunId,AsOfUtc,Source,Execution,Completeness,OverallStatus,PayloadHash) VALUES(@TenantId,@RunId,CONVERT(datetime2(7),@asof),'Synthetic',@execution,@coverage,@overall,@hash);
  INSERT dhc.SectionResult SELECT @TenantId,@RunId,Section,Execution,Completeness FROM @sections;
  INSERT dhc.CheckResult SELECT @TenantId,@RunId,Section,CheckId,Status,ReasonCode FROM @checks;
- COMMIT; SELECT 'STORED' AS ReasonCode;
+ SET @ReasonCode='STORED'; COMMIT; SELECT 'STORED' AS ReasonCode;
  END TRY
  BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK; THROW; END CATCH
 END;

@@ -1,0 +1,70 @@
+{
+  "SchemaVersion": 1,
+  "Environment": "Lab",
+  "TenantId": "11111111-1111-4111-8111-111111111111",
+  "PolicyId": "LAB-POLICY",
+  "Revision": 1,
+  "Source": "Synthetic",
+  "Grants": [
+    {
+      "GrantId": "G-GRAPH",
+      "IdentityAlias": "LAB-GRAPH",
+      "PrincipalId": "33333333-3333-4333-8333-333333333333",
+      "ClientId": "22222222-2222-4222-8222-222222222222",
+      "Capability": "Graph.ServiceHealth.Read",
+      "Authentication": "ApplicationCertificate",
+      "Target": "11111111-1111-4111-8111-111111111111",
+      "Permissions": [
+        "Graph.ServiceHealth.Read.All"
+      ],
+      "TenantWideApproved": true,
+      "ValidFromUtc": "2026-12-11T00:00:00Z",
+      "ValidUntilUtc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "GrantId": "G-SPO",
+      "IdentityAlias": "LAB-SPO",
+      "PrincipalId": "44444444-4444-4444-8444-444444444444",
+      "ClientId": "22222222-2222-4222-8222-222222222222",
+      "Capability": "SPO.SiteInventory.Read",
+      "Authentication": "DelegatedInteractive",
+      "Target": "11111111-1111-4111-8111-111111111111",
+      "Permissions": [
+        "SPO.AdminInventory.Read"
+      ],
+      "TenantWideApproved": true,
+      "ValidFromUtc": "2026-12-11T00:00:00Z",
+      "ValidUntilUtc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "GrantId": "G-PNP",
+      "IdentityAlias": "LAB-PNP",
+      "PrincipalId": "55555555-5555-4555-8555-555555555555",
+      "ClientId": "22222222-2222-4222-8222-222222222222",
+      "Capability": "PnP.SiteMetadata.Read",
+      "Authentication": "DelegatedInteractive",
+      "Target": "https://lab55238-example.sharepoint.com/sites/LAB55238-IT",
+      "Permissions": [
+        "PnP.SiteMetadata.Read"
+      ],
+      "TenantWideApproved": false,
+      "ValidFromUtc": "2026-12-11T00:00:00Z",
+      "ValidUntilUtc": "2026-12-12T00:00:00Z"
+    },
+    {
+      "GrantId": "G-EXO",
+      "IdentityAlias": "LAB-EXO",
+      "PrincipalId": "66666666-6666-4666-8666-666666666666",
+      "ClientId": "22222222-2222-4222-8222-222222222222",
+      "Capability": "EXO.Audit.Read",
+      "Authentication": "DelegatedInteractive",
+      "Target": "11111111-1111-4111-8111-111111111111",
+      "Permissions": [
+        "EXO.ViewOnlyAuditLogs"
+      ],
+      "TenantWideApproved": true,
+      "ValidFromUtc": "2026-12-11T00:00:00Z",
+      "ValidUntilUtc": "2026-12-12T00:00:00Z"
+    }
+  ]
+}

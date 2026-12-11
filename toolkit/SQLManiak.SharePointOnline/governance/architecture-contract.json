@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "phase": "05A",
+  "kind": "ArchitectureDesignOnly",
+  "baseline": {
+    "moduleVersion": "0.12.0",
+    "publicFunctions": 33,
+    "resultSchemaVersion": 1,
+    "pesterTests": 123
+  },
+  "scope": {
+    "environment": "Lab",
+    "productionAllowed": false,
+    "exactApprovedSiteRequired": true,
+    "independentTenantBindingRequired": true
+  },
+  "capabilities": {
+    "runtimeEnabled": false,
+    "automaticRemediation": false,
+    "automaticConsent": false,
+    "inlineSecrets": false,
+    "automaticDeletion": false
+  },
+  "data": {
+    "allowedSource": "Synthetic",
+    "historyEnabled": false,
+    "notificationDeliveryEnabled": false,
+    "retainRawProviderPayload": false,
+    "unknownIsPass": false
+  },
+  "lifecycle": {
+    "states": [
+      "Requested",
+      "Admitted",
+      "Collecting",
+      "Analyzing",
+      "Reporting",
+      "Persisting",
+      "Evaluating",
+      "Completed",
+      "Blocked",
+      "Failed",
+      "Cancelled",
+      "Partial"
+    ],
+    "terminal": [
+      "Completed",
+      "Blocked",
+      "Failed",
+      "Cancelled",
+      "Partial"
+    ]
+  },
+  "nextPhases": [
+    "05B",
+    "05C",
+    "05D",
+    "05E",
+    "05F",
+    "05G",
+    "05H",
+    "05I",
+    "06",
+    "07"
+  ]
+}

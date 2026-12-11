@@ -24,8 +24,8 @@ Each phase: code, offline tests, review, local acceptance. Final suite 04L passe
 | 05A | Enterprise governance architecture | LOCAL PASS |
 | 05B | Identity, scope and least privilege | LOCAL PASS |
 | 05C | Secret management | LOCAL PASS |
-| 05D | Operational security and audit | IMPLEMENTED – local acceptance pending |
-| 05E | Scheduling and concurrency | PLANNED |
+| 05D | Operational security and audit | LOCAL PASS |
+| 05E | Scheduling and concurrency | IMPLEMENTED – local acceptance pending |
 | 05F | Historical repository | PLANNED |
 | 05G | Alerting and notifications | PLANNED |
 | 05H | Operational runbooks | PLANNED |

@@ -13,3 +13,7 @@ After successful initialization, run `./Test-Concurrency.ps1` in PowerShell. It 
 ## Phase05F.4 audit persistence test
 
 Run `./Test-AuditPersistence.ps1` against the healthy existing lab. Installs only audit procedures/functions and grants, creates one new synthetic tenant/run, generates ten canonical audit events using OperationalAudit.psm1, checks PowerShell/SQL SHA256 parity and validates append/replay, checkpoint and tamper gates. Fault injection is transactionally rolled back in the generated fixture. No reset. Checkpoints in this database are not independent evidence. SQL execution pending.
+
+## Phase05F.5 adapter test
+
+In PowerShell 7, load a compatible Microsoft.Data.SqlClient and all dependencies (for example via an installed compatible SqlServer module). Check that 'Microsoft.Data.SqlClient.SqlConnection' -as [type] resolves. The adapter does not install or load drivers automatically. Run `./Test-RepositoryAdapter.ps1 -Credential (Get-Credential -UserName sa -Message 'Local lab only')`. Existing smoke and audit fixture required; fresh generated tenant for writes. No reset. See [adapter contract](../../docs/governance/Repository_Adapter.md).

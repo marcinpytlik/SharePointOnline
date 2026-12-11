@@ -16,3 +16,19 @@
 | 04L | Pester and technical acceptance | LOCAL PASS |
 
 Each phase: code, offline tests, review, local acceptance. Final suite 04L passed locally at 7b6ad3b (123/123 tests). Merge authorized by repository owner; post-merge regression required. Runtime separate Phase06; no release claim before gates. Phase05 governance and Phase07 release remain separate.
+
+# Phase05 roadmap
+
+| Phase | Scope | State |
+|---|---|---|
+| 05A | Enterprise governance architecture | IMPLEMENTED – local acceptance pending |
+| 05B | Identity, scope and least privilege | PLANNED |
+| 05C | Secret management | PLANNED |
+| 05D | Operational security and audit | PLANNED |
+| 05E | Scheduling and concurrency | PLANNED |
+| 05F | Historical repository | PLANNED |
+| 05G | Alerting and notifications | PLANNED |
+| 05H | Operational runbooks | PLANNED |
+| 05I | Cumulative technical acceptance | PLANNED |
+
+[Governance design](governance/Architecture.md). Phase06 live adapters and runtime acceptance; Phase07 release and deployment. No live authorization in Phase05A.
